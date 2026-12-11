@@ -1,0 +1,57 @@
+---
+/* Not found: short and in the brand voice, with a way back. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Button from '@/components/Button.astro';
+import Orbit from '@/components/Orbit.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist. Head back to HyprLabs." noindex>
+  <section class="section container not-found" aria-labelledby="nf-title">
+    <div class="not-found__orbit" aria-hidden="true"><Orbit size="100%" drift /></div>
+    <p class="eyebrow">Error 404</p>
+    <h1 id="nf-title">This page drifted out of orbit. <em>The rest of us are still here.</em></h1>
+    <p class="lead">The link may be old, or the page may have moved. Either way, here is how to get back.</p>
+    <div class="not-found__actions">
+      <Button href="/" magnetic>Back to the homepage</Button>
+      <Button href="/contact" variant="text">Tell us what you were looking for</Button>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-5);
+    min-height: 70svh;
+    align-content: center;
+  }
+
+  .not-found h1 {
+    font-size: var(--step-section);
+    max-width: 18ch;
+  }
+
+  .not-found .lead {
+    max-width: 40ch;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .not-found__orbit {
+    position: absolute;
+    z-index: -1;
+    right: -10%;
+    top: 50%;
+    width: min(36rem, 80vw);
+    transform: translateY(-50%);
+    opacity: 0.6;
+  }
+</style>
