@@ -115,5 +115,31 @@
     ],
     "endLine": "Most agencies stop at step one.",
     "endTwist": "We build all four."
+  },
+  "connected": {
+    "eyebrow": "Why one team",
+    "heading": "Three suppliers is not a strategy.",
+    "headingTwist": "One connected team is.",
+    "apart": {
+      "title": "The usual way",
+      "nodes": [
+        "A designer",
+        "A freelancer",
+        "A developer"
+      ],
+      "caption": "Nobody connecting the three.",
+      "detail": "Each does their part well. Then you spend your week carrying files, feedback and logins between them."
+    },
+    "together": {
+      "title": "With HyprLabs",
+      "centre": "HyprLabs",
+      "nodes": [
+        "Brand",
+        "Marketing",
+        "Tech"
+      ],
+      "caption": "One team, every piece connected.",
+      "detail": "Brand, marketing and tech are planned in the same room, so the campaign, the page and the follow-up are built to fit."
+    }
   }
 }

@@ -1,0 +1,229 @@
+---
+/*
+  "In pieces vs connected" (PROMPT section 5.3). Left: three suppliers as separate nodes with broken links.
+  Right: one HyprLabs team whose three nodes move from scattered into a connected triangle when the section
+  comes into view, then the links draw in. Labels are real HTML text; each panel's caption carries the meaning.
+*/
+import home from '@/data/home.json';
+import SectionHeading from '@/components/SectionHeading.astro';
+
+const { connected: c } = home;
+// Node positions in the 300 x 220 diagram box, as percentages for the HTML labels.
+const apartPos = [
+  { x: 22, y: 22 },
+  { x: 80, y: 34 },
+  { x: 44, y: 82 },
+];
+const togetherPos = [
+  { x: 50, y: 13 },
+  { x: 16, y: 84 },
+  { x: 84, y: 84 },
+];
+const pt = (p: { x: number; y: number }) => ({ x: (p.x / 100) * 300, y: (p.y / 100) * 220 });
+const [a0, a1, a2] = apartPos.map(pt) as [{ x: number; y: number }, { x: number; y: number }, { x: number; y: number }];
+const [t0, t1, t2] = togetherPos.map(pt) as [{ x: number; y: number }, { x: number; y: number }, { x: number; y: number }];
+const centre = { x: 150, y: 140 };
+// A stub that covers only part of the way from p to q: the broken link.
+const stub = (p: { x: number; y: number }, q: { x: number; y: number }, f = 0.32) => `M${p.x} ${p.y} L${p.x + (q.x - p.x) * f} ${p.y + (q.y - p.y) * f}`;
+const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rotate(5deg)', 'translate(-30%, -90%) rotate(-4deg)'];
+---
+
+<section class="section" aria-labelledby="connected-title">
+  <div class="container">
+    <SectionHeading id="connected-title" eyebrow={c.eyebrow} heading={c.heading} twist={c.headingTwist} />
+
+    <div class="compare" data-inview>
+      <figure class="compare__panel compare__panel--apart on-cream-2" data-reveal>
+        <div class="compare__diagram" aria-hidden="true">
+          <svg viewBox="0 0 300 220" focusable="false">
+            <path class="compare__stub" d={stub(a0, a1)} />
+            <path class="compare__stub" d={stub(a1, a0)} />
+            <path class="compare__stub" d={stub(a1, a2)} />
+            <path class="compare__stub" d={stub(a2, a1)} />
+            <path class="compare__stub" d={stub(a2, a0)} />
+            <path class="compare__stub" d={stub(a0, a2)} />
+          </svg>
+          {c.apart.nodes.map((label, i) => (
+            <span class="compare__node" style={`left: ${apartPos[i]!.x}%; top: ${apartPos[i]!.y}%`}>{label}</span>
+          ))}
+        </div>
+        <figcaption class="compare__caption">
+          <p class="eyebrow">{c.apart.title}</p>
+          <h3>{c.apart.caption}</h3>
+          <p class="compare__detail">{c.apart.detail}</p>
+          <p class="visually-hidden">Diagram: {c.apart.nodes.join(', ')}, shown as separate points with broken links between them.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="compare__panel compare__panel--together on-maroon" data-reveal>
+        <div class="compare__diagram" aria-hidden="true">
+          <svg viewBox="0 0 300 220" focusable="false">
+            <path class="compare__link" pathLength="1" d={`M${t0.x} ${t0.y} L${t1.x} ${t1.y} L${t2.x} ${t2.y} Z`} />
+            <path class="compare__spoke" pathLength="1" d={`M${centre.x} ${centre.y} L${t0.x} ${t0.y}`} />
+            <path class="compare__spoke" pathLength="1" d={`M${centre.x} ${centre.y} L${t1.x} ${t1.y}`} />
+            <path class="compare__spoke" pathLength="1" d={`M${centre.x} ${centre.y} L${t2.x} ${t2.y}`} />
+            <circle class="compare__core" cx={centre.x} cy={centre.y} r="5" />
+          </svg>
+          <span class="compare__centre" style={`left: ${(centre.x / 300) * 100}%; top: ${(centre.y / 220) * 100}%`}>{c.together.centre}</span>
+          {c.together.nodes.map((label, i) => (
+            <span class="compare__node compare__node--move" style={`left: ${togetherPos[i]!.x}%; top: ${togetherPos[i]!.y}%; --from: ${scatter[i]}`}>{label}</span>
+          ))}
+        </div>
+        <figcaption class="compare__caption">
+          <p class="eyebrow">{c.together.title}</p>
+          <h3>{c.together.caption}</h3>
+          <p class="compare__detail">{c.together.detail}</p>
+          <p class="visually-hidden">Diagram: {c.together.nodes.join(', ')}, joined to each other and to {c.together.centre} at the centre.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .compare__panel {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+    padding: var(--space-6);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+  }
+
+  .compare__panel--together {
+    border-color: var(--maroon);
+  }
+
+  .compare__diagram {
+    position: relative;
+    aspect-ratio: 300 / 220;
+    margin: var(--space-4) var(--space-5);
+  }
+
+  .compare__diagram svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .compare__stub,
+  .compare__link,
+  .compare__spoke {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .compare__stub {
+    stroke-dasharray: 3 5;
+    opacity: 0.8;
+  }
+
+  .compare__panel--together .compare__link,
+  .compare__panel--together .compare__spoke {
+    stroke: var(--blush);
+  }
+
+  .compare__spoke {
+    opacity: 0.6;
+  }
+
+  .compare__core {
+    fill: var(--cream);
+  }
+
+  .compare__node,
+  .compare__centre {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.35em 0.9em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    white-space: nowrap;
+  }
+
+  .compare__panel--together .compare__node {
+    border-color: var(--blush);
+  }
+
+  .compare__centre {
+    margin-top: 1.7em;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--step-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--blush);
+  }
+
+  .compare__caption {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .compare__caption h3 {
+    font-size: var(--step-h3);
+  }
+
+  .compare__detail {
+    max-width: 40ch;
+  }
+
+  @media (min-width: 52rem) {
+    .compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Scattered → connected. Without JS or with reduced motion, the connected state shows as is. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .compare__node--move {
+      transform: translate(-50%, -50%) var(--from);
+      transition: transform 1.1s var(--ease-out) 300ms;
+    }
+
+    :global(.js) .compare.is-inview .compare__node--move {
+      transform: translate(-50%, -50%);
+    }
+
+    :global(.js) .compare__link,
+    :global(.js) .compare__spoke {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 1.2s var(--ease-out) 1.1s;
+    }
+
+    :global(.js) .compare__spoke {
+      transition-delay: 1.5s;
+    }
+
+    :global(.js) .compare.is-inview .compare__link,
+    :global(.js) .compare.is-inview .compare__spoke {
+      stroke-dashoffset: 0;
+    }
+
+    :global(.js) .compare__core,
+    :global(.js) .compare__centre {
+      opacity: 0;
+      transition: opacity var(--dur-slow) var(--ease-out) 1.6s;
+    }
+
+    :global(.js) .compare.is-inview .compare__core,
+    :global(.js) .compare.is-inview .compare__centre {
+      opacity: 1;
+    }
+  }
+</style>
