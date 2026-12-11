@@ -1,0 +1,63 @@
+---
+/*
+  Founder card: name only, no title (roles are not decided, CONTEXT.md section 1).
+  Until a portrait exists, an initials disc stands in; in dev a dashed TODO note marks the photo slot.
+*/
+import { isPlaceholder } from '@/lib/placeholder';
+
+interface Props {
+  name: string;
+  photo: string;
+}
+
+const { name, photo } = Astro.props;
+const initials = name
+  .split(' ')
+  .map((part) => part[0])
+  .join('');
+const showTodo = import.meta.env.DEV && isPlaceholder(photo);
+---
+
+<article class="founder">
+  <div class="founder__photo" aria-hidden="true">
+    <span class="founder__initials">{initials}</span>
+  </div>
+  <h3 class="founder__name">{name}</h3>
+  {showTodo && <p class="founder__todo">{photo}</p>}
+</article>
+
+<style>
+  .founder {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .founder__photo {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--cream-2);
+  }
+
+  .founder__initials {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2rem + 4vw, 5rem);
+    font-style: italic;
+    color: var(--terracotta-ink);
+  }
+
+  .founder__name {
+    font-size: var(--step-h3);
+  }
+
+  .founder__todo {
+    width: fit-content;
+    padding: 0.1em 0.5em;
+    border: 1px dashed var(--color-accent);
+    border-radius: 4px;
+    font-size: var(--step-small);
+    color: var(--color-accent-text);
+  }
+</style>

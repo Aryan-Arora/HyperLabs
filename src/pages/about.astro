@@ -1,0 +1,164 @@
+---
+/* About: intro, philosophy, "Strategy in the middle", how we work, founders (names only), values and the CTA band. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import about from '@/data/about.json';
+import SectionHeading from '@/components/SectionHeading.astro';
+import StrategyOrbits from '@/components/infographics/StrategyOrbits.astro';
+import HowWeWork from '@/components/infographics/HowWeWork.astro';
+import FounderCard from '@/components/about/FounderCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+
+const { intro, philosophy, orbits, process, founders, values } = about;
+type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary: string; covers: string[] };
+---
+
+<BaseLayout title={about.meta.title} description={about.meta.description}>
+  <section class="section about-intro" aria-labelledby="about-title">
+    <div class="container">
+      <SectionHeading id="about-title" level="h1" eyebrow={intro.eyebrow} heading={intro.heading} twist={intro.headingTwist} intro={intro.body} />
+    </div>
+  </section>
+
+  <section class="section on-maroon philosophy" aria-labelledby="philosophy-title">
+    <div class="container philosophy__grid">
+      <p class="eyebrow" data-reveal>{philosophy.eyebrow}</p>
+      <h2 id="philosophy-title" class="philosophy__line" data-reveal="clip">
+        {philosophy.line} <em>{philosophy.lineTwist}</em>
+      </h2>
+      <dl class="philosophy__pair" data-reveal-stagger>
+        <div>
+          <dt class="eyebrow">{philosophy.vision.label}</dt>
+          <dd class="lead">{philosophy.vision.text}</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">{philosophy.mission.label}</dt>
+          <dd class="lead">{philosophy.mission.text}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="orbits-title">
+    <div class="container">
+      <SectionHeading id="orbits-title" eyebrow={orbits.eyebrow} heading={orbits.heading} twist={orbits.headingTwist} align="center" />
+      <div data-reveal>
+        <StrategyOrbits items={orbits.items as OrbitItem[]} caption={orbits.caption} />
+      </div>
+    </div>
+  </section>
+
+  <HowWeWork id="about-process" tone="cream-2" eyebrow={process.eyebrow} heading={process.heading} twist={process.headingTwist} />
+
+  <section class="section" aria-labelledby="founders-title">
+    <div class="container">
+      <SectionHeading id="founders-title" eyebrow={founders.eyebrow} heading={founders.heading} twist={founders.headingTwist} />
+      <ul class="founders" role="list" data-reveal-stagger>
+        {founders.people.map((p) => <li><FounderCard name={p.name} photo={p.photo} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-cream-2" aria-labelledby="values-title">
+    <div class="container">
+      <SectionHeading id="values-title" eyebrow={values.eyebrow} heading={values.heading} twist={values.headingTwist} />
+      <ol class="values" role="list" data-reveal-stagger>
+        {
+          values.items.map((v, i) => (
+            <li class="value">
+              <span class="value__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="value__title">{v.title}</h3>
+              <p>{v.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .about-intro {
+    padding-bottom: var(--space-6);
+  }
+
+  .philosophy__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .philosophy__line {
+    font-size: var(--step-section);
+    max-width: 20ch;
+  }
+
+  .philosophy__pair {
+    display: grid;
+    gap: var(--space-7);
+    margin-top: var(--space-5);
+  }
+
+  .philosophy__pair dt {
+    margin-bottom: var(--space-3);
+  }
+
+  .philosophy__pair dd {
+    margin: 0;
+    max-width: 40ch;
+  }
+
+  .founders {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .values {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .value {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-accent);
+  }
+
+  .value__num {
+    font-size: var(--step-eyebrow);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-accent-text);
+  }
+
+  .value__title {
+    font-size: var(--step-h3);
+  }
+
+  @media (min-width: 44rem) {
+    .philosophy__pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .founders {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-7) var(--space-6);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .values {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

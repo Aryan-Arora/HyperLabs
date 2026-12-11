@@ -16,12 +16,17 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-009 About page | owner: claude | branch: claude/T-009-about (stacked on claude/T-015-strategy-orbits) | since: 2026-12-11 | touches: src/pages/about.astro, src/components/about/, src/data/about.json
 - [ ] T-010 Contact page and form (placeholder adapter, no provider) | owner: claude | branch: claude/T-010-contact (stacked on claude/T-009-about) | since: 2026-12-11 | touches: src/pages/contact.astro, src/components/ContactForm.astro, src/scripts/contact-form.ts, src/data/contact.json
 - [ ] T-011 404, sitemap, robots.txt, OG images, Organization JSON-LD | owner: claude | branch: claude/T-011-seo (stacked on claude/T-010-contact) | since: 2026-12-11 | touches: src/pages/404.astro, src/pages/robots.txt.ts, src/pages/og/, astro.config.mjs, package.json + lockfile (@astrojs/sitemap), src/layouts/BaseLayout.astro (JSON-LD + default OG)
 
 ## In review
 
+- [ ] T-009 About page | owner: claude | branch: claude/T-009-about (stacked on claude/T-015-strategy-orbits) | since: 2026-12-11 | touches: src/pages/about.astro, src/components/about/, src/data/about.json | PR: [claude] T-009
+  Handoff (claude, 2026-12-11)
+  Done: /about: h1 intro (three founders, one idea), maroon philosophy section with vision and mission (from CONTEXT.md), Strategy in the middle diagram (T-015), How we work (T-016), founders by name only with initials discs standing in for portraits, four values in the brand voice, CTA band. Copy in src/data/about.json.
+  Not done / next: founder portraits.
+  Placeholders added: {{TODO: portrait of Aryan Arora}}, {{TODO: portrait of Kiah Tandon}}, {{TODO: portrait of Rudra Chauhan}} (about.json; shown only in dev).
+  Watch out: no titles or roles for founders until confirmed (CONTEXT.md section 1).
 - [ ] T-015 Infographic: Strategy in the middle diagram (About) | owner: claude | branch: claude/T-015-strategy-orbits (stacked on claude/T-008-work) | since: 2026-12-11 | touches: src/components/infographics/StrategyOrbits.astro | PR: [claude] T-015
   Handoff (claude, 2026-12-11)
   Done: StrategyOrbits.astro: Marketing and Tech orbits overlapping a vertical Strategy orbit with the maroon core at the intersection; the labels are toggle buttons (hover, focus or tap) that highlight their orbit and show what it covers in a polite live region; Strategy active by default; without JS every description is listed. Copy comes in through props.
