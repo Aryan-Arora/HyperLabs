@@ -1,0 +1,352 @@
+[
+  {
+    "id": "brand-positioning",
+    "pillar": "strategy",
+    "name": "Brand positioning",
+    "summary": "A clear answer to why someone should choose you, and the words to say it.",
+    "launch": false
+  },
+  {
+    "id": "market-research",
+    "pillar": "strategy",
+    "name": "Market research",
+    "summary": "The size, shape and direction of your market, before you spend on it.",
+    "launch": false
+  },
+  {
+    "id": "competitor-analysis",
+    "pillar": "strategy",
+    "name": "Competitor analysis",
+    "summary": "What your competitors do well, where they are thin, and the gap you can own.",
+    "launch": false
+  },
+  {
+    "id": "customer-research",
+    "pillar": "strategy",
+    "name": "Customer research",
+    "summary": "What your customers actually want, in their words, not ours.",
+    "launch": false
+  },
+  {
+    "id": "marketing-strategy",
+    "pillar": "strategy",
+    "name": "Marketing strategy",
+    "summary": "Which channels, which message, which order, and how you will know it worked.",
+    "launch": false
+  },
+  {
+    "id": "business-growth-consulting",
+    "pillar": "strategy",
+    "name": "Business growth consulting",
+    "summary": "A practical plan for the next stage of growth, grounded in your numbers.",
+    "launch": false
+  },
+  {
+    "id": "go-to-market-strategy",
+    "pillar": "strategy",
+    "name": "Go-to-market strategy",
+    "summary": "A launch plan that gets a new product or service in front of the right people.",
+    "launch": false
+  },
+  {
+    "id": "digital-transformation-planning",
+    "pillar": "strategy",
+    "name": "Digital transformation planning",
+    "summary": "A roadmap for moving the business onto tools that save time and scale.",
+    "launch": false
+  },
+  {
+    "id": "campaign-planning",
+    "pillar": "strategy",
+    "name": "Campaign planning",
+    "summary": "Campaigns with a goal, a budget and a timeline before the first creative.",
+    "launch": false
+  },
+  {
+    "id": "customer-acquisition-strategy",
+    "pillar": "strategy",
+    "name": "Customer acquisition strategy",
+    "summary": "The cheapest reliable routes to new customers, mapped and prioritised.",
+    "launch": false
+  },
+  {
+    "id": "brand-identity",
+    "pillar": "creative",
+    "name": "Brand identity",
+    "summary": "A complete identity: name, voice, look and the rules that hold it together.",
+    "launch": false
+  },
+  {
+    "id": "logo-design",
+    "pillar": "creative",
+    "name": "Logo design",
+    "summary": "A mark that works on a signboard, a favicon and everything in between.",
+    "launch": false
+  },
+  {
+    "id": "visual-identity-systems",
+    "pillar": "creative",
+    "name": "Visual identity systems",
+    "summary": "Colours, type, layouts and templates so every piece looks like you.",
+    "launch": false
+  },
+  {
+    "id": "graphic-design",
+    "pillar": "creative",
+    "name": "Graphic design",
+    "summary": "Considered design for print, packaging, presentations and screens.",
+    "launch": false
+  },
+  {
+    "id": "social-media-creatives",
+    "pillar": "creative",
+    "name": "Social media creatives",
+    "summary": "Posts, carousels and stories that stop the scroll and stay on brand.",
+    "launch": false
+  },
+  {
+    "id": "content-creation",
+    "pillar": "creative",
+    "name": "Content creation",
+    "summary": "A steady flow of content planned around what your audience cares about.",
+    "launch": false
+  },
+  {
+    "id": "copywriting",
+    "pillar": "creative",
+    "name": "Copywriting",
+    "summary": "Words that sound like you and give people a reason to act.",
+    "launch": false
+  },
+  {
+    "id": "creative-campaigns",
+    "pillar": "creative",
+    "name": "Creative campaigns",
+    "summary": "Big ideas carried consistently across every channel you use.",
+    "launch": false
+  },
+  {
+    "id": "photography-and-videography",
+    "pillar": "creative",
+    "name": "Photography and videography",
+    "summary": "Shoots planned around how the images will be used, not just how they look.",
+    "launch": false
+  },
+  {
+    "id": "video-editing",
+    "pillar": "creative",
+    "name": "Video editing",
+    "summary": "Reels, ads and films cut for attention in the first few seconds.",
+    "launch": false
+  },
+  {
+    "id": "brand-storytelling",
+    "pillar": "creative",
+    "name": "Brand storytelling",
+    "summary": "The story behind the business, told so customers remember it.",
+    "launch": false
+  },
+  {
+    "id": "packaging-design",
+    "pillar": "creative",
+    "name": "Packaging design",
+    "summary": "Packaging that earns its place on the shelf and in the unboxing video.",
+    "launch": false
+  },
+  {
+    "id": "marketing-collateral",
+    "pillar": "creative",
+    "name": "Marketing collateral",
+    "summary": "Brochures, decks and one-pagers your sales conversations can lean on.",
+    "launch": false
+  },
+  {
+    "id": "social-media-management",
+    "pillar": "marketing",
+    "name": "Social media management",
+    "summary": "Your accounts planned, published and answered, every week.",
+    "launch": false
+  },
+  {
+    "id": "social-media-strategy",
+    "pillar": "marketing",
+    "name": "Social media strategy",
+    "summary": "What to post, where, how often and why, written down and agreed.",
+    "launch": false
+  },
+  {
+    "id": "content-marketing",
+    "pillar": "marketing",
+    "name": "Content marketing",
+    "summary": "Articles, guides and videos that bring people to you on their own.",
+    "launch": false
+  },
+  {
+    "id": "performance-marketing",
+    "pillar": "marketing",
+    "name": "Performance marketing",
+    "summary": "Paid campaigns run against a cost per lead or sale, not vanity metrics.",
+    "launch": false
+  },
+  {
+    "id": "meta-ads",
+    "pillar": "marketing",
+    "name": "Meta ads",
+    "summary": "Instagram and Facebook campaigns built, tested and tuned to your targets.",
+    "launch": false
+  },
+  {
+    "id": "google-ads",
+    "pillar": "marketing",
+    "name": "Google ads",
+    "summary": "Search and YouTube campaigns that show up when people are ready to buy.",
+    "launch": false
+  },
+  {
+    "id": "influencer-marketing",
+    "pillar": "marketing",
+    "name": "Influencer marketing",
+    "summary": "Creators who fit your brand, briefed well and measured properly.",
+    "launch": false
+  },
+  {
+    "id": "seo",
+    "pillar": "marketing",
+    "name": "SEO",
+    "summary": "A site search engines understand and people find without paying for clicks.",
+    "launch": false
+  },
+  {
+    "id": "lead-generation",
+    "pillar": "marketing",
+    "name": "Lead generation",
+    "summary": "A steady pipeline of enquiries, from the first ad to the inbox.",
+    "launch": false
+  },
+  {
+    "id": "email-marketing",
+    "pillar": "marketing",
+    "name": "Email marketing",
+    "summary": "Emails people open: welcome flows, newsletters and campaigns.",
+    "launch": false
+  },
+  {
+    "id": "campaign-management",
+    "pillar": "marketing",
+    "name": "Campaign management",
+    "summary": "One owner for the whole campaign, from brief to final report.",
+    "launch": false
+  },
+  {
+    "id": "marketing-analytics",
+    "pillar": "marketing",
+    "name": "Marketing analytics",
+    "summary": "Tracking set up properly and reports that say what to do next.",
+    "launch": false
+  },
+  {
+    "id": "digital-growth-strategy",
+    "pillar": "marketing",
+    "name": "Digital growth strategy",
+    "summary": "A plan that ties your marketing spend to revenue, month by month.",
+    "launch": false
+  },
+  {
+    "id": "website-design-and-development",
+    "pillar": "technology",
+    "name": "Website design and development",
+    "summary": "A fast, well-made website that earns trust and turns visits into enquiries.",
+    "launch": false
+  },
+  {
+    "id": "landing-pages",
+    "pillar": "technology",
+    "name": "Landing pages",
+    "summary": "Focused pages built for one campaign and one action.",
+    "launch": false
+  },
+  {
+    "id": "e-commerce",
+    "pillar": "technology",
+    "name": "E-commerce",
+    "summary": "Online stores that are easy to shop, easy to run and quick on a phone.",
+    "launch": false
+  },
+  {
+    "id": "ui-ux-design",
+    "pillar": "technology",
+    "name": "UI/UX design",
+    "summary": "Interfaces that feel obvious, designed around how people actually use them.",
+    "launch": false
+  },
+  {
+    "id": "custom-software",
+    "pillar": "technology",
+    "name": "Custom software",
+    "summary": "Software shaped around your process instead of the other way round.",
+    "launch": false
+  },
+  {
+    "id": "web-apps",
+    "pillar": "technology",
+    "name": "Web apps",
+    "summary": "Browser-based tools for your customers or your team, built to grow.",
+    "launch": false
+  },
+  {
+    "id": "ai-integrations",
+    "pillar": "technology",
+    "name": "AI integrations",
+    "summary": "AI added where it saves real time: answers, drafts, sorting and search.",
+    "launch": false
+  },
+  {
+    "id": "chatbots",
+    "pillar": "technology",
+    "name": "Chatbots",
+    "summary": "Chat on your site or WhatsApp that answers, qualifies and hands over leads.",
+    "launch": false
+  },
+  {
+    "id": "workflow-automation",
+    "pillar": "technology",
+    "name": "Workflow automation",
+    "summary": "Repetitive tasks handed to software so your team can do the real work.",
+    "launch": false
+  },
+  {
+    "id": "crm-integrations",
+    "pillar": "technology",
+    "name": "CRM integrations",
+    "summary": "Leads, customers and conversations in one place, connected to your tools.",
+    "launch": false
+  },
+  {
+    "id": "business-process-automation",
+    "pillar": "technology",
+    "name": "Business process automation",
+    "summary": "Approvals, invoices and follow-ups that run themselves.",
+    "launch": false
+  },
+  {
+    "id": "website-maintenance",
+    "pillar": "technology",
+    "name": "Website maintenance",
+    "summary": "Updates, backups, security and small changes, handled.",
+    "launch": false
+  },
+  {
+    "id": "analytics-dashboards",
+    "pillar": "technology",
+    "name": "Analytics dashboards",
+    "summary": "One screen that shows what is working across marketing and sales.",
+    "launch": false
+  },
+  {
+    "id": "digital-infrastructure",
+    "pillar": "technology",
+    "name": "Digital infrastructure",
+    "summary": "Domains, hosting, email and tools set up properly and documented.",
+    "launch": false
+  }
+]
