@@ -11,23 +11,26 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'text';
   size?: 'sm' | 'md';
   arrow?: boolean;
+  /** Drifts a few pixels toward the pointer on desktop (src/scripts/motion.ts). For primary CTAs. */
+  magnetic?: boolean;
   type?: 'button' | 'submit' | 'reset';
   class?: string;
   [key: `data-${string}`]: string | undefined;
 }
 
-const { href, variant = 'primary', size = 'md', arrow = variant === 'text', type = 'button', class: className, ...rest } = Astro.props;
+const { href, variant = 'primary', size = 'md', arrow = variant === 'text', magnetic = false, type = 'button', class: className, ...rest } = Astro.props;
 const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
+const magneticAttr = magnetic ? { 'data-magnetic': '' } : {};
 ---
 
 {
   href ? (
-    <a href={href} class:list={classes} {...rest}>
+    <a href={href} class:list={classes} {...magneticAttr} {...rest}>
       <span class="btn__label"><slot /></span>
       {arrow && <ArrowIcon class="btn__arrow" />}
     </a>
   ) : (
-    <button type={type} class:list={classes} {...rest}>
+    <button type={type} class:list={classes} {...magneticAttr} {...rest}>
       <span class="btn__label"><slot /></span>
       {arrow && <ArrowIcon class="btn__arrow" />}
     </button>

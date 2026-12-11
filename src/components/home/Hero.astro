@@ -1,0 +1,132 @@
+---
+/* Home hero: descriptor, the headline with its italic twist, one-sentence promise and two CTAs, with the orbit drifting behind. */
+import home from '@/data/home.json';
+import Descriptor from '@/components/Descriptor.astro';
+import Button from '@/components/Button.astro';
+import Orbit from '@/components/Orbit.astro';
+
+const { hero } = home;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__orbit" aria-hidden="true">
+    <Orbit drift />
+  </div>
+  <div class="container hero__inner">
+    <Descriptor class="hero__descriptor" />
+    <h1 id="hero-title" class="hero__title">
+      <span class="hero__line">{hero.headline}</span>{" "}
+      <em class="hero__line hero__line--twist">{hero.headlineTwist}</em>
+    </h1>
+    <p class="lead hero__promise">{hero.promise}</p>
+    <div class="hero__actions">
+      <Button href={hero.primary.href} magnetic>{hero.primary.label}</Button>
+      <Button href={hero.secondary.href} variant="text">{hero.secondary.label}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: min(52rem, calc(100svh - 5.5rem));
+    padding-block: var(--space-8) var(--space-9);
+    overflow: hidden;
+  }
+
+  .hero__orbit {
+    position: absolute;
+    z-index: -1;
+    bottom: -6%;
+    right: -38vw;
+    width: min(56rem, 105vw);
+    transform: rotate(-8deg);
+    opacity: 0.5;
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .hero__title {
+    display: grid;
+    max-width: 9.5em; /* about four balanced lines at desktop sizes */
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  .hero__promise {
+    max-width: 38ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .hero__orbit {
+      top: 50%;
+      bottom: auto;
+      right: -10vw;
+      width: min(52rem, 70vw);
+      transform: translateY(-50%) rotate(-8deg);
+      opacity: 0.8;
+    }
+  }
+
+  /* Load-in: lines wipe up one after another, the rest fades in. CSS only, so it never waits on JS. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__descriptor,
+    .hero__promise,
+    .hero__actions {
+      animation: hero-rise var(--dur-slower) var(--ease-out) both;
+    }
+
+    .hero__line {
+      animation: hero-wipe var(--dur-slower) var(--ease-out) both;
+    }
+
+    .hero__descriptor { animation-delay: 0ms; }
+    .hero__line:first-child { animation-delay: 80ms; }
+    .hero__line--twist { animation-delay: 220ms; }
+    .hero__promise { animation-delay: 380ms; }
+    .hero__actions { animation-delay: 480ms; }
+
+    .hero__orbit {
+      animation: hero-orbit 1.6s var(--ease-out) both;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--rise));
+    }
+  }
+
+  @keyframes hero-wipe {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(0.25em);
+    }
+    to {
+      clip-path: inset(0 0 -0.3em 0);
+    }
+  }
+
+  @keyframes hero-orbit {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

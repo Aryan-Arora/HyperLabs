@@ -1,0 +1,56 @@
+---
+/* The four pillars as cards, read from the pillars collection. Featured services show as example pills even before they launch. */
+import home from '@/data/home.json';
+import { getPillars, getServices } from '@/lib/content';
+import SectionHeading from '@/components/SectionHeading.astro';
+import PillarCard from '@/components/cards/PillarCard.astro';
+
+const [pillars, services] = await Promise.all([getPillars(), getServices({ all: true })]);
+const nameById = new Map(services.map((s) => [s.id, s.data.name]));
+const { pillars: copy } = home;
+---
+
+<section class="section on-cream-2" aria-labelledby="pillars-title">
+  <div class="container">
+    <SectionHeading id="pillars-title" eyebrow={copy.eyebrow} heading={copy.heading} twist={copy.headingTwist} intro={copy.intro} />
+    <ul class="pillars-grid" role="list" data-reveal-stagger>
+      {
+        pillars.map((p) => (
+          <li>
+            <PillarCard
+              number={p.data.order}
+              id={p.id}
+              name={p.data.name}
+              promise={p.data.promise}
+              pills={p.data.featured.map((ref) => nameById.get(ref.id) ?? ref.id)}
+              href={`/services#${p.id}`}
+              linkLabel={copy.linkLabel}
+              highlight={p.data.highlight}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pillars-grid {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 44rem) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .pillars-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

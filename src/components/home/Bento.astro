@@ -1,0 +1,150 @@
+---
+/* "What we build": an asymmetric editorial grid of what a connected business has. Copy in home.json. */
+import home from '@/data/home.json';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Orbit from '@/components/Orbit.astro';
+
+const { bento } = home;
+const toneClass = { maroon: 'on-maroon', 'cream-2': 'on-cream-2', cream: '' } as const;
+type Tone = keyof typeof toneClass;
+---
+
+<section class="section" aria-labelledby="bento-title">
+  <div class="container">
+    <SectionHeading id="bento-title" eyebrow={bento.eyebrow} heading={bento.heading} twist={bento.headingTwist} />
+    <ul class="bento" role="list" data-reveal-stagger>
+      {
+        bento.items.map((item) => (
+          <li class:list={['bento__cell', `bento__cell--${item.size}`, toneClass[item.tone as Tone]]}>
+            {item.size === 'feature' && (
+              <div class="bento__orbit" aria-hidden="true">
+                <Orbit drift />
+              </div>
+            )}
+            {item.size === 'wide' && (
+              <div class="bento__flow" aria-hidden="true">
+                <span class="dot" /><span class="bento__flow-line" /><span class="dot" /><span class="bento__flow-line" /><span class="dot" />
+              </div>
+            )}
+            <p class="eyebrow">{item.kicker}</p>
+            <h3 class="bento__title">{item.title}</h3>
+            <p class="bento__body">{item.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .bento__cell {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    min-height: 15rem;
+    padding: var(--space-6);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .bento__cell.on-maroon {
+    border-color: var(--maroon);
+  }
+
+  .bento__title {
+    max-width: 22ch;
+    font-size: var(--step-h3);
+  }
+
+  .bento__cell--feature .bento__title {
+    font-size: clamp(1.875rem, 1.5rem + 1.6vw, 3rem);
+    max-width: 16ch;
+  }
+
+  .bento__body {
+    max-width: 44ch;
+    font-size: var(--step-small);
+  }
+
+  .bento__orbit {
+    position: absolute;
+    z-index: -1;
+    top: -18%;
+    right: -14%;
+    width: min(30rem, 85%);
+    opacity: 0.9;
+  }
+
+  .bento__flow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: auto;
+    padding-bottom: var(--space-6);
+    color: var(--color-accent);
+  }
+
+  .bento__flow .dot {
+    --dot-size: 0.6rem;
+  }
+
+  .bento__flow-line {
+    flex: 1;
+    max-width: 7rem;
+    height: 1px;
+    background-color: var(--color-accent);
+  }
+
+  @media (min-width: 44rem) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bento__cell--feature,
+    .bento__cell--wide {
+      grid-column: span 2;
+    }
+
+    .bento__cell--feature {
+      min-height: 26rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .bento__cell {
+      grid-column: span 2;
+    }
+
+    .bento__cell--feature {
+      grid-column: span 4;
+      grid-row: span 2;
+      min-height: 32rem;
+    }
+
+    .bento__cell--tall {
+      grid-row: span 2;
+    }
+
+    .bento__cell--wide {
+      grid-column: span 6;
+      min-height: 13rem;
+    }
+  }
+</style>

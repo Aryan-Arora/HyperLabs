@@ -1,0 +1,157 @@
+---
+/*
+  Pillar card (PROMPT section 4.1): big number, name, one-line promise, 3–4 sample services as pills,
+  and an arrow link. The whole card is clickable through the link's stretched hit area.
+  Hover or focus: border warms to terracotta, card lifts 2px, the orbit glyph turns and the arrow slides.
+  Strategy (highlight) gets the maroon treatment.
+*/
+import Orbit from '@/components/Orbit.astro';
+import ArrowIcon from '@/components/ArrowIcon.astro';
+
+interface Props {
+  number: number;
+  id: string;
+  name: string;
+  promise: string;
+  pills: string[];
+  href: string;
+  linkLabel: string;
+  highlight?: boolean;
+}
+
+const { number, id, name, promise, pills, href, linkLabel, highlight = false } = Astro.props;
+const titleId = `pillar-${id}`;
+---
+
+<article class:list={['pillar-card', { 'on-maroon': highlight, 'pillar-card--highlight': highlight }]} aria-labelledby={titleId}>
+  <div class="pillar-card__top">
+    <span class="pillar-card__num" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+    <Orbit size="3.25rem" stroke={1.25} class="pillar-card__glyph" />
+  </div>
+  <h3 class="pillar-card__name" id={titleId}>{name}</h3>
+  <p class="pillar-card__promise">{promise}</p>
+  <ul class="pillar-card__pills" role="list" aria-label={`Examples of ${name} work`}>
+    {pills.map((pill) => <li>{pill}</li>)}
+  </ul>
+  <a class="pillar-card__link" href={href}>
+    <span>{linkLabel} <span class="visually-hidden">{name}</span></span>
+    <ArrowIcon class="pillar-card__arrow" />
+  </a>
+</article>
+
+<style>
+  .pillar-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-6);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out);
+  }
+
+  .pillar-card--highlight {
+    border-color: var(--maroon);
+  }
+
+  .pillar-card:hover,
+  .pillar-card:focus-within {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
+  }
+
+  .pillar-card:focus-within {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .pillar-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .pillar-card__num {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2.5rem + 2vw, 4.25rem);
+    line-height: 0.9;
+    color: var(--color-heading);
+  }
+
+  .pillar-card :global(.pillar-card__glyph) {
+    transition: transform var(--dur-slower) var(--ease-out);
+  }
+
+  .pillar-card:hover :global(.pillar-card__glyph),
+  .pillar-card:focus-within :global(.pillar-card__glyph) {
+    transform: rotate(18deg);
+  }
+
+  .pillar-card__name {
+    margin-top: var(--space-3);
+    font-size: var(--step-h3);
+  }
+
+  .pillar-card__promise {
+    color: var(--color-text);
+  }
+
+  .pillar-card__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar-card__pills li {
+    padding: 0.2em 0.8em;
+    border: var(--border-pill);
+    border-radius: var(--radius-pill);
+    font-size: var(--step-small);
+    color: var(--color-heading);
+  }
+
+  .pillar-card--highlight .pillar-card__pills li {
+    border-color: var(--blush);
+  }
+
+  .pillar-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-link);
+    text-decoration: none;
+  }
+
+  /* Stretch the link's hit area over the whole card. */
+  .pillar-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .pillar-card__link:focus-visible {
+    outline: none;
+  }
+
+  .pillar-card :global(.pillar-card__arrow) {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .pillar-card:hover :global(.pillar-card__arrow),
+  .pillar-card:focus-within :global(.pillar-card__arrow) {
+    transform: translateX(4px);
+  }
+</style>

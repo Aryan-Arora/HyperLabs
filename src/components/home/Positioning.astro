@@ -1,0 +1,54 @@
+---
+/* The founders' philosophy as a large editorial statement, then what it means in practice. */
+import home from '@/data/home.json';
+
+const { positioning: p } = home;
+---
+
+<section class="section positioning" aria-labelledby="positioning-title">
+  <div class="container positioning__grid">
+    <p class="eyebrow" data-reveal>{p.eyebrow}</p>
+    <div class="positioning__body">
+      <h2 id="positioning-title" class="positioning__statement" data-reveal="clip">
+        {p.statement} <em>{p.statementTwist}</em>
+      </h2>
+      <p class="lead positioning__text" data-reveal>{p.body}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .positioning {
+    border-top: var(--border-hairline);
+  }
+
+  .positioning__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .positioning__body {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .positioning__statement {
+    font-size: var(--step-section);
+    max-width: 22ch;
+  }
+
+  .positioning__text {
+    max-width: 52ch;
+  }
+
+  @media (min-width: 60rem) {
+    .positioning__grid {
+      grid-template-columns: 1fr 3fr;
+      gap: var(--space-7);
+    }
+
+    .positioning__grid > .eyebrow {
+      padding-top: 0.9em;
+    }
+  }
+</style>

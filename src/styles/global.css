@@ -397,6 +397,39 @@ body::after {
   outline-color: var(--maroon);
 }
 
+/* ---------- Reveal on scroll (driven by src/scripts/motion.ts) ----------
+   Hidden states apply only when JS is running (.js on <html>) and motion is allowed,
+   so content is never stuck invisible. Transform and opacity only. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal],
+  .js [data-reveal-stagger] > * {
+    opacity: 0;
+    transform: translateY(var(--rise));
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  .js [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--dur-slower) var(--ease-out);
+  }
+
+  .js [data-reveal].is-visible,
+  .js [data-reveal-stagger].is-visible > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="clip"].is-visible {
+    clip-path: inset(0 0 -0.3em 0); /* small negative bottom inset keeps descenders visible */
+  }
+}
+
 /* ---------- Motion preferences ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
