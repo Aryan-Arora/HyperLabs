@@ -16,11 +16,16 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-010 Contact page and form (placeholder adapter, no provider) | owner: claude | branch: claude/T-010-contact (stacked on claude/T-009-about) | since: 2026-12-11 | touches: src/pages/contact.astro, src/components/ContactForm.astro, src/scripts/contact-form.ts, src/data/contact.json
 - [ ] T-011 404, sitemap, robots.txt, OG images, Organization JSON-LD | owner: claude | branch: claude/T-011-seo (stacked on claude/T-010-contact) | since: 2026-12-11 | touches: src/pages/404.astro, src/pages/robots.txt.ts, src/pages/og/, astro.config.mjs, package.json + lockfile (@astrojs/sitemap), src/layouts/BaseLayout.astro (JSON-LD + default OG)
 
 ## In review
 
+- [ ] T-010 Contact page and form (placeholder adapter, no provider) | owner: claude | branch: claude/T-010-contact (stacked on claude/T-009-about) | since: 2026-12-11 | touches: src/pages/contact.astro, src/components/ContactForm.astro, src/scripts/contact-form.ts, src/data/contact.json | PR: [claude] T-010
+  Handoff (claude, 2026-12-11)
+  Done: /contact: h1 intro, direct options (WhatsApp, email, Instagram; dashed TODOs in dev, hidden in production until real values exist), ContactForm (name, email, optional phone and business, pillar checkboxes + Not sure yet, budget select hidden until ranges are confirmed, message, honeypot), client-side validation with linked hints and errors, focus to first problem, polite status, Sending state, success state with focus. Submission adapter submitEnquiry() in src/scripts/contact-form.ts: posts FormData to PUBLIC_CONTACT_ENDPOINT if set, simulates success in dev, reports 'not switched on yet' in production. Copy in src/data/contact.json.
+  Not done / next: choose a form provider and set PUBLIC_CONTACT_ENDPOINT; budget ranges.
+  Placeholders added: {{TODO: choose a form provider ... and set PUBLIC_CONTACT_ENDPOINT}} (contact-form.ts), {{TODO: budget ranges once pricing is confirmed}} (contact.json).
+  Watch out: email is a required field (needed to reply), added beyond the PROMPT field list.
 - [ ] T-009 About page | owner: claude | branch: claude/T-009-about (stacked on claude/T-015-strategy-orbits) | since: 2026-12-11 | touches: src/pages/about.astro, src/components/about/, src/data/about.json | PR: [claude] T-009
   Handoff (claude, 2026-12-11)
   Done: /about: h1 intro (three founders, one idea), maroon philosophy section with vision and mission (from CONTEXT.md), Strategy in the middle diagram (T-015), How we work (T-016), founders by name only with initials discs standing in for portraits, four values in the brand voice, CTA band. Copy in src/data/about.json.
