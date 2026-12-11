@@ -16,7 +16,6 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-012 Infographic: From scroll to sale journey (Home) | owner: claude | branch: claude/T-012-journey (stacked on claude/T-006-home) | since: 2026-12-11 | touches: src/components/infographics/Journey.astro, src/pages/index.astro, src/data/home.json
 - [ ] T-013 Infographic: In pieces vs connected (Home) | owner: claude | branch: claude/T-013-connected (stacked on claude/T-012-journey) | since: 2026-12-11 | touches: src/components/infographics/Connected.astro, src/pages/index.astro, src/data/home.json
 - [ ] T-014 Infographic: India shifts stat strip with sourced stat cards (Home) | owner: claude | branch: claude/T-014-india-stats (stacked on claude/T-013-connected) | since: 2026-12-11 | touches: src/components/infographics/IndiaShifts.astro, src/components/cards/StatCard.astro, src/data/stats.json, src/pages/index.astro
 - [ ] T-016 Infographic: How we work timeline (Services, About) | owner: claude | branch: claude/T-016-how-we-work (stacked on claude/T-014-india-stats) | since: 2026-12-11 | touches: src/components/infographics/HowWeWork.astro, src/data/process.json
@@ -29,6 +28,12 @@ Entry format:
 
 ## In review
 
+- [ ] T-012 Infographic: From scroll to sale journey (Home) | owner: claude | branch: claude/T-012-journey (stacked on claude/T-006-home) | since: 2026-12-11 | touches: src/components/infographics/Journey.astro, src/pages/index.astro, src/data/home.json | PR: [claude] T-012
+  Handoff (claude, 2026-12-11)
+  Done: Journey.astro: four stages as an ordered list with line icons, one line segment per stage drawn in step with scrolling (CSS scroll-driven animation, transition fallback, fully drawn without JS or with reduced motion); horizontal on desktop, vertical on mobile; end line 'Most agencies stop at step one. We build all four.' id=scroll-to-sale (hero secondary CTA target). Copy in home.json → journey.
+  Not done / next: none.
+  Placeholders added: none.
+  Watch out: in component <style>, the html-level .js class must be written :global(.js) (Astro scopes every compound selector).
 - [ ] T-006 Home page: hero, positioning, pillar cards, bento, work teaser, CTA band, reveal motion | owner: claude | branch: claude/T-006-home (stacked on claude/T-005-orbit-logo-favicons) | since: 2026-12-11 | touches: src/pages/index.astro, src/components/home/, src/components/cards/PillarCard.astro, src/components/CtaBand.astro, src/components/Descriptor.astro, src/scripts/motion.ts, src/data/home.json, src/styles/global.css (reveal block), src/layouts/BaseLayout.astro (js class + motion script) | PR: [claude] T-006
   Handoff (claude, 2026-12-11)
   Done: Home page (Hero with drifting orbit and CSS load-in, Positioning, Pillars from the collection with PillarCard, Bento 'what we build', WorkTeaser hidden until work exists, CtaBand), motion system (src/scripts/motion.ts: reveal on scroll incl. clip headlines, stagger, in-view hook, magnetic primary buttons), Descriptor, SectionHeading, WorkCard (used by T-008), copy in src/data/home.json and site.json ctaBand.
