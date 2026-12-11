@@ -6,7 +6,6 @@ import { getWork } from '@/lib/content';
 import SectionHeading from '@/components/SectionHeading.astro';
 import WorkCard from '@/components/cards/WorkCard.astro';
 import Button from '@/components/Button.astro';
-import Orbit from '@/components/Orbit.astro';
 import CtaBand from '@/components/CtaBand.astro';
 
 const work = await getWork();
@@ -28,7 +27,7 @@ const work = await getWork();
           </ul>
         ) : (
           <div class="work-empty on-cream-2" data-reveal>
-            <Orbit size="5rem" stroke={1.25} drift class="work-empty__orbit" />
+            <span class="work-empty__dots" aria-hidden="true"><span class="dot" /><span class="dot" /><span class="dot" /></span>
             <h2 class="work-empty__title">{page.empty.heading}</h2>
             <p class="lead work-empty__body">{page.empty.body}</p>
             <Button href={page.empty.cta.href} arrow magnetic>{page.empty.cta.label}</Button>
@@ -68,6 +67,19 @@ const work = await getWork();
     padding: clamp(2rem, 1rem + 4vw, 4rem);
     border: var(--border-hairline);
     border-radius: var(--radius);
+  }
+
+  .work-empty__dots {
+    display: inline-flex;
+    gap: 0.5rem;
+  }
+
+  .work-empty__dots .dot {
+    --dot-size: 0.75rem;
+  }
+
+  .work-empty__dots .dot:first-child {
+    background-color: var(--maroon);
   }
 
   .work-empty__title {

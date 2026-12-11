@@ -53,55 +53,6 @@
     "intro": "Strategy sits in the middle, because every good piece of creative, marketing and tech starts with knowing where you are going.",
     "linkLabel": "Explore"
   },
-  "bento": {
-    "eyebrow": "What we build",
-    "heading": "The pieces of a business",
-    "headingTwist": "that has its digital act together.",
-    "items": [
-      {
-        "size": "feature",
-        "tone": "maroon",
-        "kicker": "Brand",
-        "title": "A brand people recognise before they read the name.",
-        "body": "Positioning, identity and a voice that stays consistent from the signboard to the story."
-      },
-      {
-        "size": "tall",
-        "tone": "cream-2",
-        "kicker": "Website",
-        "title": "A website that earns trust in seconds.",
-        "body": "Fast on a phone, clear on what you do, and built to turn a visit into an enquiry."
-      },
-      {
-        "size": "regular",
-        "tone": "cream",
-        "kicker": "Content",
-        "title": "Reels that stop the scroll.",
-        "body": "Content planned around what your audience cares about, not around a posting calendar."
-      },
-      {
-        "size": "regular",
-        "tone": "cream",
-        "kicker": "Campaigns",
-        "title": "Ads measured by enquiries, not likes.",
-        "body": "Meta and Google campaigns tuned to a cost per lead you agree on up front."
-      },
-      {
-        "size": "regular",
-        "tone": "cream",
-        "kicker": "Insight",
-        "title": "One dashboard that shows what worked.",
-        "body": "Marketing and sales numbers in one place, so the next decision is easier than the last."
-      },
-      {
-        "size": "wide",
-        "tone": "cream-2",
-        "kicker": "Systems",
-        "title": "Chat, CRM and automations that quietly do the follow-up.",
-        "body": "Leads captured on WhatsApp or your site, sorted, answered and handed to the right person."
-      }
-    ]
-  },
   "work": {
     "eyebrow": "Selected work",
     "heading": "Recent work",

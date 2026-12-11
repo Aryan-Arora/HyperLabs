@@ -430,6 +430,43 @@ body::after {
   }
 }
 
+/* ---------- Cursor dot (created by src/scripts/motion.ts on fine pointers) ---------- */
+
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-skip);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.cursor-dot::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--terracotta);
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+
+.cursor-dot.is-on {
+  opacity: 1;
+}
+
+.cursor-dot.is-active::before {
+  transform: scale(3.6);
+  background-color: transparent;
+  border-width: 0.5px;
+}
+
 /* ---------- Motion preferences ---------- */
 
 @media (prefers-reduced-motion: no-preference) {

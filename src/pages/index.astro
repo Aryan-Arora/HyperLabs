@@ -1,15 +1,17 @@
 ---
+/*
+  Home, in order: the room (hero), the marquee, the manifesto, the four pillars, how scroll becomes sale,
+  the Brief Builder (try it), why now (India in numbers), recent work, and the finale.
+*/
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import home from '@/data/home.json';
 import Hero from '@/components/home/Hero.astro';
 import Marquee from '@/components/home/Marquee.astro';
 import Positioning from '@/components/home/Positioning.astro';
 import Pillars from '@/components/home/Pillars.astro';
-import Connected from '@/components/infographics/Connected.astro';
 import Journey from '@/components/infographics/Journey.astro';
 import BriefBuilder from '@/components/home/BriefBuilder.astro';
 import IndiaShifts from '@/components/infographics/IndiaShifts.astro';
-import Bento from '@/components/home/Bento.astro';
 import WorkTeaser from '@/components/home/WorkTeaser.astro';
 import CtaBand from '@/components/CtaBand.astro';
 ---
@@ -19,11 +21,9 @@ import CtaBand from '@/components/CtaBand.astro';
   <Marquee />
   <Positioning />
   <Pillars />
-  <Connected />
   <Journey />
   <BriefBuilder />
   <IndiaShifts />
-  <Bento />
   <WorkTeaser />
   <CtaBand />
 </BaseLayout>

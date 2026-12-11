@@ -3,6 +3,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import about from '@/data/about.json';
 import SectionHeading from '@/components/SectionHeading.astro';
+import Connected from '@/components/infographics/Connected.astro';
 import StrategyOrbits from '@/components/infographics/StrategyOrbits.astro';
 import HowWeWork from '@/components/infographics/HowWeWork.astro';
 import FounderCard from '@/components/about/FounderCard.astro';
@@ -38,7 +39,9 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
     </div>
   </section>
 
-  <section class="section" aria-labelledby="orbits-title">
+  <Connected />
+
+  <section class="section on-cream-2" aria-labelledby="orbits-title">
     <div class="container">
       <SectionHeading id="orbits-title" eyebrow={orbits.eyebrow} heading={orbits.heading} twist={orbits.headingTwist} align="center" />
       <div data-reveal>
@@ -47,9 +50,9 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
     </div>
   </section>
 
-  <HowWeWork id="about-process" tone="cream-2" eyebrow={process.eyebrow} heading={process.heading} twist={process.headingTwist} />
+  <HowWeWork id="about-process" eyebrow={process.eyebrow} heading={process.heading} twist={process.headingTwist} />
 
-  <section class="section" aria-labelledby="founders-title">
+  <section class="section on-cream-2" aria-labelledby="founders-title">
     <div class="container">
       <SectionHeading id="founders-title" eyebrow={founders.eyebrow} heading={founders.heading} twist={founders.headingTwist} />
       <ul class="founders" role="list" data-reveal-stagger>
@@ -58,7 +61,7 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
     </div>
   </section>
 
-  <section class="section on-cream-2" aria-labelledby="values-title">
+  <section class="section" aria-labelledby="values-title">
     <div class="container">
       <SectionHeading id="values-title" eyebrow={values.eyebrow} heading={values.heading} twist={values.headingTwist} />
       <ol class="values" role="list" data-reveal-stagger>
