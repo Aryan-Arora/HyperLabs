@@ -22,4 +22,5 @@ Proposed: Astro + TypeScript, static output. See AGENTS.md. Not final.
 
 - [CONTEXT.md](CONTEXT.md): the business, audience and what is confirmed versus open
 - [DESIGN.md](DESIGN.md): palette, type, layout, motion and voice
-- [AGENTS.md](AGENTS.md): rules for AI coding agents (CLAUDE.md points here)
+- [AGENTS.md](AGENTS.md): rules for AI coding agents, including how Claude Code and Codex work in parallel (CLAUDE.md points here)
+- [TASKS.md](TASKS.md): the shared task board
