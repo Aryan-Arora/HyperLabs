@@ -1,0 +1,81 @@
+---
+/* Full-width maroon call to action with the orbit (PROMPT section 4.7). Default copy in site.json → ctaBand; any prop overrides it. */
+import site from '@/data/site.json';
+import Button from './Button.astro';
+import Orbit from './Orbit.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  twist?: string;
+  body?: string;
+}
+
+const c = site.ctaBand;
+const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body = c.body } = Astro.props;
+---
+
+<section class="cta-band on-maroon" aria-labelledby="cta-band-title">
+  <div class="cta-band__orbit" aria-hidden="true">
+    <Orbit drift />
+  </div>
+  <div class="container cta-band__inner">
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h2 id="cta-band-title" data-reveal="clip">{heading} {twist && <em>{twist}</em>}</h2>
+    <p class="lead cta-band__body" data-reveal>{body}</p>
+    <div class="cta-band__actions" data-reveal>
+      <Button href={c.primary.href} magnetic>{c.primary.label}</Button>
+      <Button href={c.secondary.href} variant="secondary">{c.secondary.label}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: var(--space-section);
+  }
+
+  .cta-band__orbit {
+    position: absolute;
+    z-index: -1;
+    right: -22vw;
+    bottom: -30%;
+    width: min(48rem, 110vw);
+    opacity: 0.55;
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .cta-band h2 {
+    max-width: 18ch;
+  }
+
+  .cta-band__body {
+    max-width: 44ch;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .cta-band__orbit {
+      right: -6vw;
+      top: 50%;
+      bottom: auto;
+      width: min(44rem, 55vw);
+      transform: translateY(-50%);
+      opacity: 0.8;
+    }
+  }
+</style>

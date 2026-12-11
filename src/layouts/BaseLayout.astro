@@ -39,6 +39,7 @@ const imageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -84,6 +85,9 @@ const imageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import '@/scripts/motion';
+    </script>
   </body>
 </html>
 

@@ -1,0 +1,48 @@
+---
+/* Recent work on Home. Renders nothing until a published case study exists (CONTEXT.md: never fake work). */
+import home from '@/data/home.json';
+import { getWork } from '@/lib/content';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Button from '@/components/Button.astro';
+import WorkCard from '@/components/cards/WorkCard.astro';
+
+const work = (await getWork()).slice(0, 3);
+const { work: copy } = home;
+---
+
+{
+  work.length > 0 && (
+    <section class="section on-cream-2" aria-labelledby="work-teaser-title">
+      <div class="container">
+        <SectionHeading id="work-teaser-title" eyebrow={copy.eyebrow} heading={copy.heading} />
+        <ul class="work-teaser" role="list" data-reveal-stagger>
+          {work.map((entry) => (
+            <li>
+              <WorkCard entry={entry} />
+            </li>
+          ))}
+        </ul>
+        <Button href="/work" variant="text" class="work-teaser__all">{copy.linkLabel}</Button>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .work-teaser {
+    display: grid;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .work-teaser {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  :global(.work-teaser__all) {
+    margin-top: var(--space-6);
+  }
+</style>

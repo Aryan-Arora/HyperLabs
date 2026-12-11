@@ -1,0 +1,20 @@
+---
+/* "Marketing · Strategy · Tech" with the logo's terracotta dots as separators. Strategy always sits in the middle. */
+import site from '@/data/site.json';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<p class:list={['descriptor', className]}>
+  {
+    site.descriptor.map((word, i) => (
+      <>
+        {i > 0 && <span class="dot" aria-hidden="true" />}
+        <span>{word}</span>
+      </>
+    ))
+  }
+</p>

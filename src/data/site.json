@@ -1,16 +1,35 @@
 {
   "name": "HyprLabs",
-  "descriptor": ["Marketing", "Strategy", "Tech"],
+  "descriptor": [
+    "Marketing",
+    "Strategy",
+    "Tech"
+  ],
   "defaultTitle": "HyprLabs · Marketing · Strategy · Tech",
   "defaultDescription": "HyprLabs is one team for the brand, marketing, website and technology work most businesses split across three agencies. Planned together, built to connect. From India.",
   "locale": "en_IN",
   "nav": [
-    { "label": "Services", "href": "/services" },
-    { "label": "Work", "href": "/work" },
-    { "label": "About", "href": "/about" },
-    { "label": "Contact", "href": "/contact" }
+    {
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "label": "Work",
+      "href": "/work"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
   ],
-  "cta": { "label": "Start a conversation", "href": "/contact" },
+  "cta": {
+    "label": "Start a conversation",
+    "href": "/contact"
+  },
   "footer": {
     "line": "A creative agency with a technology backbone. A technology agency with a creative soul.",
     "madeIn": "Made in India",
@@ -23,7 +42,27 @@
     "whatsapp": "{{TODO: WhatsApp number or wa.me link}}"
   },
   "social": [
-    { "label": "Instagram", "href": "{{TODO: Instagram profile URL}}" },
-    { "label": "LinkedIn", "href": "{{TODO: LinkedIn company page URL}}" }
-  ]
+    {
+      "label": "Instagram",
+      "href": "{{TODO: Instagram profile URL}}"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "{{TODO: LinkedIn company page URL}}"
+    }
+  ],
+  "ctaBand": {
+    "eyebrow": "Next step",
+    "heading": "Tell us where you want to be.",
+    "headingTwist": "We will work out the route together.",
+    "body": "A short conversation about your business, your goals and what is getting in the way. No pitch deck, no pressure.",
+    "primary": {
+      "label": "Start a conversation",
+      "href": "/contact"
+    },
+    "secondary": {
+      "label": "Explore services",
+      "href": "/services"
+    }
+  }
 }

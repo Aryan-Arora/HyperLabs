@@ -1,0 +1,49 @@
+---
+/*
+  Eyebrow + headline (+ optional intro) used to open every section.
+  The headline follows the brand pattern: a plain statement, then an italic twist.
+*/
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  twist?: string;
+  intro?: string;
+  id?: string;
+  level?: 'h1' | 'h2';
+  align?: 'start' | 'center';
+  class?: string;
+}
+
+const { eyebrow, heading, twist, intro, id, level = 'h2', align = 'start', class: className } = Astro.props;
+const Tag = level;
+---
+
+<div class:list={['section-heading', `section-heading--${align}`, className]}>
+  {eyebrow && <p class="eyebrow" data-reveal>{eyebrow}</p>}
+  <Tag id={id} data-reveal="clip">
+    {heading}{twist && <> <em>{twist}</em></>}
+  </Tag>
+  {intro && <p class="lead section-heading__intro" data-reveal>{intro}</p>}
+</div>
+
+<style>
+  .section-heading {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .section-heading--center {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .section-heading > :is(h1, h2) {
+    max-width: 18ch;
+  }
+
+  .section-heading__intro {
+    max-width: 44ch;
+    margin-top: var(--space-2);
+  }
+</style>

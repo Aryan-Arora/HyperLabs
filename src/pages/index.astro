@@ -1,13 +1,22 @@
 ---
-// Temporary placeholder so the layout can be checked. T-006 replaces this with the real Home page.
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import home from '@/data/home.json';
+import Hero from '@/components/home/Hero.astro';
+import Positioning from '@/components/home/Positioning.astro';
+import Pillars from '@/components/home/Pillars.astro';
+import Bento from '@/components/home/Bento.astro';
+import WorkTeaser from '@/components/home/WorkTeaser.astro';
+import CtaBand from '@/components/CtaBand.astro';
 ---
 
-<BaseLayout noindex>
-  <section class="section container">
-    <p class="eyebrow">Placeholder</p>
-    <h1>HyprLabs. <em>The site is being built.</em></h1>
-    <p class="lead measure">This page stands in until the Home page lands. The header, menu and footer around it are real.</p>
-    <div style="height: 120vh" aria-hidden="true"></div>
-  </section>
+<BaseLayout description={home.meta.description}>
+  <Hero />
+  <Positioning />
+  <Pillars />
+  {/* T-013 In pieces vs connected */}
+  {/* T-012 From scroll to sale */}
+  {/* T-014 India shifts */}
+  <Bento />
+  <WorkTeaser />
+  <CtaBand />
 </BaseLayout>

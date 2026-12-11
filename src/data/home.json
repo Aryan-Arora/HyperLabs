@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "description": "HyprLabs plans the strategy, makes the brand, runs the marketing and builds the tech as one team, so every piece connects. Marketing · Strategy · Tech, from India."
+  },
+  "hero": {
+    "headline": "Brand, marketing and tech.",
+    "headlineTwist": "Finally in the same room.",
+    "headlineOptions": [
+      "Brand, marketing and tech. *Finally in the same room.*",
+      "Most brands hire three agencies. *You need one that talks to itself.*",
+      "One team for the whole journey. *From the first idea to the last click.*"
+    ],
+    "promise": "We plan the strategy, make the brand, run the marketing and build the tech as one team, so every piece is built to work with the next.",
+    "primary": {
+      "label": "Start a conversation",
+      "href": "/contact"
+    },
+    "secondary": {
+      "label": "See how we work",
+      "href": "#scroll-to-sale"
+    }
+  },
+  "positioning": {
+    "eyebrow": "What we believe",
+    "statement": "A creative agency with a technology backbone.",
+    "statementTwist": "A technology agency with a creative soul.",
+    "body": "Most businesses hire a marketing agency, a design studio and a developer, then end up being the person who connects them. We are one team that plans it all together, so the Reel, the website and the dashboard are designed to work as one from the first day."
+  },
+  "pillars": {
+    "eyebrow": "What we do",
+    "heading": "Four disciplines.",
+    "headingTwist": "One brief.",
+    "intro": "Strategy sits in the middle, because every good piece of creative, marketing and tech starts with knowing where you are going.",
+    "linkLabel": "Explore"
+  },
+  "bento": {
+    "eyebrow": "What we build",
+    "heading": "The pieces of a business",
+    "headingTwist": "that has its digital act together.",
+    "items": [
+      {
+        "size": "feature",
+        "tone": "maroon",
+        "kicker": "Brand",
+        "title": "A brand people recognise before they read the name.",
+        "body": "Positioning, identity and a voice that stays consistent from the signboard to the story."
+      },
+      {
+        "size": "tall",
+        "tone": "cream-2",
+        "kicker": "Website",
+        "title": "A website that earns trust in seconds.",
+        "body": "Fast on a phone, clear on what you do, and built to turn a visit into an enquiry."
+      },
+      {
+        "size": "regular",
+        "tone": "cream",
+        "kicker": "Content",
+        "title": "Reels that stop the scroll.",
+        "body": "Content planned around what your audience cares about, not around a posting calendar."
+      },
+      {
+        "size": "regular",
+        "tone": "cream",
+        "kicker": "Campaigns",
+        "title": "Ads measured by enquiries, not likes.",
+        "body": "Meta and Google campaigns tuned to a cost per lead you agree on up front."
+      },
+      {
+        "size": "regular",
+        "tone": "cream",
+        "kicker": "Insight",
+        "title": "One dashboard that shows what worked.",
+        "body": "Marketing and sales numbers in one place, so the next decision is easier than the last."
+      },
+      {
+        "size": "wide",
+        "tone": "cream-2",
+        "kicker": "Systems",
+        "title": "Chat, CRM and automations that quietly do the follow-up.",
+        "body": "Leads captured on WhatsApp or your site, sorted, answered and handed to the right person."
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "Selected work",
+    "heading": "Recent work",
+    "linkLabel": "See all work"
+  }
+}
