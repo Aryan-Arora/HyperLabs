@@ -1,0 +1,288 @@
+---
+/*
+  "The room": the hero's interactive orbit. Brand, Marketing and Tech start scattered, fly in and settle
+  into orbit around a maroon Strategy core: the headline's "finally in the same room", acted out.
+  - Each planet follows a tilted ellipse with faked depth (smaller and fainter behind the core).
+  - The whole system leans gently toward the pointer.
+  - Hovering a planet (or its word in the headline, via data-word) lights both up and pauses that planet.
+  - Pauses off-screen and in background tabs. Under reduced motion it is a still composition.
+  Decorative: the headline carries the meaning, so the room is aria-hidden.
+*/
+interface Planet {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  planets: Planet[];
+  core: string;
+}
+
+const { planets, core } = Astro.props;
+// Orbits in a 600 x 600 box: radius x, radius y, tilt in degrees, seconds per revolution, starting phase.
+const orbits = [
+  { rx: 255, ry: 82, tilt: -18, period: 46, phase: 0.15 },
+  { rx: 220, ry: 104, tilt: 24, period: 58, phase: 0.55 },
+  { rx: 282, ry: 58, tilt: 6, period: 70, phase: 0.85 },
+];
+---
+
+<div class="room" data-room aria-hidden="true" data-orbits={JSON.stringify(orbits)}>
+  <div class="room__stage" data-room-stage>
+    <svg class="room__lines" viewBox="0 0 600 600" focusable="false">
+      <circle class="room__ring" cx="300" cy="300" r="190" />
+      <circle class="room__ring room__ring--inner" cx="300" cy="300" r="118" />
+      {orbits.map((o, i) => (
+        <ellipse class="room__orbit" data-orbit-line={planets[i]?.id} cx="300" cy="300" rx={o.rx} ry={o.ry} transform={`rotate(${o.tilt} 300 300)`} />
+      ))}
+    </svg>
+    <div class="room__core">
+      <span class="room__core-dot"></span>
+      <span class="room__core-label">{core}</span>
+    </div>
+    {
+      planets.map((p) => (
+        <span class="room__planet" data-planet={p.id}>
+          <span class="room__planet-dot" />
+          <span class="room__planet-label">{p.label}</span>
+        </span>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  type Orbit = { rx: number; ry: number; tilt: number; period: number; phase: number };
+
+  const room = document.querySelector<HTMLElement>('[data-room]');
+  const stage = room?.querySelector<HTMLElement>('[data-room-stage]');
+  if (room && stage) {
+    const orbits = JSON.parse(room.dataset['orbits'] ?? '[]') as Orbit[];
+    const planets = Array.from(room.querySelectorAll<HTMLElement>('[data-planet]'));
+    const words = Array.from(document.querySelectorAll<HTMLElement>('[data-word]'));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // Where each planet starts before flying in: scattered well outside its orbit.
+    const scatter = [
+      { x: -180, y: 40 },
+      { x: 720, y: -60 },
+      { x: 520, y: 700 },
+    ];
+    const ENTRY_MS = 1600;
+    const paused = new Set<string>();
+    const angles = orbits.map((o) => o.phase * Math.PI * 2);
+    let size = stage.clientWidth;
+    let last = performance.now();
+    let start = last;
+    let running = false;
+    let frame = 0;
+    let tilt = { x: 0, y: 0 };
+    let target = { x: 0, y: 0 };
+
+    const place = (now: number) => {
+      const dt = Math.min(now - last, 64) / 1000;
+      last = now;
+      const entry = reduce ? 1 : Math.min((now - start) / ENTRY_MS, 1);
+      const ease = 1 - Math.pow(1 - entry, 3);
+      const k = size / 600;
+
+      planets.forEach((el, i) => {
+        const o = orbits[i];
+        if (!o) return;
+        const id = el.dataset['planet'] ?? '';
+        if (!reduce && !paused.has(id)) angles[i] = (angles[i] ?? 0) + ((Math.PI * 2) / o.period) * dt;
+        const a = angles[i] ?? 0;
+        const t = (o.tilt * Math.PI) / 180;
+        const ex = o.rx * Math.cos(a);
+        const ey = o.ry * Math.sin(a);
+        const ox = 300 + ex * Math.cos(t) - ey * Math.sin(t);
+        const oy = 300 + ex * Math.sin(t) + ey * Math.cos(t);
+        const s = scatter[i] ?? { x: 300, y: 300 };
+        const x = s.x + (ox - s.x) * ease;
+        const y = s.y + (oy - s.y) * ease;
+        // Depth: sin(a) > 0 is the near side of the orbit.
+        const depth = Math.sin(a);
+        const scale = 0.82 + 0.18 * (depth + 1) / 2 + (paused.has(id) ? 0.08 : 0);
+        el.style.transform = `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        el.style.opacity = String((0.55 + 0.45 * (depth + 1) / 2) * (0.3 + 0.7 * ease));
+        el.style.zIndex = depth > 0 ? '3' : '1';
+      });
+
+      tilt.x += (target.x - tilt.x) * 0.06;
+      tilt.y += (target.y - tilt.y) * 0.06;
+      stage.style.transform = `rotateX(${tilt.y.toFixed(2)}deg) rotateY(${tilt.x.toFixed(2)}deg)`;
+
+      if (running) frame = requestAnimationFrame(place);
+    };
+
+    const play = () => {
+      if (running || reduce) return;
+      running = true;
+      last = performance.now();
+      frame = requestAnimationFrame(place);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(frame);
+    };
+
+    // Light a planet and its headline word together.
+    const light = (id: string, on: boolean) => {
+      if (on) paused.add(id);
+      else paused.delete(id);
+      room.querySelector(`[data-planet="${id}"]`)?.classList.toggle('is-lit', on);
+      room.querySelector(`[data-orbit-line="${id}"]`)?.classList.toggle('is-lit', on);
+      words.forEach((w) => w.dataset['word'] === id && w.classList.toggle('is-lit', on));
+      if (reduce) place(performance.now());
+    };
+    planets.forEach((el) => {
+      const id = el.dataset['planet'] ?? '';
+      el.addEventListener('pointerenter', () => light(id, true));
+      el.addEventListener('pointerleave', () => light(id, false));
+    });
+    words.forEach((w) => {
+      const id = w.dataset['word'] ?? '';
+      w.addEventListener('pointerenter', () => light(id, true));
+      w.addEventListener('pointerleave', () => light(id, false));
+    });
+
+    if (finePointer && !reduce) {
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          target = { x: (e.clientX / window.innerWidth - 0.5) * 14, y: -(e.clientY / window.innerHeight - 0.5) * 10 };
+        },
+        { passive: true },
+      );
+    }
+
+    new ResizeObserver(() => {
+      size = stage.clientWidth;
+      if (!running) place(performance.now());
+    }).observe(stage);
+
+    new IntersectionObserver(([entry]) => (entry?.isIntersecting ? play() : stop())).observe(room);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
+
+    start = performance.now();
+    place(start);
+  }
+</script>
+
+<style>
+  .room {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    perspective: 1200px;
+  }
+
+  .room__stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .room__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .room__ring {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    opacity: 0.45;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .room__ring--inner {
+    stroke-dasharray: 2 6;
+    opacity: 0.5;
+  }
+
+  .room__orbit {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition:
+      stroke var(--dur-base) var(--ease-out),
+      stroke-width var(--dur-base) var(--ease-out);
+  }
+
+  .room__orbit.is-lit {
+    stroke: var(--maroon);
+    stroke-width: 1.75;
+  }
+
+  .room__core {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    transform: translate(-50%, -0.55rem);
+  }
+
+  .room__core-dot {
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background-color: var(--maroon);
+    box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--maroon) 12%, transparent);
+  }
+
+  .room__core-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+    color: var(--color-heading);
+  }
+
+  .room__planet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.45em 1em 0.45em 0.6em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    white-space: nowrap;
+    cursor: default;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .room__planet-dot {
+    width: 0.55em;
+    height: 0.55em;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+
+  .room__planet.is-lit {
+    background-color: var(--maroon);
+    border-color: var(--maroon);
+    color: var(--cream);
+  }
+
+  .room__planet.is-lit .room__planet-dot {
+    background-color: var(--blush);
+  }
+</style>

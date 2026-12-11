@@ -18,6 +18,26 @@
     "secondary": {
       "label": "See how we work",
       "href": "#scroll-to-sale"
+    },
+    "room": {
+      "core": "Strategy",
+      "planets": [
+        {
+          "id": "brand",
+          "label": "Brand",
+          "word": "Brand"
+        },
+        {
+          "id": "marketing",
+          "label": "Marketing",
+          "word": "marketing"
+        },
+        {
+          "id": "tech",
+          "label": "Tech",
+          "word": "tech"
+        }
+      ]
     }
   },
   "positioning": {
