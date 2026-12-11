@@ -16,7 +16,6 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | owner: claude | branch: claude/T-001-scaffold | since: 2026-12-11 | touches: package.json, package-lock.json, astro.config.mjs, tsconfig.json, .editorconfig, .nvmrc, .gitignore, src/ (placeholder index page and empty folders only)
 - [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted DM Serif Display + DM Sans | owner: claude | branch: claude/T-002-tokens-fonts (stacked on claude/T-001-scaffold) | since: 2026-12-11 | touches: src/styles/tokens.css, src/styles/global.css, public/fonts/, src/pages/styleguide.astro
 - [ ] T-003 BaseLayout with SEO head, header (logo), footer | owner: claude | branch: claude/T-003-base-layout (stacked on claude/T-002-tokens-fonts) | since: 2026-12-11 | touches: src/layouts/BaseLayout.astro, src/components/SiteHeader.astro, src/components/SiteFooter.astro, src/components/MobileMenu.astro, src/components/Logo.astro, src/assets/brand/, src/data/site.json, src/pages/index.astro (placeholder only), src/pages/styleguide.astro
 - [ ] T-004 Content collections: services.json (all launch: false), pillars.json, work collection schema | owner: claude | branch: claude/T-004-services-data (stacked on claude/T-003-base-layout) | since: 2026-12-11 | touches: src/content.config.ts, src/content/services.json, src/content/pillars.json, src/lib/content.ts
@@ -35,12 +34,16 @@ Entry format:
 
 ## In review
 
-_Nothing yet._
+- [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | owner: claude | branch: claude/T-001-scaffold | since: 2026-12-11 | touches: package.json, package-lock.json, astro.config.mjs, tsconfig.json, .editorconfig, .nvmrc, .gitignore, src/ (placeholder index page and empty folders only) | PR: [claude] T-001
+  Handoff (claude, 2026-12-11)
+  Done: Astro 7.5 + TypeScript strictest, static output, npm scripts (dev, build = astro check + build, preview, check), .editorconfig, .nvmrc (Node 24), @/* path alias, empty folders from AGENTS.md, placeholder index page.
+  Not done / next: T-002 tokens + fonts, T-004 services data can start now.
+  Placeholders added: {{TODO: final production domain}} in astro.config.mjs.
+  Watch out: Astro 7 needs Node >= 22.23.4. Placeholder index page is noindex; T-006 replaces it.
 
 ## Backlog
 
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
-
 
 After T-003 merges, T-006 to T-011 touch separate files, so Claude and Codex can take them in parallel.
 

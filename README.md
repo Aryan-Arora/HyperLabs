@@ -16,7 +16,18 @@ Pre-launch. The brand system (logo, palette, typography, tagline) is still in de
 
 ## Stack
 
-Proposed: Astro + TypeScript, static output. See AGENTS.md. Not final.
+Astro 7 + TypeScript (strictest), static output. See AGENTS.md.
+
+## Run locally
+
+Needs Node 22.23.4 or newer (`.nvmrc` pins Node 24). With fnm or nvm installed, `fnm use` / `nvm use` picks it up.
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # astro check (types) + static build to dist/
+npm run preview  # serve the built site
+```
 
 ## For anyone building the site
 
