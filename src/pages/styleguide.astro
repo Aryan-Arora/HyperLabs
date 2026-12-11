@@ -2,9 +2,8 @@
 /*
   Internal style specimen for founders and agents: every token from tokens.css on one page.
   Not linked from the site and marked noindex. {{TODO: decide whether /styleguide ships at launch}}
-  Uses its own minimal <head> until BaseLayout (T-003) exists.
 */
-import '@/styles/global.css';
+import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const colours = [
   { token: '--cream', use: 'Main background' },
@@ -39,25 +38,13 @@ const scale = [
 ];
 ---
 
-<!doctype html>
-<html lang="en-IN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Style specimen · HyprLabs</title>
-    <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+<BaseLayout title="Style specimen" description="Internal: every HyprLabs design token on one page." noindex>
 
-    <main id="main">
-      <header class="section container">
+      <div class="section container">
         <p class="eyebrow">Internal · Design tokens</p>
         <h1>Style specimen. <em>Everything in one place.</em></h1>
         <p class="lead measure">Every colour, type size and detail the site is built from. Change a value in <code>src/styles/tokens.css</code> and this page follows.</p>
-      </header>
+      </div>
 
       <section class="section container" aria-labelledby="colour">
         <p class="eyebrow">01</p>
@@ -164,16 +151,13 @@ const scale = [
           <p class="lead measure">Body text in cream-on-maroon, accents in blush, and <a href="#main">links in cream</a>.</p>
         </div>
       </section>
-    </main>
-
     <script>
       const root = getComputedStyle(document.documentElement);
       document.querySelectorAll<HTMLElement>('.hex[data-token]').forEach((el) => {
         el.textContent = root.getPropertyValue(el.dataset['token'] ?? '').trim().toUpperCase();
       });
     </script>
-  </body>
-</html>
+</BaseLayout>
 
 <style>
   h2 {

@@ -1,0 +1,175 @@
+---
+/*
+  Site footer: full logo, the founders' philosophy line, navigation, contact, socials,
+  "Made in India" and the year.
+  Contact and social values that are still {{TODO}} in src/data/site.json are hidden in
+  production builds and shown as dashed placeholders in dev, so nothing broken ships.
+*/
+import site from '@/data/site.json';
+import { isPlaceholder } from '@/lib/placeholder';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+const showTodos = import.meta.env.DEV;
+const year = new Date().getFullYear();
+
+const email = site.contact.email;
+const whatsapp = site.contact.whatsapp;
+const social = site.social.filter((s) => showTodos || !isPlaceholder(s.href));
+const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${whatsapp.replace(/\D/g, '')}`;
+---
+
+<footer class="site-footer on-cream-2">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a href="/" class="site-footer__logo" aria-label={`${site.name}, home`}>
+          <Logo variant="full" width={240} decorative loading="lazy" />
+        </a>
+        <p class="site-footer__line">{site.footer.line}</p>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="footer-explore">
+        <h2 class="eyebrow" id="footer-explore">{site.footer.navHeading}</h2>
+        <ul role="list">
+          {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="eyebrow">{site.footer.contactHeading}</h2>
+        <ul role="list">
+          {
+            !isPlaceholder(email) ? (
+              <li><a href={`mailto:${email}`}>{email}</a></li>
+            ) : (
+              showTodos && <li class="todo">Email: {email}</li>
+            )
+          }
+          {
+            !isPlaceholder(whatsapp) ? (
+              <li><a href={whatsappHref} rel="noopener">WhatsApp</a></li>
+            ) : (
+              showTodos && <li class="todo">WhatsApp: {whatsapp}</li>
+            )
+          }
+          <li>
+            <Button href={site.cta.href} variant="text">{site.cta.label}</Button>
+          </li>
+        </ul>
+      </div>
+
+      {
+        social.length > 0 && (
+          <div class="site-footer__col">
+            <h2 class="eyebrow">{site.footer.socialHeading}</h2>
+            <ul role="list">
+              {social.map((s) =>
+                isPlaceholder(s.href) ? (
+                  <li class="todo">{s.label}: {s.href}</li>
+                ) : (
+                  <li><a href={s.href} rel="noopener">{s.label}</a></li>
+                ),
+              )}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="site-footer__base small">
+      <p>© {year} {site.name}</p>
+      <p class="site-footer__made"><span class="dot" aria-hidden="true"></span>{site.footer.madeIn}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-9) var(--space-6);
+    border-top: var(--border-hairline);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-7) var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .site-footer__logo {
+    display: block;
+    width: 13rem;
+  }
+
+  .site-footer__line {
+    max-width: 26rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-lead);
+    line-height: 1.35;
+    color: var(--color-heading);
+  }
+
+  .site-footer__col h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .site-footer__col ul {
+    display: grid;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__col a:not(.btn) {
+    color: var(--color-heading);
+    text-decoration-color: transparent;
+  }
+
+  .site-footer__col a:not(.btn):hover {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .todo {
+    width: fit-content;
+    padding: 0.1em 0.5em;
+    border: 1px dashed var(--color-accent);
+    border-radius: 4px;
+    font-size: var(--step-small);
+    color: var(--color-accent-text);
+  }
+
+  .site-footer__base {
+    margin-top: var(--space-9);
+    padding-top: var(--space-5);
+    border-top: var(--border-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    color: var(--color-accent-text);
+  }
+
+  .site-footer__made {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+    }
+
+    .site-footer__brand {
+      grid-column: auto;
+    }
+  }
+</style>

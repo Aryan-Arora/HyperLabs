@@ -1,19 +1,13 @@
 ---
-// Temporary placeholder so the scaffold builds. T-006 replaces this with the real Home page.
+// Temporary placeholder so the layout can be checked. T-006 replaces this with the real Home page.
+import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="en-IN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HyprLabs</title>
-    <meta name="robots" content="noindex" />
-  </head>
-  <body>
-    <main>
-      <h1>HyprLabs</h1>
-      <p>Marketing · Strategy · Tech. The site is being built.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout noindex>
+  <section class="section container">
+    <p class="eyebrow">Placeholder</p>
+    <h1>HyprLabs. <em>The site is being built.</em></h1>
+    <p class="lead measure">This page stands in until the Home page lands. The header, menu and footer around it are real.</p>
+    <div style="height: 120vh" aria-hidden="true"></div>
+  </section>
+</BaseLayout>
