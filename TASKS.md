@@ -16,7 +16,6 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-014 Infographic: India shifts stat strip with sourced stat cards (Home) | owner: claude | branch: claude/T-014-india-stats (stacked on claude/T-013-connected) | since: 2026-12-11 | touches: src/components/infographics/IndiaShifts.astro, src/components/cards/StatCard.astro, src/data/stats.json, src/pages/index.astro
 - [ ] T-016 Infographic: How we work timeline (Services, About) | owner: claude | branch: claude/T-016-how-we-work (stacked on claude/T-014-india-stats) | since: 2026-12-11 | touches: src/components/infographics/HowWeWork.astro, src/data/process.json
 - [ ] T-007 Services page from services.json | owner: claude | branch: claude/T-007-services (stacked on claude/T-016-how-we-work) | since: 2026-12-11 | touches: src/pages/services.astro, src/components/services/, src/components/cards/ServiceCard.astro, src/data/services-page.json
 - [ ] T-008 Work page with honest empty state and case study template | owner: claude | branch: claude/T-008-work (stacked on claude/T-007-services) | since: 2026-12-11 | touches: src/pages/work/, src/components/cards/WorkCard.astro, src/data/work-page.json
@@ -27,6 +26,12 @@ Entry format:
 
 ## In review
 
+- [ ] T-014 Infographic: India shifts stat strip with sourced stat cards (Home) | owner: claude | branch: claude/T-014-india-stats (stacked on claude/T-013-connected) | since: 2026-12-11 | touches: src/components/infographics/IndiaShifts.astro, src/components/cards/StatCard.astro, src/data/stats.json, src/pages/index.astro | PR: [claude] T-014
+  Handoff (claude, 2026-12-11)
+  Done: stats.json (only the six verified figures from PROMPT section 6, each with its source; five featured), StatCard (big number, context, So what, source; number counts up once in view, final value for screen readers and no-JS), IndiaShifts strip (snap-scrolling region on mobile, editorial grid from tablet up).
+  Not done / next: none.
+  Placeholders added: none. 'So what' lines are new copy for founders to review.
+  Watch out: never add a statistic to stats.json without a founder-approved, citable source.
 - [ ] T-013 Infographic: In pieces vs connected (Home) | owner: claude | branch: claude/T-013-connected (stacked on claude/T-012-journey) | since: 2026-12-11 | touches: src/components/infographics/Connected.astro, src/pages/index.astro, src/data/home.json | PR: [claude] T-013
   Handoff (claude, 2026-12-11)
   Done: Connected.astro: 'The usual way' panel (three suppliers, broken dashed links, 'Nobody connecting the three.') beside a maroon 'With HyprLabs' panel whose three nodes move from scattered into a triangle and whose links then draw in when in view. HTML labels, figcaptions and a visually hidden description per diagram. Copy in home.json → connected.

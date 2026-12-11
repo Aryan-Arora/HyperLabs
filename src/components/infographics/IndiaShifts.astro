@@ -1,0 +1,124 @@
+---
+/*
+  "India shifts" strip (PROMPT section 5.4): the verified figures from stats.json (featured ones), each with
+  its source. A horizontal, snap-scrolling strip on mobile; an editorial grid from tablet up.
+*/
+import data from '@/data/stats.json';
+import SectionHeading from '@/components/SectionHeading.astro';
+import StatCard from '@/components/cards/StatCard.astro';
+
+const stats = data.stats.filter((s) => s.featured);
+const { section } = data;
+---
+
+<section class="section india" aria-labelledby="india-title">
+  <div class="container">
+    <SectionHeading id="india-title" eyebrow={section.eyebrow} heading={section.heading} twist={section.headingTwist} intro={section.intro} />
+  </div>
+  <div class="india__scroller" role="region" aria-label="India in numbers, scrolls sideways on small screens" tabindex="0">
+    <ul class="container india__strip" role="list" data-reveal-stagger data-count-group>
+      {
+        stats.map((s, i) => (
+          <li class:list={['india__item', { 'india__item--feature': i === 0 }]}>
+            <StatCard
+              value={s.value}
+              suffix={s.suffix}
+              srValue={'srValue' in s ? s.srValue : undefined}
+              context={s.context}
+              soWhat={s.soWhat}
+              source={s.source}
+              size={i === 0 ? 'feature' : 'regular'}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Count each number up from zero once, when the strip comes into view.
+  const group = document.querySelector<HTMLElement>('[data-count-group]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (group && !reduce && 'IntersectionObserver' in window) {
+    const numbers = Array.from(group.querySelectorAll<HTMLElement>('[data-count]'));
+    const run = () => {
+      const start = performance.now();
+      const duration = 1200;
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        numbers.forEach((el) => {
+          el.textContent = String(Math.round(Number(el.dataset['count']) * eased));
+        });
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    numbers.forEach((el) => (el.textContent = '0'));
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        run();
+      }
+    }, { rootMargin: '0px 0px -15% 0px' });
+    io.observe(group);
+  }
+</script>
+
+<style>
+  .india__scroller {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .india__scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .india__scroller:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .india__strip {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(84vw, 22rem);
+    gap: var(--space-4);
+    padding-bottom: var(--space-2);
+    list-style: none;
+  }
+
+  .india__item {
+    scroll-snap-align: start;
+    scroll-margin-inline: var(--gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .india__scroller {
+      overflow: visible;
+    }
+
+    .india__strip {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-columns: auto;
+    }
+
+    .india__item--feature {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .india__strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .india__item--feature {
+      grid-column: span 2;
+    }
+  }
+</style>

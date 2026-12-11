@@ -1,0 +1,66 @@
+{
+  "_note": "Only figures from PROMPT.md section 6 (HyprLabs' first Instagram carousel), each with its source. Do not add a statistic without a founder approving it and a citable source.",
+  "section": {
+    "eyebrow": "Why now",
+    "heading": "Marketing in India has changed.",
+    "headingTwist": "Most brands haven't.",
+    "intro": "Recent numbers that explain why brand, content, chat and data now have to work as one."
+  },
+  "stats": [
+    {
+      "id": "digital-ad-spend",
+      "featured": true,
+      "value": 59,
+      "suffix": "%",
+      "context": "of India's ad spend was digital in 2025, ₹71,621 crore. It was 12% in 2016, and is forecast to reach about 70% by 2027.",
+      "soWhat": "Your customers are already here. The question is whether your brand is.",
+      "source": "dentsu-e4m Digital Advertising Report 2026"
+    },
+    {
+      "id": "short-video",
+      "featured": true,
+      "value": 588,
+      "suffix": "M",
+      "srValue": "588 million",
+      "context": "Indians watch short video: 61% of everyone online.",
+      "soWhat": "The first three seconds of a Reel now do the work of a shop window.",
+      "source": "IAMAI–Kantar, Internet in India 2025"
+    },
+    {
+      "id": "chat-with-business",
+      "featured": true,
+      "value": 91,
+      "suffix": "%",
+      "context": "of online adults in India chat with a business every week.",
+      "soWhat": "If your reply is slow, a competitor's is not.",
+      "source": "Kantar 2025, cited by Meta"
+    },
+    {
+      "id": "ai-features",
+      "featured": true,
+      "value": 44,
+      "suffix": "%",
+      "context": "of Indian internet users use AI features.",
+      "soWhat": "Being found now means being understood by AI, not just by search.",
+      "source": "IAMAI–Kantar, Internet in India 2025"
+    },
+    {
+      "id": "regional-briefs",
+      "featured": true,
+      "value": 62,
+      "suffix": "%",
+      "context": "of creators are getting more regional-language briefs.",
+      "soWhat": "Reach in India increasingly speaks more than one language.",
+      "source": "Kofluence, Decoding Influence 2026"
+    },
+    {
+      "id": "ai-decide-faster",
+      "featured": false,
+      "value": 84,
+      "suffix": "%",
+      "context": "of AI Overview and AI Mode users in India decide faster.",
+      "soWhat": "Clear answers on your website shorten the path to a sale.",
+      "source": "Google/Ipsos, December 2025"
+    }
+  ]
+}
