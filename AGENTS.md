@@ -20,7 +20,8 @@ The marketing website and portfolio for HyprLabs, a premium Marketing · Strateg
 
 - **Astro** (latest stable) with TypeScript, outputting a static site. Chosen because the site is content-led, must be very fast on mobile, and needs good SEO.
 - Styling: plain CSS with custom properties for every design token (`src/styles/tokens.css`). Tailwind is acceptable if the founders prefer it, but tokens must still live in one place.
-- Fonts: Fraunces and DM Sans, self-hosted woff2 in `public/fonts/`.
+- Fonts: DM Serif Display and DM Sans, self-hosted woff2 in `public/fonts/` (see DESIGN.md section 4).
+- Logo: approved image files in `public/brand/`. Use them; never retype the wordmark in a font.
 - Content: Markdown or JSON content collections, so copy and services can change without touching components.
 - Forms: a provider such as Formspree, Web3Forms or a serverless function [Open].
 - Hosting: Vercel or Netlify [Open]. Do not deploy anything without being asked.
@@ -31,7 +32,7 @@ If you think another stack is clearly better, say why in your summary instead of
 
 ```
 src/
-  components/      Wordmark, Orbit, Button, Section, ServiceCard, ProcessStep, ContactForm
+  components/      Logo, Orbit, Button, Section, ServiceCard, ProcessStep, ContactForm
   layouts/         BaseLayout (head, meta, fonts, header, footer)
   pages/           index, services, work, about, contact, 404
   content/

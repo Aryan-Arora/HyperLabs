@@ -91,9 +91,9 @@ Revenue direction [Proposed]: recurring retainers (marketing, maintenance, suppo
 
 ## 7. Where things stand
 
-**Confirmed:** founders; the name; marketing + tech supported by strategy and creativity; premium and artistic personality; mainly light palette; full-name wordmark, no H monogram; appeal to all ages.
+**Confirmed:** founders; the name; the logo (December 2026, files in `public/brand/`); marketing + tech supported by strategy and creativity; premium and artistic personality; mainly light palette; full-name wordmark, no H monogram; appeal to all ages.
 
-**In progress:** final logo, final palette, typography, tagline, brand guidelines, service catalogue, this website and the portfolio.
+**In progress:** exact palette hex codes, vector logo file, typography, tagline, brand guidelines, service catalogue, this website and the portfolio.
 
 **Not decided:** founder roles, equity, capital, legal structure, registration, pricing, packages, budget, revenue and sales targets, niche, hiring, launch date.
 

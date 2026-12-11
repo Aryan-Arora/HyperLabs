@@ -2,7 +2,7 @@
 
 How the website should look, read and feel. Tags follow CONTEXT.md: **[Confirmed]**, **[Proposed]**, **[Open]**.
 
-The final logo, palette and typography are **not locked**. Build everything on design tokens (CSS custom properties) so a palette or font swap is a one-file change.
+The **logo is final** (December 2026). The exact palette hex codes and the typography are still working choices, so build everything on design tokens (CSS custom properties) so a colour or font swap is a one-file change.
 
 ---
 
@@ -15,27 +15,51 @@ Premium, artistic, contemporary, refined [Confirmed]. Youthful creativity with m
 - Generous whitespace. Few elements per screen. Let one idea land at a time.
 - Avoid: corporate stiffness, childish or loud visuals, neon gradients, glassmorphism, trend-of-the-month effects, and stock imagery of laptops, handshakes, rockets, megaphones or rising charts.
 
-Reference: our first Instagram carousel (December 2026) already sets the look, and the colours, fonts and components below are taken from it. The site should feel like the same brand.
+References: the approved logo (`public/brand/`) and our first Instagram carousel (December 2026). The colours and components below come from them. The site should feel like the same brand.
 
-## 2. Wordmark and logo
+## 2. Logo [Confirmed, December 2026]
 
-- Always the **full name "HyprLabs"** as the primary mark [Confirmed]. No standalone H monogram as the main logo [Confirmed].
-- Title case with capital H and L [Confirmed].
-- Final logo [Open]. Until it exists, set the wordmark in the display serif (Fraunces, weight 500, letter-spacing -0.01em) in maroon. Keep it as a single component (`<Wordmark />` or equivalent) so the real logo drops in later.
-- Supporting graphics [Proposed]: elegant orbital lines, flowing waves or minimal abstract shapes that sit behind or beside the name, never over it. The carousel uses two tilted ellipses and a faint circle in terracotta with a maroon centre dot. Reuse that orbit motif for the hero and the final call to action.
-- Light backgrounds first [Confirmed].
+The founders have approved the logo. Files are in `public/brand/`:
 
-## 3. Colour
+| File | Use |
+|---|---|
+| `hyprlabs-logo-transparent.png` | Header, footer, anywhere on a light background (cream, cream-2, white) |
+| `hyprlabs-logo-cream-tight.png` | Logo on its own cream panel, tightly cropped |
+| `hyprlabs-logo-cream.png` | Original upload with generous margins, for social and press |
 
-### Leading palette [Proposed]
+What the logo is:
+
+- The **full name "HyprLabs"** in a high-contrast editorial serif with ball terminals (see the tail of the y, the r and the a), maroon on warm cream.
+- Below it, the descriptor **MARKETING • STRATEGY • TECH** in a light geometric sans, all caps, very wide tracking, maroon, with the two separators as small **terracotta dots**.
+- No monogram, no icon [Confirmed].
+
+Rules:
+
+- Use the image files. Never retype the wordmark in a web font as the logo.
+- Keep clear space around it of at least the height of the "H".
+- Minimum width: about 120px with the descriptor, 88px without. Below 160px wide (for example the mobile header), use a version without the descriptor line, cropped from the same artwork.
+- On maroon backgrounds, use a cream version of the logo (recolour the artwork; do not place the maroon logo on maroon).
+- Never stretch, outline, add shadows or effects, rotate, or change its colours outside the palette.
+- `{{TODO: vector SVG master of the logo from the designer}}`. The current files are raster PNGs traced from one upload, so they will look soft at very large sizes. Use them at 2x for retina and do not scale them beyond the source width (1875px).
+- Favicon and app icons: use the "H" from the wordmark on cream or maroon as a **small-size icon only**. This is not a monogram logo and must not appear anywhere else.
+
+Supporting graphics [Proposed]: elegant orbital lines, flowing waves or minimal abstract shapes that sit behind or beside content, never over the logo. The carousel uses two tilted ellipses and a faint circle in terracotta with a maroon centre dot. Reuse that orbit motif for the hero and the final call to action. The terracotta dot from the logo is a natural recurring accent (bullets, separators, progress markers).
+
+Light backgrounds first [Confirmed].
+
+## 3. Colour [Current direction: cream, maroon, terracotta]
+
+The logo uses the cream / maroon / terracotta palette, so this is now the working palette for the site. The exact hex codes still need the designer's sign-off: the values sampled from the logo file are maroon about `#7E162C` and terracotta about `#CA8165`, a little different from the tokens below because of image compression. `{{TODO: exact brand hex codes from the logo source file}}`. Until then, use the tokens below.
+
+### Core
 
 | Token | Hex | Use |
 |---|---|---|
 | `--cream` | `#FFF0E2` | Main background |
-| `--maroon` | `#761D35` | Wordmark, headings, primary buttons, dark sections |
+| `--maroon` | `#761D35` | Headings, primary buttons, dark sections |
 | `--terracotta` | `#C37D69` | Lines, dots, borders, illustration. **Decorative only.** |
 
-### Supporting tones (already used in the carousel) [Proposed]
+### Supporting tones (already used in the carousel)
 
 | Token | Hex | Use |
 |---|---|---|
@@ -58,32 +82,22 @@ Reference: our first Instagram carousel (December 2026) already sets the look, a
 | **terracotta `#C37D69` on cream** | **2.9 : 1** | **Fails. Never use for text.** |
 | cream on terracotta | 2.9 : 1 | Fails. No buttons with cream text on terracotta. |
 
-### Alternative palettes the founders explored [Open]
-
-Keep these as swappable themes so the founders can compare them on the real site.
-
-| Theme | Background | Wordmark | Accent |
-|---|---|---|---|
-| Rosewood | `#F2E0DF` | `#602C3A` | `#B77580` |
-| Soft Sage | `#F3F3E8` | `#34483D` | `#9DAB91` |
-| Editorial Red | `#FAF5EA` | `#9C272B` | `#594036` |
-
-The original butter yellow / brown / maroon palette has been set aside.
+The alternative palettes explored earlier (Rosewood, Soft Sage, Editorial Red) and the original butter yellow / brown / maroon palette are set aside now that the logo is final. Do not build theme switching for them.
 
 ## 4. Typography
 
-Direction [Confirmed]: an editorial serif paired with a minimal modern sans. Quality and creative confidence, not generic tech startup.
+Direction [Confirmed]: an editorial serif paired with a minimal modern sans, matching the logo. Quality and creative confidence, not generic tech startup.
 
-Working pair [Proposed, from the carousel]:
+Working pair [Proposed: chosen to sit close to the logo]:
 
-- **Display: Fraunces** (variable, 300–700, with italics). Headlines at weight 400, tight tracking (-0.02em). Italic used for the second half of a headline, in terracotta-ink, to add voice: *"Marketing in India changed this year. Most brands didn't."*
-- **Body and UI: DM Sans** (400, 500, 700).
-- Eyebrows and labels: DM Sans 500, uppercase, letter-spacing about 0.18em, terracotta-ink, small size.
-- Descriptor `Marketing · Strategy · Tech`: uppercase, wide tracking (about 0.24em).
+- **Display: DM Serif Display** (Google Fonts, OFL, regular and italic). Its high contrast, sharp serifs and ball terminals are the closest free match to the wordmark, so headlines feel like part of the same family as the logo. Use it for H1 to H3, big numbers in infographics, and pull quotes. Tracking about -0.01em at large sizes. Italic for the second half of a headline, in terracotta-ink, to add voice: *"Marketing in India changed this year. Most brands didn't."*
+- **Body and UI: DM Sans** (variable, 400–700). Same design family as DM Serif, so the pairing is coherent.
+- **Eyebrows, labels and the descriptor:** DM Sans 500, uppercase, letter-spacing 0.18–0.3em, echoing the descriptor under the logo. Use the terracotta dot `•` as the separator, as in the logo.
+- Fallback if DM Serif Display feels too heavy in long headings: **Fraunces** (used in the first Instagram carousel), optical size high, weight 400–500.
 
-Both are free Google Fonts (OFL). Self-host them as woff2 with `font-display: swap`. Final brand fonts [Open], so keep font families in tokens.
+Self-host the fonts as woff2 with `font-display: swap` and preload the display font. Keep font families in tokens so a final brand font can replace them in one place. Final licensed brand fonts [Open].
 
-Suggested fluid scale: hero 56–112px, section heading 36–64px, body 17–20px with line-height about 1.5. Keep line length around 60–75 characters.
+Suggested fluid scale: hero 56–120px, section heading 36–72px, big infographic numbers 64–160px, body 17–20px with line-height about 1.55. Keep line length around 60–75 characters.
 
 ## 5. Layout and components
 

@@ -21,10 +21,10 @@ _Nothing yet._
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
 
 - [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | touches: root config, package.json, lockfile
-- [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted Fraunces + DM Sans | touches: src/styles/, public/fonts/ | needs: T-001
-- [ ] T-003 BaseLayout with SEO head, header (Wordmark), footer | touches: src/layouts/, header/footer components | needs: T-002
+- [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted DM Serif Display + DM Sans | touches: src/styles/, public/fonts/ | needs: T-001
+- [ ] T-003 BaseLayout with SEO head, header (logo), footer | touches: src/layouts/, header/footer components | needs: T-002
 - [ ] T-004 `services.json` from CONTEXT.md, all `launch: false`, plus content schema | touches: src/content/ | needs: T-001
-- [ ] T-005 Wordmark and Orbit components | touches: src/components/Wordmark*, Orbit* | needs: T-002
+- [ ] T-005 Logo and Orbit components, favicon set | touches: src/components/Logo*, Orbit* | needs: T-002
 - [ ] T-006 Home page sections | touches: src/pages/index*, home section components | needs: T-003, T-005
 - [ ] T-007 Services page from services.json | touches: src/pages/services* | needs: T-003, T-004
 - [ ] T-008 Work page with honest empty state | touches: src/pages/work*, src/content/work/ | needs: T-003
@@ -36,4 +36,4 @@ After T-003 merges, T-006 to T-011 touch separate files, so Claude and Codex can
 
 ## Done
 
-_Nothing yet._
+- [x] T-000 Repo setup: brief docs, agent rules, approved logo in public/brand/, PROMPT.md | owner: claude (with aryan) | 2026-12-11
