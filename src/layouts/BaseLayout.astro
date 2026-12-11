@@ -13,7 +13,7 @@ interface Props {
   title?: string;
   /** Unique meta description for this page (aim for 120–160 characters). */
   description?: string;
-  /** Absolute path or URL of a 1200x630 share image. T-011 adds per-page images. */
+  /** Absolute path or URL of a 1200x630 share image. Defaults to public/og/<section>.png. */
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: 'website' | 'article';
@@ -32,7 +32,26 @@ const {
 
 const fullTitle = title ? `${title} · ${site.name}` : site.defaultTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+
+// Share images live in public/og/ (made by scripts/generate-og.py). Main pages get their own; others the default.
+const ogBySection: Record<string, string> = { '': 'home', services: 'services', work: 'work', about: 'about', contact: 'contact' };
+const section = Astro.url.pathname.split('/')[1] ?? '';
+const imageUrl = new URL(ogImage ?? `/og/${ogBySection[section] ?? 'default'}.png`, Astro.site).href;
+const imageAlt = ogImageAlt ?? `${fullTitle}: the HyprLabs logo and page title on cream with the orbit motif.`;
+
+// Organization structured data. Only confirmed facts: no address or phone (CONTEXT.md section 6).
+const sameAs = site.social.map((s) => s.href).filter((href) => href.startsWith('http'));
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/brand/hyprlabs-logo-cream-tight.png', Astro.site).href,
+  description: site.defaultDescription,
+  founder: ['Aryan Arora', 'Kiah Tandon', 'Rudra Chauhan'].map((name) => ({ '@type': 'Person', name })),
+  areaServed: 'IN',
+  ...(sameAs.length > 0 && { sameAs }),
+};
 ---
 
 <!doctype html>
@@ -66,15 +85,19 @@ const imageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {imageUrl && <meta property="og:image" content={imageUrl} />}
-    {imageUrl && <meta property="og:image:width" content="1200" />}
-    {imageUrl && <meta property="og:image:height" content="630" />}
-    {imageUrl && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
 
-    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
 
     <slot name="head" />
   </head>
