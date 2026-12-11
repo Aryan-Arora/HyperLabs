@@ -10,7 +10,6 @@ Entry format:
 
 ## In progress
 
-- [ ] T-018 Marquee band and scroll-lit manifesto | owner: claude | branch: claude/T-018-marquee-manifesto (stacked on claude/T-017-hero-room) | since: 2026-12-11 | touches: src/components/home/Marquee.astro, src/components/home/Positioning.astro, src/data/home.json, src/pages/index.astro
 - [ ] T-019 Brief Builder: interactive plan sketch that prefills the contact form | owner: claude | branch: claude/T-019-brief-builder (stacked on claude/T-018-marquee-manifesto) | since: 2026-12-11 | touches: src/components/home/BriefBuilder.astro, src/scripts/brief-builder.ts, src/data/brief.json, src/scripts/contact-form.ts (prefill), src/pages/index.astro
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
@@ -18,6 +17,12 @@ Entry format:
 
 ## In review
 
+- [ ] T-018 Marquee band and scroll-lit manifesto | owner: claude | branch: claude/T-018-marquee-manifesto (stacked on claude/T-017-hero-room) | since: 2026-12-11 | touches: src/components/home/Marquee.astro, src/components/home/Positioning.astro, src/data/home.json, src/pages/index.astro | PR: [claude] T-018
+  Handoff (claude, 2026-12-11)
+  Done: Marquee.astro: full-bleed, slightly tilted maroon band of the things we make in big italic serif, seamless loop (second copy aria-hidden), pauses on hover, still under reduced motion; items in home.json → marquee. Positioning becomes the manifesto: the philosophy line set large, each word filling with ink as it scrolls through (CSS scroll-driven animation, a slice of the range per word); unlit words are a 58% maroon mix (above 3:1 for large text); fully inked without support or under reduced motion.
+  Not done / next: none.
+  Placeholders added: none. 'Fewer hand-offs' closes the marquee as a wink; founders may edit the list.
+  Watch out: the marquee is wider than the viewport by design (rotated band); its section clips overflow.
 - [ ] T-017 Hero: interactive orbit "room" (planets orbit a Strategy core, tilt to pointer, link to headline words) | owner: claude | branch: claude/T-017-hero-room (stacked on claude/T-011-seo) | since: 2026-12-11 | touches: src/components/home/Hero.astro, src/components/home/HeroRoom.astro, src/data/home.json | PR: [claude] T-017
   Handoff (claude, 2026-12-11)
   Done: HeroRoom.astro: Brand, Marketing and Tech fly in from scattered positions and settle into tilted orbits around a maroon Strategy core (faked depth: smaller and fainter behind the core); the stage leans toward a fine pointer; hovering a planet or its word in the headline (data-word) lights word, orbit and planet together and pauses that planet; pauses off-screen and in hidden tabs; still composition under reduced motion; aria-hidden (the headline carries the meaning). Hero is now two columns on desktop with the headline sized to its column via a container query (always four balanced lines). Planet labels in home.json → hero.room.

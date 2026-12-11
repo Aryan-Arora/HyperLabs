@@ -1,16 +1,39 @@
 ---
-/* The founders' philosophy as a large editorial statement, then what it means in practice. */
+/*
+  The manifesto: the founders' philosophy set large, filling with ink word by word as it scrolls through
+  the viewport (CSS scroll-driven animation; each word gets its own slice of the scroll range).
+  Unlit words are a 58% maroon mix, still above the 3:1 contrast needed for large text, so it is readable
+  at every point. Browsers without scroll-driven animations, and reduced motion, show it fully inked.
+*/
 import home from '@/data/home.json';
 
 const { positioning: p } = home;
+const words = [
+  ...p.statement.split(' ').map((w) => ({ w, twist: false })),
+  ...p.statementTwist.split(' ').map((w) => ({ w, twist: true })),
+];
+const n = words.length;
+// Each word lights over a short slice of the paragraph's journey through the viewport.
+const range = (i: number) => {
+  const start = 8 + (i / n) * 42;
+  return `cover ${start.toFixed(1)}% cover ${(start + 6).toFixed(1)}%`;
+};
 ---
 
 <section class="section positioning" aria-labelledby="positioning-title">
   <div class="container positioning__grid">
     <p class="eyebrow" data-reveal>{p.eyebrow}</p>
     <div class="positioning__body">
-      <h2 id="positioning-title" class="positioning__statement" data-reveal="clip">
-        {p.statement} <em>{p.statementTwist}</em>
+      <h2 id="positioning-title" class="positioning__statement">
+        {
+          words.map((word, i) => (
+            <>
+              <span class:list={['ink', { 'ink--twist': word.twist }]} style={`animation-range: ${range(i)}`}>
+                {word.w}
+              </span>{' '}
+            </>
+          ))
+        }
       </h2>
       <p class="lead positioning__text" data-reveal>{p.body}</p>
     </div>
@@ -18,10 +41,6 @@ const { positioning: p } = home;
 </section>
 
 <style>
-  .positioning {
-    border-top: var(--border-hairline);
-  }
-
   .positioning__grid {
     display: grid;
     gap: var(--space-5);
@@ -29,26 +48,67 @@ const { positioning: p } = home;
 
   .positioning__body {
     display: grid;
-    gap: var(--space-6);
+    gap: var(--space-7);
   }
 
   .positioning__statement {
-    font-size: var(--step-section);
-    max-width: 22ch;
+    font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
+    line-height: 1.04;
+    max-width: 17ch;
+  }
+
+  .ink--twist {
+    font-style: italic;
+    color: var(--color-accent-text);
   }
 
   .positioning__text {
     max-width: 52ch;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .ink {
+        animation: ink-fill linear both;
+        animation-timeline: --manifesto;
+      }
+
+      .ink--twist {
+        animation-name: ink-fill-twist;
+      }
+
+      .positioning__statement {
+        view-timeline: --manifesto block;
+      }
+    }
+  }
+
+  @keyframes ink-fill {
+    from {
+      color: color-mix(in srgb, var(--maroon) 58%, var(--cream));
+    }
+    to {
+      color: var(--maroon);
+    }
+  }
+
+  @keyframes ink-fill-twist {
+    from {
+      color: color-mix(in srgb, var(--maroon) 58%, var(--cream));
+    }
+    to {
+      color: var(--terracotta-ink);
+    }
+  }
+
   @media (min-width: 60rem) {
     .positioning__grid {
-      grid-template-columns: 1fr 3fr;
+      grid-template-columns: 1fr 4fr;
       gap: var(--space-7);
     }
 
     .positioning__grid > .eyebrow {
-      padding-top: 0.9em;
+      padding-top: 1.4em;
     }
   }
 </style>
