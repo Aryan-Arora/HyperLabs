@@ -13,6 +13,10 @@
 
   Magnetic buttons
     data-magnetic          drifts a few pixels toward the pointer (fine pointers with hover only)
+
+  Cursor dot
+    The terracotta dot from the logo trails the pointer and opens into a ring over anything you can
+    click. Fine pointers only, never under reduced motion; the system cursor stays as it is.
 */
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,5 +75,41 @@ function setupMagnetic(): void {
   });
 }
 
+function setupCursorDot(): void {
+  if (reduceMotion.matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.append(dot);
+
+  const interactive = 'a, button, label, summary, input, select, textarea, [data-planet], [data-word]';
+  let x = -100;
+  let y = -100;
+  let tx = x;
+  let ty = y;
+  let frame = 0;
+
+  const loop = () => {
+    x += (tx - x) * 0.22;
+    y += (ty - y) * 0.22;
+    dot.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.2 ? requestAnimationFrame(loop) : 0;
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      dot.classList.add('is-on');
+      dot.classList.toggle('is-active', !!(e.target as Element | null)?.closest?.(interactive));
+      if (!frame) frame = requestAnimationFrame(loop);
+    },
+    { passive: true },
+  );
+  document.documentElement.addEventListener('pointerleave', () => dot.classList.remove('is-on'));
+}
+
 setupReveal();
 setupMagnetic();
+setupCursorDot();

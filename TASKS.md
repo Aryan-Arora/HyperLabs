@@ -10,11 +10,16 @@ Entry format:
 
 ## In progress
 
-- [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
 
 ## In review
 
+- [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages | PR: [claude] T-021
+  Handoff (claude, 2026-12-11)
+  Done: Home is now Hero (room), Marquee, Manifesto, Pillars, Journey, Brief Builder, India shifts, Work, Finale; Bento removed (the Brief Builder does its job better; restore from git history if wanted) and its copy dropped from home.json; Connected moved to About after the philosophy; section backgrounds alternate on Home and About; orbit removed from the Work empty state (three dots instead) and from Contact, so it now appears only in the hero room, pillar glyphs, CTA band, About diagram and 404. Cursor dot in motion.ts + global.css: the logo's terracotta dot trails a fine pointer and opens into a ring over anything clickable; never under reduced motion or on touch; the system cursor is untouched.
+  Not done / next: none.
+  Placeholders added: none.
+  Watch out: Bento.astro is deleted; WorkTeaser and PillarCard are unchanged.
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro | PR: [claude] T-020
   Handoff (claude, 2026-12-11)
   Done: SiteFooter is now a maroon finale that carries on from the CTA band: philosophy line, Explore / Say hello / Follow columns, a giant cream wordmark linking home, and a base row with the year, a live 'It is 9:24 pm in India.' line whose wink changes through the day (hidden without JS), and Made in India. A console greeting for developers in token colours. CTA band bottom padding tightened so band and footer read as one. Copy in site.json → footer.clock and footer.console.
