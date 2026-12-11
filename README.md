@@ -16,4 +16,10 @@ Pre-launch. The brand system (logo, palette, typography, tagline) is still in de
 
 ## Stack
 
-To be decided.
+Proposed: Astro + TypeScript, static output. See AGENTS.md. Not final.
+
+## For anyone building the site
+
+- [CONTEXT.md](CONTEXT.md): the business, audience and what is confirmed versus open
+- [DESIGN.md](DESIGN.md): palette, type, layout, motion and voice
+- [AGENTS.md](AGENTS.md): rules for AI coding agents (CLAUDE.md points here)
