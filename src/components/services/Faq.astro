@@ -1,0 +1,113 @@
+---
+/*
+  FAQ accordion on native <details>/<summary>: keyboard and screen-reader support built in, no JS.
+  Entries whose answer is still {{TODO}} show as dashed placeholders in dev and are left out of
+  production builds; if none remain, the section is not rendered.
+*/
+import SectionHeading from '@/components/SectionHeading.astro';
+import { isPlaceholder } from '@/lib/placeholder';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  twist?: string;
+  items: { q: string; a: string }[];
+}
+
+const { eyebrow, heading, twist, items } = Astro.props;
+const showTodos = import.meta.env.DEV;
+const visible = items.filter((item) => showTodos || !isPlaceholder(item.a));
+---
+
+{
+  visible.length > 0 && (
+    <section class="section" aria-labelledby="faq-title">
+      <div class="container faq">
+        <SectionHeading id="faq-title" eyebrow={eyebrow} heading={heading} twist={twist} />
+        <div class="faq__list" data-reveal>
+          {visible.map((item) => (
+            <details class="faq__item">
+              <summary class="faq__q">
+                <span>{item.q}</span>
+                <span class="faq__icon" aria-hidden="true" />
+              </summary>
+              <div class:list={['faq__a', { todo: isPlaceholder(item.a) }]}>
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .faq__list {
+    max-width: 52rem;
+    border-top: var(--border-hairline);
+  }
+
+  .faq__item {
+    border-bottom: var(--border-hairline);
+  }
+
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.3;
+    color: var(--color-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__icon {
+    position: relative;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1.5px;
+    background-color: var(--color-accent);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .faq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__icon::after {
+    transform: rotate(0deg);
+  }
+
+  .faq__a {
+    max-width: 60ch;
+    padding-bottom: var(--space-6);
+  }
+
+  .faq__a.todo p {
+    width: fit-content;
+    padding: 0.2em 0.6em;
+    border: 1px dashed var(--color-accent);
+    border-radius: 4px;
+    font-size: var(--step-small);
+    color: var(--color-accent-text);
+  }
+</style>

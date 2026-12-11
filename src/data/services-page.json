@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "title": "Services",
+    "description": "Strategy, creative and branding, marketing and technology from one HyprLabs team, planned together so every piece connects."
+  },
+  "intro": {
+    "eyebrow": "Services",
+    "heading": "Everything a growing brand needs.",
+    "headingTwist": "Planned as one.",
+    "body": "Four disciplines under one roof. Pick one, or let us connect them all. Either way, every piece is planned with the rest in mind."
+  },
+  "navLabel": "Jump to a discipline",
+  "empty": {
+    "lead": "We are finalising what we offer here first.",
+    "body": "Ask us about it in the meantime. This is the kind of work it covers:"
+  },
+  "faq": {
+    "eyebrow": "Questions",
+    "heading": "Good questions,",
+    "headingTwist": "straight answers.",
+    "items": [
+      {
+        "q": "Do you only work with businesses in India?",
+        "a": "India is home and where most of our work is, but we are happy to work with businesses elsewhere too."
+      },
+      {
+        "q": "Can we hire you for just one thing?",
+        "a": "{{TODO: answer once founders decide whether single-service projects are offered}}"
+      },
+      {
+        "q": "How much does a project cost?",
+        "a": "{{TODO: pricing approach, without figures until pricing is confirmed}}"
+      },
+      {
+        "q": "How does a project start?",
+        "a": "With a conversation about your business and what you want to change. From there we suggest a scope and a plan, and nothing starts until you are happy with both."
+      },
+      {
+        "q": "Who will we actually work with?",
+        "a": "{{TODO: who the client deals with day to day}}"
+      }
+    ]
+  }
+}

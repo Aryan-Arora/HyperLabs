@@ -4,11 +4,11 @@
   The headline follows the brand pattern: a plain statement, then an italic twist.
 */
 interface Props {
-  eyebrow?: string;
+  eyebrow?: string | undefined;
   heading: string;
-  twist?: string;
-  intro?: string;
-  id?: string;
+  twist?: string | undefined;
+  intro?: string | undefined;
+  id?: string | undefined;
   level?: 'h1' | 'h2';
   align?: 'start' | 'center';
   class?: string;

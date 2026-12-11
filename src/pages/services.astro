@@ -1,0 +1,247 @@
+---
+/*
+  Services: intro, pillar navigation (sticky on desktop), launched services grouped by pillar,
+  the How we work timeline, FAQ and the CTA band. Only services with launch: true appear;
+  a pillar with none shows an honest "being finalised" state with example work instead.
+*/
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import page from '@/data/services-page.json';
+import { getServicesByPillar, getServices } from '@/lib/content';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/cards/ServiceCard.astro';
+import HowWeWork from '@/components/infographics/HowWeWork.astro';
+import Faq from '@/components/services/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+
+const groups = await getServicesByPillar();
+const allServices = await getServices({ all: true });
+const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description}>
+  <section class="section services-intro" aria-labelledby="services-title">
+    <div class="container">
+      <SectionHeading id="services-title" level="h1" eyebrow={page.intro.eyebrow} heading={page.intro.heading} twist={page.intro.headingTwist} intro={page.intro.body} />
+    </div>
+  </section>
+
+  <div class="container services-layout">
+    <nav class="pillar-nav" aria-label={page.navLabel}>
+      <p class="eyebrow pillar-nav__label">{page.navLabel}</p>
+      <ol class="pillar-nav__list" role="list">
+        {
+          groups.map(({ pillar }) => (
+            <li>
+              <a href={`#${pillar.id}`} class:list={{ 'is-highlight': pillar.data.highlight }}>
+                <span class="pillar-nav__num" aria-hidden="true">{String(pillar.data.order).padStart(2, '0')}</span>
+                {pillar.data.name}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="services-groups">
+      {
+        groups.map(({ pillar, services }) => (
+          <section id={pillar.id} class="pillar-group" aria-labelledby={`${pillar.id}-title`}>
+            <header class="pillar-group__head" data-reveal>
+              <p class="pillar-group__num" aria-hidden="true">{String(pillar.data.order).padStart(2, '0')}</p>
+              <h2 id={`${pillar.id}-title`}>{pillar.data.name}</h2>
+              <p class="lead pillar-group__intro">{pillar.data.intro}</p>
+            </header>
+
+            {services.length > 0 ? (
+              <ul class="service-grid" role="list" data-reveal-stagger>
+                {services.map((s) => (
+                  <li>
+                    <ServiceCard name={s.data.name} summary={s.data.summary} pillarName={pillar.data.name} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div class="pillar-empty" data-reveal>
+                <p class="pillar-empty__lead">{page.empty.lead}</p>
+                <p>{page.empty.body}</p>
+                <ul class="pillar-empty__pills" role="list">
+                  {pillar.data.featured.map((ref) => (
+                    <li>{nameById.get(ref.id) ?? ref.id}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <HowWeWork tone="cream-2" />
+  <Faq eyebrow={page.faq.eyebrow} heading={page.faq.heading} twist={page.faq.headingTwist} items={page.faq.items} />
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .services-intro {
+    padding-bottom: var(--space-6);
+  }
+
+  .services-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* lets the chip row scroll instead of widening the page */
+    gap: var(--space-7);
+    padding-bottom: var(--space-section);
+  }
+
+  /* Mobile: a horizontal row of pillar links. */
+  .pillar-nav__label {
+    margin-bottom: var(--space-3);
+  }
+
+  .pillar-nav__list {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding: 0 0 var(--space-2);
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .pillar-nav__list a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: 0.45em 1em;
+    border: var(--border-hairline);
+    border-radius: var(--radius-pill);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .pillar-nav__list a:hover {
+    border-color: var(--color-accent);
+  }
+
+  .pillar-nav__num {
+    font-size: var(--step-eyebrow);
+    color: var(--color-accent-text);
+  }
+
+  .services-groups {
+    display: grid;
+    gap: var(--space-9);
+  }
+
+  .pillar-group {
+    scroll-margin-top: 6rem;
+  }
+
+  .pillar-group__head {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: var(--border-hairline);
+  }
+
+  .pillar-group__num {
+    font-family: var(--font-display);
+    font-size: var(--step-h3);
+    color: var(--color-accent-text);
+  }
+
+  .pillar-group__intro {
+    max-width: 46ch;
+  }
+
+  .service-grid {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar-empty {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 46rem;
+    padding: var(--space-6);
+    border: 1px dashed var(--color-accent);
+    border-radius: var(--radius);
+  }
+
+  .pillar-empty__lead {
+    font-family: var(--font-display);
+    font-size: var(--step-h3);
+    line-height: 1.2;
+    color: var(--color-heading);
+  }
+
+  .pillar-empty__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .pillar-empty__pills li {
+    padding: 0.2em 0.8em;
+    border: var(--border-pill);
+    border-radius: var(--radius-pill);
+    font-size: var(--step-small);
+    color: var(--color-heading);
+  }
+
+  @media (min-width: 44rem) {
+    .service-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* Desktop: the pillar nav becomes a sticky sidebar. */
+  @media (min-width: 64rem) {
+    .services-layout {
+      grid-template-columns: 14rem minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .pillar-nav {
+      position: sticky;
+      top: 6.5rem;
+      align-self: start;
+    }
+
+    .pillar-nav__list {
+      flex-direction: column;
+      overflow: visible;
+      gap: 0;
+      border-top: var(--border-hairline);
+    }
+
+    .pillar-nav__list a {
+      display: flex;
+      padding: var(--space-3) 0;
+      border: 0;
+      border-bottom: var(--border-hairline);
+      border-radius: 0;
+      font-size: var(--step-body);
+    }
+
+    .pillar-nav__list a.is-highlight {
+      font-style: italic;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    .service-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
