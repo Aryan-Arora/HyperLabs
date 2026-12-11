@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "About",
+    "description": "HyprLabs is a Marketing · Strategy · Tech agency from India, founded by Aryan Arora, Kiah Tandon and Rudra Chauhan to plan brand, marketing and technology as one."
+  },
+  "intro": {
+    "eyebrow": "About",
+    "heading": "Three founders, one idea:",
+    "headingTwist": "brand, marketing and tech belong in the same room.",
+    "body": "HyprLabs is a Marketing · Strategy · Tech agency from India. We work with businesses that want their brand, their marketing and their technology planned together and built to connect, instead of split across three suppliers who never meet."
+  },
+  "philosophy": {
+    "eyebrow": "Our philosophy",
+    "line": "A creative agency with a technology backbone.",
+    "lineTwist": "A technology agency with a creative soul.",
+    "vision": { "label": "Where we are going", "text": "To be the growth partner that can take a business from an idea to a fully working, digitally established brand that is ready to scale." },
+    "mission": { "label": "How we get there", "text": "Thoughtful strategy, distinctive creative, effective marketing and intelligent technology, shaped around each client's actual needs instead of one-size packages." }
+  },
+  "orbits": {
+    "eyebrow": "How we think",
+    "heading": "Strategy sits in the middle.",
+    "headingTwist": "Everything else orbits it.",
+    "caption": "Diagram: three overlapping orbits labelled Marketing, Strategy and Tech, with Strategy at the centre where all three meet.",
+    "items": [
+      {
+        "id": "marketing",
+        "label": "Marketing",
+        "summary": "How people find you, and why they come back.",
+        "covers": ["Social media and content", "Performance marketing on Meta and Google", "SEO, email and lead generation"]
+      },
+      {
+        "id": "strategy",
+        "label": "Strategy",
+        "summary": "The decisions that make everything else easier: who you are for, what you stand for and where to spend.",
+        "covers": ["Positioning and research", "Go-to-market and campaign plans", "Growth and digital transformation roadmaps"]
+      },
+      {
+        "id": "tech",
+        "label": "Tech",
+        "summary": "The systems that turn attention into business, and show you what worked.",
+        "covers": ["Websites, e-commerce and web apps", "Chatbots, CRM and automation", "Analytics dashboards"]
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "heading": "One team from first call",
+    "headingTwist": "to the numbers after launch."
+  },
+  "founders": {
+    "eyebrow": "Founders",
+    "heading": "The people",
+    "headingTwist": "behind the name.",
+    "people": [
+      { "name": "Aryan Arora", "photo": "{{TODO: portrait of Aryan Arora}}" },
+      { "name": "Kiah Tandon", "photo": "{{TODO: portrait of Kiah Tandon}}" },
+      { "name": "Rudra Chauhan", "photo": "{{TODO: portrait of Rudra Chauhan}}" }
+    ]
+  },
+  "values": {
+    "eyebrow": "What we hold to",
+    "heading": "Four habits",
+    "headingTwist": "we refuse to break.",
+    "items": [
+      { "title": "Strategy before style.", "body": "We decide what something is for before we decide how it looks." },
+      { "title": "Connected, not collected.", "body": "Every piece we make is built to work with the others, not just to sit next to them." },
+      { "title": "Craft you can measure.", "body": "Beautiful is the starting point. The real test is whether it moves the numbers that matter to you." },
+      { "title": "Straight talk.", "body": "Clear scopes, no jargon, and if something is not working, you hear it from us first." }
+    ]
+  }
+}
