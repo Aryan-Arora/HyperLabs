@@ -3,15 +3,20 @@
   The approved HyprLabs logo, from the brand artwork (never retyped in a font).
   variant "wordmark": name only, for small sizes such as the header (DESIGN.md: drop the descriptor below 160px).
   variant "full": name + "MARKETING • STRATEGY • TECH", for 240px and wider.
+  tone "maroon" (default) on cream backgrounds; tone "cream" on maroon (recoloured from the same
+  artwork: ink to --cream, descriptor dots to --blush). Never put the maroon logo on maroon.
   Clear space: callers keep at least the H height around it.
   {{TODO: swap to the vector SVG master when the designer delivers it}}
 */
 import { Image } from 'astro:assets';
 import full from '@/assets/brand/hyprlabs-logo.png';
 import wordmark from '@/assets/brand/hyprlabs-wordmark.png';
+import fullCream from '@/assets/brand/hyprlabs-logo-cream.png';
+import wordmarkCream from '@/assets/brand/hyprlabs-wordmark-cream.png';
 
 interface Props {
   variant?: 'wordmark' | 'full';
+  tone?: 'maroon' | 'cream';
   /** Rendered width in CSS pixels. */
   width: number;
   /** Set when the logo is decorative next to visible "HyprLabs" text. */
@@ -20,8 +25,12 @@ interface Props {
   class?: string;
 }
 
-const { variant = 'wordmark', width, decorative = false, loading = 'eager', class: className } = Astro.props;
-const src = variant === 'full' ? full : wordmark;
+const { variant = 'wordmark', tone = 'maroon', width, decorative = false, loading = 'eager', class: className } = Astro.props;
+const sources = {
+  maroon: { full, wordmark },
+  cream: { full: fullCream, wordmark: wordmarkCream },
+};
+const src = sources[tone][variant];
 const alt = decorative ? '' : variant === 'full' ? 'HyprLabs: Marketing, Strategy, Tech' : 'HyprLabs';
 ---
 

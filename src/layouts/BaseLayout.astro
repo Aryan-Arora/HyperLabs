@@ -48,6 +48,12 @@ const imageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
+    {/* Icons: the "H" from the wordmark, small sizes only (DESIGN.md section 2). */}
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     {/* Mirrors --cream in tokens.css: meta tags cannot read CSS variables. */}
     <meta name="theme-color" content="#FFF0E2" />
     <meta name="color-scheme" content="light" />

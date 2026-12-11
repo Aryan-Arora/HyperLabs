@@ -1,0 +1,103 @@
+---
+/*
+  The orbit motif from the first Instagram carousel: two tilted ellipses, a faint circle,
+  a terracotta dot travelling on one orbit and a maroon centre dot. HyprLabs' signature graphic
+  for the hero, the CTA band, section transitions and (small) the pillar cards.
+
+  Colours come from role tokens, so it recolours inside .on-maroon automatically
+  (blush lines, cream centre). Lines stay hairline at any size (non-scaling strokes).
+  Decorative by default (aria-hidden). Motion stops under prefers-reduced-motion.
+*/
+interface Props {
+  /** CSS width, e.g. "28rem" or "100%". Height follows (square). */
+  size?: string;
+  /** Slow drift: the ellipses turn once per --orbit-loop (80s), in opposite directions. */
+  drift?: boolean;
+  /** Line weight in CSS pixels. */
+  stroke?: number;
+  /** Accessible label; omit for decorative use. */
+  label?: string;
+  class?: string;
+}
+
+const { size = '100%', drift = false, stroke = 1, label, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['orbit', { 'orbit--drift': drift }, className]}
+  viewBox="0 0 400 400"
+  style={`--orbit-size: ${size}; --orbit-stroke: ${stroke}px`}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <circle class="orbit__ring" cx="200" cy="200" r="150"></circle>
+  <g class="orbit__a">
+    <ellipse class="orbit__line" cx="200" cy="200" rx="188" ry="72" transform="rotate(-22 200 200)"></ellipse>
+    <circle class="orbit__moon" cx="374" cy="130" r="5.5"></circle>
+  </g>
+  <g class="orbit__b">
+    <ellipse class="orbit__line" cx="200" cy="200" rx="176" ry="58" transform="rotate(28 200 200)"></ellipse>
+  </g>
+  <circle class="orbit__core" cx="200" cy="200" r="7"></circle>
+</svg>
+
+<style>
+  .orbit {
+    --orbit-line: var(--color-accent);
+    --orbit-core: var(--color-heading);
+    display: block;
+    width: var(--orbit-size);
+    height: auto;
+    aspect-ratio: 1;
+    overflow: visible;
+  }
+
+  :global(.on-maroon) .orbit {
+    --orbit-line: var(--blush);
+    --orbit-core: var(--cream);
+  }
+
+  .orbit__line,
+  .orbit__ring {
+    fill: none;
+    stroke: var(--orbit-line);
+    stroke-width: var(--orbit-stroke);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .orbit__ring {
+    opacity: 0.4;
+  }
+
+  .orbit__moon {
+    fill: var(--orbit-line);
+  }
+
+  .orbit__core {
+    fill: var(--orbit-core);
+  }
+
+  .orbit__a,
+  .orbit__b {
+    transform-box: view-box;
+    transform-origin: 200px 200px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit--drift .orbit__a {
+      animation: orbit-turn var(--orbit-loop) linear infinite;
+    }
+
+    .orbit--drift .orbit__b {
+      animation: orbit-turn calc(var(--orbit-loop) * 1.6) linear infinite reverse;
+    }
+  }
+
+  @keyframes orbit-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>
