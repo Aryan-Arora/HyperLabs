@@ -1,0 +1,33 @@
+{
+  "eyebrow": "How we work",
+  "heading": "Five steps, one team,",
+  "headingTwist": "no hand-offs.",
+  "intro": "Every engagement follows the same shape, whether it is a new brand or a single campaign. Timelines depend on the brief, so we agree them with you at the start.",
+  "steps": [
+    {
+      "title": "Discover",
+      "summary": "We learn the business: your customers, your market, what has worked and what has not.",
+      "deliverables": ["Discovery conversations", "Audit of your brand, channels and tools", "Competitor and audience notes"]
+    },
+    {
+      "title": "Define",
+      "summary": "We turn what we learnt into a plan everyone agrees on before anything is made.",
+      "deliverables": ["Positioning and goals", "Scope, priorities and success measures", "A roadmap across brand, marketing and tech"]
+    },
+    {
+      "title": "Design & Build",
+      "summary": "Brand, content, website and systems made together, so each piece fits the next.",
+      "deliverables": ["Identity and content", "Website, pages or apps", "Chat, CRM and automation set-up"]
+    },
+    {
+      "title": "Launch",
+      "summary": "We ship carefully, test what matters and make sure your team knows how it all works.",
+      "deliverables": ["Launch plan and checks", "Tracking and analytics in place", "Hand-over notes and training"]
+    },
+    {
+      "title": "Grow",
+      "summary": "We watch the numbers, learn from them and keep improving what is working.",
+      "deliverables": ["Regular reporting", "Campaign and content iterations", "Ongoing support and maintenance"]
+    }
+  ]
+}
