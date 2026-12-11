@@ -20,7 +20,6 @@ _Nothing yet._
 
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
 
-- [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted DM Serif Display + DM Sans | touches: src/styles/, public/fonts/ | needs: T-001
 - [ ] T-003 BaseLayout with SEO head, header (logo), footer | touches: src/layouts/, header/footer components | needs: T-002
 - [ ] T-004 `services.json` from CONTEXT.md, all `launch: false`, plus content schema | touches: src/content/ | needs: T-001
 - [ ] T-005 Logo and Orbit components, favicon set | touches: src/components/Logo*, Orbit* | needs: T-002
