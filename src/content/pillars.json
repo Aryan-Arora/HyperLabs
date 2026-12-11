@@ -1,0 +1,38 @@
+[
+  {
+    "id": "strategy",
+    "order": 1,
+    "name": "Strategy",
+    "promise": "Know where you are going before anyone opens a design file.",
+    "intro": "Every brief starts here. Research, positioning and a plan the rest of the work can actually follow, so the creative, the campaigns and the tech all pull in one direction.",
+    "highlight": true,
+    "featured": ["brand-positioning", "go-to-market-strategy", "customer-research", "marketing-strategy"]
+  },
+  {
+    "id": "creative",
+    "order": 2,
+    "name": "Creative & Branding",
+    "promise": "A brand people recognise from across the room. Or the feed.",
+    "intro": "Identity, content and campaigns made with an editor's eye. Distinctive enough to be remembered, consistent enough to be trusted.",
+    "highlight": false,
+    "featured": ["brand-identity", "content-creation", "copywriting", "photography-and-videography"]
+  },
+  {
+    "id": "marketing",
+    "order": 3,
+    "name": "Marketing",
+    "promise": "Attention is easy to buy. We aim for the kind that converts.",
+    "intro": "Social, search, paid and email, run as one system with one set of numbers. Measured by what it brings in, not by what it posts.",
+    "highlight": false,
+    "featured": ["social-media-management", "performance-marketing", "seo", "lead-generation"]
+  },
+  {
+    "id": "technology",
+    "order": 4,
+    "name": "Technology",
+    "promise": "The website, the automations and the dashboard, built to talk to each other.",
+    "intro": "Websites, apps and the quiet systems behind them. Fast to load, easy to run, and connected to everything your marketing does.",
+    "highlight": false,
+    "featured": ["website-design-and-development", "web-apps", "ai-integrations", "workflow-automation"]
+  }
+]
