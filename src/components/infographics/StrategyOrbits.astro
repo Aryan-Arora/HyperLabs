@@ -1,0 +1,204 @@
+---
+/*
+  "Strategy in the middle" (PROMPT section 5.2): three overlapping orbits labelled Marketing, Strategy and
+  Tech, with Strategy where they intersect. The labels are buttons: hover, focus or tap one to highlight its
+  orbit and show what it covers in the panel below (announced politely to screen readers). Strategy starts
+  active. Without JS every description is listed, so nothing is hidden. Copy comes in through props.
+*/
+interface Item {
+  id: 'marketing' | 'strategy' | 'tech';
+  label: string;
+  summary: string;
+  covers: string[];
+}
+
+interface Props {
+  items: Item[];
+  caption: string;
+}
+
+const { items, caption } = Astro.props;
+const pos = {
+  marketing: { x: 22, y: 50 },
+  strategy: { x: 50, y: 50 },
+  tech: { x: 78, y: 50 },
+} as const;
+---
+
+<figure class="orbits" data-orbits data-active="strategy">
+  <div class="orbits__diagram">
+    <svg viewBox="0 0 600 380" aria-hidden="true" focusable="false">
+      <ellipse class="orbits__ring" data-ring="marketing" cx="220" cy="190" rx="200" ry="120" transform="rotate(-12 220 190)" />
+      <ellipse class="orbits__ring" data-ring="tech" cx="380" cy="190" rx="200" ry="120" transform="rotate(12 380 190)" />
+      <ellipse class="orbits__ring orbits__ring--strategy" data-ring="strategy" cx="300" cy="190" rx="110" ry="170" />
+      <circle class="orbits__core" cx="300" cy="190" r="6" />
+    </svg>
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          class:list={['orbits__label', `orbits__label--${item.id}`]}
+          style={`left: ${pos[item.id].x}%; top: ${pos[item.id].y}%`}
+          data-orbit={item.id}
+          aria-pressed={item.id === 'strategy' ? 'true' : 'false'}
+          aria-controls="orbits-panel"
+        >
+          {item.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="orbits__panel" id="orbits-panel" aria-live="polite">
+    {
+      items.map((item) => (
+        <div class="orbits__detail" data-detail={item.id}>
+          <h3 class="orbits__title">{item.label}</h3>
+          <p>{item.summary}</p>
+          <ul class="dot-list orbits__covers" role="list">
+            {item.covers.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <figcaption class="visually-hidden">{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-orbits]').forEach((root) => {
+    root.classList.add('is-interactive');
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-orbit]'));
+    const activate = (id: string) => {
+      root.dataset['active'] = id;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset['orbit'] === id)));
+    };
+    buttons.forEach((b) => {
+      const id = b.dataset['orbit'] ?? 'strategy';
+      b.addEventListener('click', () => activate(id));
+      b.addEventListener('focus', () => activate(id));
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') activate(id);
+      });
+    });
+  });
+</script>
+
+<style>
+  .orbits {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .orbits__diagram {
+    position: relative;
+    aspect-ratio: 600 / 380;
+    max-width: 44rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .orbits__diagram svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .orbits__ring {
+    fill: var(--color-accent);
+    fill-opacity: 0;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill-opacity var(--dur-base) var(--ease-out),
+      stroke var(--dur-base) var(--ease-out),
+      stroke-width var(--dur-base) var(--ease-out);
+  }
+
+  .orbits__core {
+    fill: var(--maroon);
+  }
+
+  .orbits[data-active='marketing'] [data-ring='marketing'],
+  .orbits[data-active='tech'] [data-ring='tech'],
+  .orbits[data-active='strategy'] [data-ring='strategy'] {
+    fill-opacity: 0.12;
+    stroke: var(--maroon);
+    stroke-width: 1.75;
+  }
+
+  .orbits__label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 0.45em 1.1em;
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-bg);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    white-space: nowrap;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .orbits__label--strategy {
+    font-family: var(--font-display);
+    font-size: var(--step-lead);
+    font-weight: var(--weight-regular);
+    padding: 0.35em 1.1em;
+    margin-top: 2.2rem;
+  }
+
+  .orbits__label[aria-pressed='true'] {
+    background-color: var(--maroon);
+    border-color: var(--maroon);
+    color: var(--cream);
+  }
+
+  .orbits__panel {
+    max-width: 40rem;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .orbits__detail {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--border-hairline);
+  }
+
+  .orbits__title {
+    font-size: var(--step-h3);
+  }
+
+  .orbits__covers {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--step-small);
+  }
+
+  /* With JS, show only the active orbit's description. */
+  .orbits.is-interactive .orbits__detail {
+    display: none;
+  }
+
+  .orbits.is-interactive[data-active='marketing'] [data-detail='marketing'],
+  .orbits.is-interactive[data-active='tech'] [data-detail='tech'],
+  .orbits.is-interactive[data-active='strategy'] [data-detail='strategy'] {
+    display: grid;
+  }
+
+  @media (max-width: 30rem) {
+    .orbits__label {
+      font-size: var(--step-eyebrow);
+    }
+  }
+</style>
