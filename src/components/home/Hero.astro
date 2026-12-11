@@ -1,27 +1,43 @@
 ---
-/* Home hero: descriptor, the headline with its italic twist, one-sentence promise and two CTAs, with the orbit drifting behind. */
+/*
+  Home hero: descriptor, the headline with its italic twist, a one-sentence promise and two CTAs, beside
+  "the room" (HeroRoom): Brand, Marketing and Tech in orbit around Strategy. Words in the headline that
+  name a planet are linked to it (data-word), so hovering either lights both.
+*/
 import home from '@/data/home.json';
 import Descriptor from '@/components/Descriptor.astro';
 import Button from '@/components/Button.astro';
-import Orbit from '@/components/Orbit.astro';
+import HeroRoom from './HeroRoom.astro';
 
 const { hero } = home;
+const { room } = hero;
+
+// Split the headline so each planet's word becomes its own span.
+const pattern = new RegExp(`\\b(${room.planets.map((p) => p.word).join('|')})\\b`, 'g');
+const parts = hero.headline.split(pattern).map((text) => ({
+  text,
+  planet: room.planets.find((p) => p.word === text)?.id,
+}));
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__orbit" aria-hidden="true">
-    <Orbit drift />
-  </div>
-  <div class="container hero__inner">
-    <Descriptor class="hero__descriptor" />
-    <h1 id="hero-title" class="hero__title">
-      <span class="hero__line">{hero.headline}</span>{" "}
-      <em class="hero__line hero__line--twist">{hero.headlineTwist}</em>
-    </h1>
-    <p class="lead hero__promise">{hero.promise}</p>
-    <div class="hero__actions">
-      <Button href={hero.primary.href} magnetic>{hero.primary.label}</Button>
-      <Button href={hero.secondary.href} variant="text">{hero.secondary.label}</Button>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <Descriptor class="hero__descriptor" />
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__line">
+          {parts.map((part) => (part.planet ? <span class="hero__word" data-word={part.planet}>{part.text}</span> : part.text))}
+        </span>{' '}
+        <em class="hero__line hero__line--twist">{hero.headlineTwist}</em>
+      </h1>
+      <p class="lead hero__promise">{hero.promise}</p>
+      <div class="hero__actions">
+        <Button href={hero.primary.href} magnetic>{hero.primary.label}</Button>
+        <Button href={hero.secondary.href} variant="text">{hero.secondary.label}</Button>
+      </div>
+    </div>
+    <div class="hero__room">
+      <HeroRoom planets={room.planets} core={room.core} />
     </div>
   </div>
 </section>
@@ -29,36 +45,54 @@ const { hero } = home;
 <style>
   .hero {
     position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    min-height: min(52rem, calc(100svh - 5.5rem));
-    padding-block: var(--space-8) var(--space-9);
     overflow: hidden;
+    padding-block: var(--space-7) var(--space-8);
   }
 
-  .hero__orbit {
-    position: absolute;
-    z-index: -1;
-    bottom: -6%;
-    right: -38vw;
-    width: min(56rem, 105vw);
-    transform: rotate(-8deg);
-    opacity: 0.5;
+  .hero__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
   }
 
-  .hero__inner {
+  .hero__copy {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--space-6);
   }
 
   .hero__title {
     display: grid;
-    max-width: 9.5em; /* about four balanced lines at desktop sizes */
+    max-width: 9.5em;
   }
 
   .hero__line {
     display: block;
+  }
+
+  .hero__word {
+    position: relative;
+    display: inline-block;
+    cursor: default;
+  }
+
+  /* A terracotta underline draws under the word when its planet is lit. */
+  .hero__word::after {
+    content: '';
+    position: absolute;
+    left: 0.02em;
+    right: 0.02em;
+    bottom: 0.02em;
+    height: 0.06em;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  :global(.hero__word.is-lit)::after {
+    transform: scaleX(1);
   }
 
   .hero__promise {
@@ -73,14 +107,40 @@ const { hero } = home;
     margin-top: var(--space-2);
   }
 
-  @media (min-width: 48rem) {
-    .hero__orbit {
-      top: 50%;
-      bottom: auto;
-      right: -10vw;
-      width: min(52rem, 70vw);
-      transform: translateY(-50%) rotate(-8deg);
-      opacity: 0.8;
+  .hero__room {
+    width: min(100%, 30rem);
+    justify-self: center;
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: min(54rem, calc(100svh - 5.5rem));
+      padding-block: var(--space-6) var(--space-8);
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-4);
+    }
+
+    .hero__copy {
+      container-type: inline-size;
+    }
+
+    /* Size the headline to its column: "Brand, marketing" (about 7.8em wide) always fits on one line. */
+    .hero__title {
+      font-size: clamp(3.5rem, 12.4cqi, 7.5rem);
+      max-width: none;
+    }
+
+    .hero__room {
+      width: 100%;
+      max-width: 38rem;
+      padding-inline: var(--space-5);
+      justify-self: end;
     }
   }
 
@@ -96,14 +156,13 @@ const { hero } = home;
       animation: hero-wipe var(--dur-slower) var(--ease-out) both;
     }
 
-    .hero__descriptor { animation-delay: 0ms; }
     .hero__line:first-child { animation-delay: 80ms; }
     .hero__line--twist { animation-delay: 220ms; }
     .hero__promise { animation-delay: 380ms; }
     .hero__actions { animation-delay: 480ms; }
 
-    .hero__orbit {
-      animation: hero-orbit 1.6s var(--ease-out) both;
+    .hero__room {
+      animation: hero-fade 1.2s var(--ease-out) 200ms both;
     }
   }
 
@@ -124,7 +183,7 @@ const { hero } = home;
     }
   }
 
-  @keyframes hero-orbit {
+  @keyframes hero-fade {
     from {
       opacity: 0;
     }
