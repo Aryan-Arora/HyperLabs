@@ -12,11 +12,14 @@
   "empty": {
     "heading": "First case studies are in the making.",
     "body": "We are new, and we would rather show you real work than borrowed logos. While the first projects come together, we are happy to walk you through how we would approach yours.",
-    "cta": { "label": "Start a conversation", "href": "/contact" }
+    "cta": {
+      "label": "Start a conversation",
+      "href": "/contact"
+    }
   },
   "caseStudy": {
-    "conceptLabel": "Concept work",
-    "conceptNote": "Self-initiated concept, not a client project.",
+    "conceptLabel": "Self-initiated",
+    "conceptNote": "Self-initiated work, not a client project.",
     "resultLabel": "Outcome",
     "galleryLabel": "Gallery",
     "backLabel": "All work"

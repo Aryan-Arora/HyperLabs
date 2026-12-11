@@ -10,10 +10,16 @@ Entry format:
 
 ## In progress
 
-- [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
+_Nothing yet._
 
 ## In review
 
+- [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json | PR: [claude] T-022
+  Handoff (claude, 2026-12-11)
+  Done: src/content/work/case-00-this-website.md: 'Case 00: the site you are on', labelled Self-initiated, with challenge, approach, what we built and outcome; the result line uses only numbers measured on this build (Lighthouse 99–100 mobile on all main pages, 2–6 KB of JavaScript per page, December 2026). Cover and gallery composed from real screenshots of the site (src/content/work/case-00/). Work label renamed from 'Concept work' to 'Self-initiated' (work-page.json, WorkCard). WorkCard gains a 'feature' layout used when a single project fills the row on Home and /work. Hero orbits widened slightly so planets clear the Strategy label.
+  Not done / next: re-measure and update the result line if the site changes a lot; add real client case studies next to it.
+  Placeholders added: none.
+  Watch out: Case 00 makes Home's Recent work section and /work show content; delete the file to return to the empty state.
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages | PR: [claude] T-021
   Handoff (claude, 2026-12-11)
   Done: Home is now Hero (room), Marquee, Manifesto, Pillars, Journey, Brief Builder, India shifts, Work, Finale; Bento removed (the Brief Builder does its job better; restore from git history if wanted) and its copy dropped from home.json; Connected moved to About after the philosophy; section backgrounds alternate on Home and About; orbit removed from the Work empty state (three dots instead) and from Contact, so it now appears only in the hero room, pillar glyphs, CTA band, About diagram and 404. Cursor dot in motion.ts + global.css: the logo's terracotta dot trails a fine pointer and opens into a ring over anything clickable; never under reduced motion or on touch; the system cursor is untouched.

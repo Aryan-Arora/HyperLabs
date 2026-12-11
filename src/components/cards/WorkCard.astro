@@ -5,23 +5,37 @@
 */
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import page from '@/data/work-page.json';
 
 interface Props {
   entry: CollectionEntry<'work'>;
+  /** "feature": cover beside the text, for when a single project fills the row. */
+  layout?: 'card' | 'feature';
+  /** h2 where the card is the first heading level under the page title (the Work index). */
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { entry } = Astro.props;
+const { entry, layout = 'card', headingLevel = 'h3' } = Astro.props;
+const Title = headingLevel;
 const { title, client, concept, tags, result, cover, coverAlt } = entry.data;
 ---
 
-<article class="work-card">
+<article class:list={['work-card', `work-card--${layout}`]}>
   <div class="work-card__cover">
-    <Image src={cover} alt={coverAlt} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 33vw, 100vw" loading="lazy" />
+    <Image
+      src={cover}
+      alt={coverAlt}
+      widths={[480, 800, 1200, 1600]}
+      sizes={layout === 'feature' ? '(min-width: 48rem) 60vw, 100vw' : '(min-width: 48rem) 33vw, 100vw'}
+      loading="lazy"
+    />
   </div>
-  <p class="eyebrow">{concept ? `Concept · ${client}` : client}</p>
-  <h3 class="work-card__title"><a href={`/work/${entry.id}`}>{title}</a></h3>
+  <div class="work-card__body">
+  <p class="eyebrow">{concept ? `${page.caseStudy.conceptLabel} · ${client}` : client}</p>
+  <Title class="work-card__title"><a href={`/work/${entry.id}`}>{title}</a></Title>
   {tags.length > 0 && <ul class="work-card__tags" role="list">{tags.map((t) => <li>{t}</li>)}</ul>}
   {result && <p class="work-card__result">{result}</p>}
+  </div>
 </article>
 
 <style>
@@ -51,8 +65,35 @@ const { title, client, concept, tags, result, cover, coverAlt } = entry.data;
     transform: scale(1.03);
   }
 
+  .work-card__body {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
   .work-card__title {
     font-size: var(--step-h3);
+  }
+
+  @media (min-width: 48rem) {
+    .work-card--feature {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: center;
+    }
+
+    .work-card--feature .work-card__cover {
+      margin-bottom: 0;
+    }
+
+    .work-card--feature .work-card__title {
+      font-size: var(--step-section);
+    }
+
+    .work-card--feature .work-card__result {
+      font-size: var(--step-body);
+      max-width: 36ch;
+    }
   }
 
   .work-card__title a {
