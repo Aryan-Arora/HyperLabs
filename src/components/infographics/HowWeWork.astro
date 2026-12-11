@@ -1,0 +1,139 @@
+---
+/*
+  How we work timeline (PROMPT section 5.5): Discover, Define, Design & Build, Launch, Grow, on a vertical
+  rail with terracotta dots; each step lists what the client receives. No durations (not decided).
+  Heading props override process.json so Services and About can frame it differently.
+*/
+import process from '@/data/process.json';
+import SectionHeading from '@/components/SectionHeading.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  twist?: string;
+  intro?: string;
+  id?: string;
+  tone?: 'cream' | 'cream-2';
+}
+
+const {
+  eyebrow = process.eyebrow,
+  heading = process.heading,
+  twist = process.headingTwist,
+  intro = process.intro,
+  id = 'how-we-work',
+  tone = 'cream',
+} = Astro.props;
+---
+
+<section id={id} class:list={['section', { 'on-cream-2': tone === 'cream-2' }]} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <SectionHeading id={`${id}-title`} eyebrow={eyebrow} heading={heading} twist={twist} intro={intro} />
+    <ol class="steps" role="list" data-reveal-stagger>
+      {
+        process.steps.map((step, i) => (
+          <li class="step">
+            <span class="step__dot" aria-hidden="true" />
+            <div class="step__head">
+              <p class="eyebrow step__num">
+                <span class="visually-hidden">Step </span>
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__summary">{step.summary}</p>
+            </div>
+            <div class="step__gets">
+              <p class="step__label">You receive</p>
+              <ul class="dot-list" role="list">
+                {step.deliverables.map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    --dot: 0.875rem;
+    --rail-x: calc(var(--dot) / 2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    padding: 0 0 var(--space-8) calc(var(--dot) + var(--space-6));
+  }
+
+  /* Rail to the next step. */
+  .step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--rail-x) - 0.5px);
+    top: calc(var(--dot) + 0.5rem);
+    bottom: 0.25rem;
+    width: 1px;
+    background-color: var(--color-accent);
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .step__dot {
+    position: absolute;
+    left: 0;
+    top: 0.35rem;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+
+  .step:first-child .step__dot {
+    background-color: var(--maroon);
+  }
+
+  .step__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .step__title {
+    font-size: var(--step-h3);
+  }
+
+  .step__summary {
+    max-width: 42ch;
+  }
+
+  .step__label {
+    margin-bottom: var(--space-2);
+    font-size: var(--step-small);
+    font-weight: var(--weight-semibold);
+    color: var(--color-heading);
+  }
+
+  .step__gets .dot-list {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--step-small);
+  }
+
+  @media (min-width: 52rem) {
+    .step {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+
+    .step__gets {
+      padding-top: 1.6rem;
+    }
+  }
+</style>
