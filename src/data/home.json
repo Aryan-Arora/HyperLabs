@@ -161,5 +161,21 @@
       "caption": "One team, every piece connected.",
       "detail": "Brand, marketing and tech are planned in the same room, so the campaign, the page and the follow-up are built to fit."
     }
+  },
+  "marquee": {
+    "label": "Things we make",
+    "items": [
+      "Brand identities",
+      "Reels that stop the scroll",
+      "Websites",
+      "WhatsApp chat",
+      "Meta and Google campaigns",
+      "Packaging",
+      "Landing pages",
+      "Dashboards",
+      "Automations",
+      "Content calendars",
+      "Fewer hand-offs"
+    ]
   }
 }
