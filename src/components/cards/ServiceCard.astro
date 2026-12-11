@@ -1,0 +1,51 @@
+---
+/* Service card (PROMPT section 4.2): name, one-line outcome and a "Part of" chip. Only launched services are rendered. */
+interface Props {
+  name: string;
+  summary: string;
+  pillarName: string;
+}
+
+const { name, summary, pillarName } = Astro.props;
+---
+
+<article class="service-card">
+  <h3 class="service-card__name">{name}</h3>
+  <p class="service-card__summary">{summary}</p>
+  <p class="service-card__chip"><span class="dot" aria-hidden="true"></span>Part of: {pillarName}</p>
+</article>
+
+<style>
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    padding: var(--space-5) var(--space-6);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .service-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .service-card__name {
+    font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+  }
+
+  .service-card__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font-size: var(--step-eyebrow);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+</style>
