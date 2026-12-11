@@ -1,0 +1,115 @@
+---
+/* Contact: intro and direct options (WhatsApp, email, Instagram; hidden until real values exist) beside the form. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import contact from '@/data/contact.json';
+import site from '@/data/site.json';
+import { isPlaceholder } from '@/lib/placeholder';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ContactForm from '@/components/ContactForm.astro';
+import Button from '@/components/Button.astro';
+import Orbit from '@/components/Orbit.astro';
+
+const { intro, direct } = contact;
+const showTodos = import.meta.env.DEV;
+const whatsapp = site.contact.whatsapp;
+const email = site.contact.email;
+const instagram = site.social.find((s) => s.label === 'Instagram')?.href ?? '';
+const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${whatsapp.replace(/\D/g, '')}`;
+const options = [
+  { label: direct.whatsappLabel, value: whatsapp, href: whatsappHref },
+  { label: direct.emailLabel, value: email, href: `mailto:${email}` },
+  { label: direct.instagramLabel, value: instagram, href: instagram },
+].filter((o) => showTodos || !isPlaceholder(o.value));
+---
+
+<BaseLayout title={contact.meta.title} description={contact.meta.description}>
+  <section class="section contact" aria-labelledby="contact-title">
+    <div class="container contact__grid">
+      <div class="contact__intro">
+        <SectionHeading id="contact-title" level="h1" eyebrow={intro.eyebrow} heading={intro.heading} twist={intro.headingTwist} intro={intro.body} />
+        {
+          options.length > 0 && (
+            <div class="contact__direct" data-reveal>
+              <h2 class="contact__direct-title">{direct.heading}</h2>
+              <ul class="contact__options" role="list">
+                {options.map((o) =>
+                  isPlaceholder(o.value) ? (
+                    <li class="todo">{o.label}: {o.value}</li>
+                  ) : (
+                    <li>
+                      <Button href={o.href} variant="secondary" arrow>{o.label}</Button>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          )
+        }
+        <div class="contact__orbit" aria-hidden="true"><Orbit size="16rem" drift /></div>
+      </div>
+      <div data-reveal>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .contact__intro {
+    position: relative;
+  }
+
+  .contact__direct {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .contact__direct-title {
+    font-size: var(--step-h3);
+  }
+
+  .contact__options {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .todo {
+    width: fit-content;
+    padding: 0.2em 0.6em;
+    border: 1px dashed var(--color-accent);
+    border-radius: 4px;
+    font-size: var(--step-small);
+    color: var(--color-accent-text);
+  }
+
+  .contact__orbit {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .contact__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-9);
+      align-items: start;
+    }
+
+    .contact__intro {
+      position: sticky;
+      top: 7rem;
+    }
+
+    .contact__orbit {
+      display: block;
+      margin-top: var(--space-8);
+      opacity: 0.7;
+    }
+  }
+</style>

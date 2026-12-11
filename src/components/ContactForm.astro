@@ -1,0 +1,312 @@
+---
+/*
+  Contact form: name, email, optional phone and business, pillar checkboxes, budget (hidden until ranges
+  are confirmed), message. Native labels, hints and error text linked with aria-describedby; errors are
+  announced and focus moves to the first problem. Submission goes through the adapter in
+  src/scripts/contact-form.ts. Without JS the form does nothing harmful: no action is set.
+*/
+import contact from '@/data/contact.json';
+import site from '@/data/site.json';
+import { getPillars } from '@/lib/content';
+import { isPlaceholder } from '@/lib/placeholder';
+import Button from './Button.astro';
+
+const f = contact.form;
+const pillars = await getPillars();
+const budgetOptions = f.budget.options.filter((o) => !isPlaceholder(o));
+const showBudgetTodo = import.meta.env.DEV && budgetOptions.length === 0;
+// If no direct contact option is live yet, don't point people to options that aren't on the page.
+const instagram = site.social.find((s) => s.label === 'Instagram')?.href ?? '';
+const hasDirect = [site.contact.whatsapp, site.contact.email, instagram].some((v) => !isPlaceholder(v));
+const messages = JSON.stringify({
+  ...f.errors,
+  sending: f.sending,
+  notConfigured: hasDirect ? f.notConfigured : f.notConfiguredNoDirect,
+  failed: f.failed,
+});
+---
+
+<div class="contact-form-wrap">
+  <form class="contact-form" novalidate data-contact-form data-messages={messages} aria-labelledby="contact-form-title">
+    <h2 id="contact-form-title" class="contact-form__title">{f.heading}</h2>
+    <p class="small contact-form__note">{f.requiredNote}</p>
+
+    <div class="field">
+      <label for="cf-name">{f.name.label} <span aria-hidden="true">*</span></label>
+      <input id="cf-name" name="name" type="text" autocomplete={f.name.autocomplete} required aria-required="true" aria-describedby="cf-name-error" />
+      <p class="field__error" id="cf-name-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="cf-email">{f.email.label} <span aria-hidden="true">*</span></label>
+      <input id="cf-email" name="email" type="email" inputmode="email" autocomplete={f.email.autocomplete} required aria-required="true" aria-describedby="cf-email-hint cf-email-error" />
+      <p class="field__hint" id="cf-email-hint">{f.email.hint}</p>
+      <p class="field__error" id="cf-email-error" hidden></p>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="cf-phone">{f.phone.label}</label>
+        <input id="cf-phone" name="phone" type="tel" inputmode="tel" autocomplete={f.phone.autocomplete} aria-describedby="cf-phone-hint" />
+        <p class="field__hint" id="cf-phone-hint">{f.phone.hint}</p>
+      </div>
+      <div class="field">
+        <label for="cf-business">{f.business.label}</label>
+        <input id="cf-business" name="business" type="text" autocomplete={f.business.autocomplete} aria-describedby="cf-business-hint" />
+        <p class="field__hint" id="cf-business-hint">{f.business.hint}</p>
+      </div>
+    </div>
+
+    <fieldset class="field needs" aria-describedby="cf-needs-hint">
+      <legend>{f.needs.legend}</legend>
+      <p class="field__hint" id="cf-needs-hint">{f.needs.hint}</p>
+      <div class="needs__options">
+        {
+          pillars.map((p) => (
+            <label class="check">
+              <input type="checkbox" name="needs" value={p.data.name} />
+              <span>{p.data.name}</span>
+            </label>
+          ))
+        }
+        <label class="check">
+          <input type="checkbox" name="needs" value={f.needs.notSure} />
+          <span>{f.needs.notSure}</span>
+        </label>
+      </div>
+    </fieldset>
+
+    {
+      budgetOptions.length > 0 && (
+        <div class="field">
+          <label for="cf-budget">{f.budget.label}</label>
+          <select id="cf-budget" name="budget">
+            <option value="">{f.budget.placeholder}</option>
+            {budgetOptions.map((o) => <option>{o}</option>)}
+          </select>
+        </div>
+      )
+    }
+    {showBudgetTodo && <p class="todo">{f.budget.label}: {f.budget.options[0]}</p>}
+
+    <div class="field">
+      <label for="cf-message">{f.message.label} <span aria-hidden="true">*</span></label>
+      <textarea id="cf-message" name="message" rows="5" required aria-required="true" aria-describedby="cf-message-hint cf-message-error"></textarea>
+      <p class="field__hint" id="cf-message-hint">{f.message.hint}</p>
+      <p class="field__error" id="cf-message-error" hidden></p>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="cf-website">Website</label>
+      <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+    <Button type="submit" magnetic>{f.submit}</Button>
+  </form>
+
+  <div class="contact-success" data-form-success hidden>
+    <h2 tabindex="-1">{f.success.heading}</h2>
+    <p class="lead">{f.success.body}</p>
+  </div>
+</div>
+
+<script>
+  import { setupContactForm } from '@/scripts/contact-form';
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) setupContactForm(form);
+</script>
+
+<style>
+  .contact-form-wrap {
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--cream-2);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .contact-form__title {
+    font-size: var(--step-h3);
+  }
+
+  .contact-form__note {
+    margin-top: calc(-1 * var(--space-3));
+    color: var(--terracotta-ink);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .field-row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  label,
+  legend {
+    font-size: var(--step-small);
+    font-weight: var(--weight-semibold);
+    color: var(--maroon);
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.8em 0.9em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--cream);
+    color: var(--ink);
+    font-size: 1rem; /* 16px stops iOS zooming into fields */
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  input:not([type='checkbox']):hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--terracotta);
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: var(--focus-width) solid var(--maroon);
+    outline-offset: 1px;
+    border-color: var(--maroon);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--maroon) !important;
+    box-shadow: inset 3px 0 0 var(--maroon);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .field__hint {
+    font-size: var(--step-small);
+    color: var(--terracotta-ink);
+  }
+
+  .field__error {
+    font-size: var(--step-small);
+    font-weight: var(--weight-semibold);
+    color: var(--maroon);
+  }
+
+  .field__error::before {
+    content: '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: 0.5em;
+    border-radius: 50%;
+    background-color: var(--maroon);
+    vertical-align: middle;
+  }
+
+  .needs {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .needs__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 1em;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background-color: var(--cream);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .check input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--maroon);
+  }
+
+  .check:has(input:checked) {
+    border-color: var(--maroon);
+    background-color: var(--maroon);
+    color: var(--cream);
+  }
+
+  .check:has(input:focus-visible) {
+    outline: var(--focus-width) solid var(--maroon);
+    outline-offset: 2px;
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .contact-form__status:empty {
+    display: none;
+  }
+
+  .contact-form__status[data-tone='error'] {
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--maroon);
+    background-color: var(--cream);
+    font-weight: var(--weight-medium);
+    color: var(--maroon);
+  }
+
+  .todo {
+    width: fit-content;
+    padding: 0.2em 0.6em;
+    border: 1px dashed var(--terracotta);
+    border-radius: 4px;
+    font-size: var(--step-small);
+    color: var(--terracotta-ink);
+  }
+
+  .contact-success {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+  }
+
+  .contact-success h2 {
+    font-size: var(--step-section);
+    outline: none;
+  }
+
+  @media (min-width: 40rem) {
+    .field-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
