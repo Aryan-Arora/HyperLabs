@@ -1,0 +1,294 @@
+---
+/*
+  Internal style specimen for founders and agents: every token from tokens.css on one page.
+  Not linked from the site and marked noindex. {{TODO: decide whether /styleguide ships at launch}}
+  Uses its own minimal <head> until BaseLayout (T-003) exists.
+*/
+import '@/styles/global.css';
+
+const colours = [
+  { token: '--cream', use: 'Main background' },
+  { token: '--cream-2', use: 'Alternate sections, cards' },
+  { token: '--maroon', use: 'Headings, primary buttons, dark sections' },
+  { token: '--maroon-deep', use: 'Button hover [Proposed]' },
+  { token: '--ink', use: 'Body text' },
+  { token: '--terracotta-ink', use: 'Small terracotta-tone text' },
+  { token: '--terracotta', use: 'Decorative only. Never text.' },
+  { token: '--blush', use: 'Accent text on maroon' },
+  { token: '--cream-on-maroon', use: 'Body text on maroon' },
+  { token: '--line', use: 'Hairlines, dividers' },
+];
+
+const contrast = [
+  { pair: 'Maroon on cream', ratio: '9.4 : 1', ok: true },
+  { pair: 'Ink on cream', ratio: '11.3 : 1', ok: true },
+  { pair: 'Terracotta-ink on cream', ratio: '5.2 : 1', ok: true },
+  { pair: 'Terracotta-ink on cream-2', ratio: '4.5 : 1', ok: true },
+  { pair: 'Cream-on-maroon on maroon', ratio: '8.0 : 1', ok: true },
+  { pair: 'Blush on maroon', ratio: '5.7 : 1', ok: true },
+  { pair: 'Terracotta on cream', ratio: '2.9 : 1', ok: false },
+];
+
+const scale = [
+  { token: '--step-hero', range: '56 → 120px', family: 'display' },
+  { token: '--step-section', range: '36 → 72px', family: 'display' },
+  { token: '--step-h3', range: '24 → 36px', family: 'display' },
+  { token: '--step-lead', range: '20 → 26px', family: 'sans' },
+  { token: '--step-body', range: '17 → 20px', family: 'sans' },
+  { token: '--step-small', range: '14 → 15px', family: 'sans' },
+];
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Style specimen · HyprLabs</title>
+    <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main id="main">
+      <header class="section container">
+        <p class="eyebrow">Internal · Design tokens</p>
+        <h1>Style specimen. <em>Everything in one place.</em></h1>
+        <p class="lead measure">Every colour, type size and detail the site is built from. Change a value in <code>src/styles/tokens.css</code> and this page follows.</p>
+      </header>
+
+      <section class="section container" aria-labelledby="colour">
+        <p class="eyebrow">01</p>
+        <h2 id="colour">Colour</h2>
+        <ul class="swatches" role="list">
+          {colours.map((c) => (
+            <li class="swatch">
+              <span class="chip" style={`background: var(${c.token})`} aria-hidden="true" />
+              <code>{c.token}</code>
+              <span class="small hex" data-token={c.token} />
+              <span class="small">{c.use}</span>
+            </li>
+          ))}
+        </ul>
+
+        <table class="contrast small">
+          <caption class="visually-hidden">Contrast ratios</caption>
+          <thead>
+            <tr><th scope="col">Text on background</th><th scope="col">Ratio</th><th scope="col">WCAG</th></tr>
+          </thead>
+          <tbody>
+            {contrast.map((r) => (
+              <tr>
+                <td>{r.pair}</td>
+                <td>{r.ratio}</td>
+                <td>{r.ok ? 'Passes AA' : 'Fails. Decorative only.'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section on-cream-2" aria-labelledby="type">
+        <div class="container">
+          <p class="eyebrow">02</p>
+          <h2 id="type">Type</h2>
+          <div class="type-rows">
+            {scale.map((s) => (
+              <div class="type-row">
+                <p class="small meta"><code>{s.token}</code> {s.range}</p>
+                <p class={s.family === 'display' ? 'display' : ''} style={`font-size: var(${s.token})`}>
+                  {s.family === 'display' ? 'Strategy sits in the middle.' : 'One team for the work you usually split across three agencies.'}
+                </p>
+              </div>
+            ))}
+            <div class="type-row">
+              <p class="small meta"><code>--step-number</code> 64 → 160px</p>
+              <p class="display number">59%</p>
+            </div>
+            <div class="type-row">
+              <p class="small meta">Rupee glyph (not in DM Serif: Georgia, or DM Sans where Georgia is missing)</p>
+              <p class="display" style="font-size: var(--step-section)">₹71,621 crore</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" aria-labelledby="details">
+        <p class="eyebrow">03</p>
+        <h2 id="details">Details</h2>
+
+        <div class="details-grid">
+          <div>
+            <h3>Descriptor</h3>
+            <p class="descriptor">
+              <span>Marketing</span><span class="dot" aria-hidden="true"></span><span>Strategy</span><span class="dot" aria-hidden="true"></span><span>Tech</span>
+            </p>
+          </div>
+
+          <div>
+            <h3>Dot list</h3>
+            <ul class="dot-list">
+              <li>A Reel stops the scroll</li>
+              <li>A page earns trust</li>
+              <li>A chat captures the lead</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Pills</h3>
+            <ul class="pills" role="list">
+              <li>Brand identity</li>
+              <li>Performance marketing</li>
+              <li>Web apps</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Links and focus</h3>
+            <p>Body text with <a href="#main">an inline link</a>. Press Tab to see the focus ring.</p>
+          </div>
+
+          <div class="card">
+            <p class="eyebrow">Card</p>
+            <p>Flat, 8px radius, 1px hairline. No shadow at rest.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section on-maroon" aria-labelledby="maroon">
+        <div class="container">
+          <p class="eyebrow">04 · On maroon</p>
+          <h2 id="maroon">The so-what moment. <em>Rare on purpose.</em></h2>
+          <p class="lead measure">Body text in cream-on-maroon, accents in blush, and <a href="#main">links in cream</a>.</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const root = getComputedStyle(document.documentElement);
+      document.querySelectorAll<HTMLElement>('.hex[data-token]').forEach((el) => {
+        el.textContent = root.getPropertyValue(el.dataset['token'] ?? '').trim().toUpperCase();
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  h2 {
+    margin-block: var(--space-3) var(--space-7);
+  }
+
+  h1 {
+    margin-block: var(--space-4) var(--space-5);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-6) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .chip {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    border: var(--border-hairline);
+    margin-bottom: var(--space-2);
+  }
+
+  .hex {
+    color: var(--color-accent-text);
+  }
+
+  .contrast {
+    width: 100%;
+    max-width: 40rem;
+    margin-top: var(--space-8);
+    border-collapse: collapse;
+  }
+
+  .contrast th,
+  .contrast td {
+    text-align: left;
+    padding: var(--space-3) var(--space-2);
+    border-bottom: var(--border-hairline);
+  }
+
+  .contrast th {
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+  }
+
+  .type-rows {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .type-row {
+    display: grid;
+    gap: var(--space-2);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-hairline);
+  }
+
+  .meta {
+    color: var(--color-accent-text);
+  }
+
+  .number {
+    font-size: var(--step-number);
+    line-height: 1;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-7) var(--space-6);
+  }
+
+  .details-grid h3 {
+    margin-bottom: var(--space-4);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .pills li {
+    padding: var(--space-1) var(--space-4);
+    border: var(--border-pill);
+    border-radius: var(--radius-pill);
+    font-size: var(--step-small);
+    color: var(--color-heading);
+  }
+
+  .card {
+    padding: var(--space-6);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .on-maroon h2 {
+    margin-bottom: var(--space-5);
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+</style>

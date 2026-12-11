@@ -1,0 +1,108 @@
+/*
+  HyprLabs design tokens. The only file in the project allowed to hold raw colour values.
+  Source: DESIGN.md. Palette hex codes are still working values:
+  {{TODO: exact brand hex codes from the logo source file}}
+  Swapping a colour or a font is a change to this file only.
+*/
+
+:root {
+  /* ---------- Colour: core ---------- */
+  --cream: #fff0e2;          /* main background */
+  --maroon: #761d35;         /* headings, primary buttons, dark sections */
+  --terracotta: #c37d69;     /* lines, dots, borders, illustration. Decorative only: never text (2.9:1 on cream) */
+
+  /* ---------- Colour: supporting ---------- */
+  --cream-2: #f6e1cd;        /* alternate sections, cards */
+  --ink: #4a2a30;            /* body text, 11.3:1 on cream */
+  --terracotta-ink: #9a5240; /* small text in terracotta tone, 5.2:1 on cream, 4.5:1 on cream-2 */
+  --blush: #e8b4a0;          /* accent text on maroon, 5.7:1 */
+  --line: #e2c3ae;           /* hairlines and dividers */
+  --cream-on-maroon: #f6dccd; /* body text on maroon, 8.0:1 */
+  --maroon-deep: #5e1529;    /* [Proposed] hover/pressed state for maroon buttons; not in DESIGN.md yet */
+
+  /* ---------- Colour: roles (components use these) ---------- */
+  --color-bg: var(--cream);
+  --color-bg-alt: var(--cream-2);
+  --color-surface: var(--cream);
+  --color-text: var(--ink);
+  --color-heading: var(--maroon);
+  --color-accent-text: var(--terracotta-ink);
+  --color-accent: var(--terracotta);
+  --color-border: var(--line);
+  --color-link: var(--maroon);
+  --color-focus: var(--maroon);
+  --color-selection-bg: var(--maroon);
+  --color-selection-text: var(--cream);
+
+  /* ---------- Type: families ---------- */
+  /* DM Serif Display lacks ₹: Georgia supplies it where installed, DM Sans elsewhere. */
+  --font-display: "DM Serif Display", "DM Serif Display Fallback", "DM Sans", Georgia, serif;
+  --font-sans: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* ---------- Type: fluid scale, 360px → 1600px viewport ---------- */
+  --step-hero: clamp(3.5rem, 2.339rem + 5.161vw, 7.5rem);       /* 56 → 120px */
+  --step-section: clamp(2.25rem, 1.597rem + 2.903vw, 4.5rem);   /* 36 → 72px */
+  --step-number: clamp(4rem, 2.258rem + 7.742vw, 10rem);        /* 64 → 160px, infographic numbers */
+  --step-h3: clamp(1.5rem, 1.282rem + 0.968vw, 2.25rem);        /* 24 → 36px */
+  --step-lead: clamp(1.25rem, 1.141rem + 0.484vw, 1.625rem);    /* 20 → 26px */
+  --step-body: clamp(1.0625rem, 1.008rem + 0.242vw, 1.25rem);   /* 17 → 20px */
+  --step-small: clamp(0.875rem, 0.857rem + 0.081vw, 0.9375rem); /* 14 → 15px */
+  --step-eyebrow: clamp(0.75rem, 0.732rem + 0.081vw, 0.8125rem); /* 12 → 13px */
+
+  --leading-tight: 1.05;     /* hero */
+  --leading-heading: 1.12;
+  --leading-body: 1.55;
+  --tracking-display: -0.01em;
+  --tracking-eyebrow: 0.22em; /* DESIGN.md: 0.18–0.3em */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------- Space: 4px base ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-section: clamp(4rem, 2.548rem + 6.452vw, 9rem); /* vertical section padding, 64 → 144px */
+
+  /* ---------- Layout ---------- */
+  --content-max: 75rem;  /* 1200px */
+  --text-max: 68ch;      /* 60–75 characters per line */
+  --gutter: clamp(1.25rem, 0.524rem + 3.226vw, 3.75rem); /* page side padding, 20 → 60px */
+
+  /* ---------- Shape ---------- */
+  --radius: 8px;
+  --radius-pill: 999px;
+  --border-hairline: 1px solid var(--color-border);
+  --border-pill: 2px solid var(--color-accent);
+  --dot-size: 0.4em;     /* the terracotta dot from the logo */
+
+  /* ---------- Focus ---------- */
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;     /* hover and press feedback */
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+  --dur-slower: 900ms;
+  --stagger: 70ms;       /* between revealed siblings, 60–80ms */
+  --rise: 16px;          /* reveal-on-scroll travel */
+  --orbit-loop: 80s;     /* one orbit drift loop, 60s or more */
+
+  /* ---------- Layers ---------- */
+  --z-grain: 1;
+  --z-header: 50;
+  --z-menu: 100;
+  --z-skip: 200;
+
+  /* ---------- Texture ---------- */
+  --grain-opacity: 0.035;
+}
