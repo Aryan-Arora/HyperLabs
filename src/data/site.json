@@ -35,7 +35,43 @@
     "madeIn": "Made in India",
     "navHeading": "Explore",
     "contactHeading": "Say hello",
-    "socialHeading": "Follow"
+    "socialHeading": "Follow",
+    "clock": {
+      "prefix": "It is {time} in India.",
+      "moods": [
+        {
+          "from": 6,
+          "to": 10,
+          "text": "The chai is on and the inbox is open."
+        },
+        {
+          "from": 10,
+          "to": 13,
+          "text": "We are deep in somebody's brief."
+        },
+        {
+          "from": 13,
+          "to": 15,
+          "text": "Lunch, then straight back to the grid."
+        },
+        {
+          "from": 15,
+          "to": 19,
+          "text": "We are probably arguing about kerning."
+        },
+        {
+          "from": 19,
+          "to": 23,
+          "text": "The studio lights are still on."
+        },
+        {
+          "from": 23,
+          "to": 30,
+          "text": "We are asleep. Mostly."
+        }
+      ]
+    },
+    "console": "Curious how this was built? Astro, hand-written CSS and very little JavaScript. If you build things too, say hello: /contact"
   },
   "contact": {
     "email": "{{TODO: public contact email}}",

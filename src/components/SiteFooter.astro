@@ -1,14 +1,15 @@
 ---
 /*
-  Site footer: full logo, the founders' philosophy line, navigation, contact, socials,
-  "Made in India" and the year.
-  Contact and social values that are still {{TODO}} in src/data/site.json are hidden in
-  production builds and shown as dashed placeholders in dev, so nothing broken ships.
+  The finale: a maroon footer that carries on from the CTA band and ends on the giant cream wordmark.
+  Philosophy line, navigation, contact and socials, then a live "time in India" line with a wink, the
+  year and "Made in India". Contact and social values still {{TODO}} in site.json are hidden in
+  production and shown as dashed placeholders in dev.
 */
+import { Image } from 'astro:assets';
 import site from '@/data/site.json';
 import { isPlaceholder } from '@/lib/placeholder';
-import Logo from './Logo.astro';
 import Button from './Button.astro';
+import wordmark from '@/assets/brand/hyprlabs-wordmark-cream.png';
 
 const showTodos = import.meta.env.DEV;
 const year = new Date().getFullYear();
@@ -17,17 +18,13 @@ const email = site.contact.email;
 const whatsapp = site.contact.whatsapp;
 const social = site.social.filter((s) => showTodos || !isPlaceholder(s.href));
 const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${whatsapp.replace(/\D/g, '')}`;
+const clock = site.footer.clock;
 ---
 
-<footer class="site-footer on-cream-2">
+<footer class="site-footer on-maroon">
   <div class="container">
     <div class="site-footer__grid">
-      <div class="site-footer__brand">
-        <a href="/" class="site-footer__logo" aria-label={`${site.name}, home`}>
-          <Logo variant="full" width={240} decorative loading="lazy" />
-        </a>
-        <p class="site-footer__line">{site.footer.line}</p>
-      </div>
+      <p class="site-footer__line">{site.footer.line}</p>
 
       <nav class="site-footer__col" aria-labelledby="footer-explore">
         <h2 class="eyebrow" id="footer-explore">{site.footer.navHeading}</h2>
@@ -77,39 +74,66 @@ const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${w
       }
     </div>
 
+    <a href="/" class="site-footer__wordmark" aria-label={`${site.name}, back to the top of the home page`}>
+      <Image src={wordmark} alt="" widths={[480, 800, 1177]} sizes="(min-width: 75rem) 75rem, 92vw" loading="lazy" />
+    </a>
+
     <div class="site-footer__base small">
       <p>© {year} {site.name}</p>
+      <p class="site-footer__clock" data-clock data-clock-config={JSON.stringify(clock)} data-console={site.footer.console} hidden aria-live="off"></p>
       <p class="site-footer__made"><span class="dot" aria-hidden="true"></span>{site.footer.madeIn}</p>
     </div>
   </div>
 </footer>
 
+<script>
+  // Note: no site.json import here. Importing it would bundle the whole file (including unfilled
+  // {{TODO}} contact values) into the page's JavaScript; the clock and console text come in as data attributes.
+
+  // Live time in India with a line that changes through the day. Hidden without JS.
+  type Clock = { prefix: string; moods: { from: number; to: number; text: string }[] };
+  const el = document.querySelector<HTMLElement>('[data-clock]');
+  if (el) {
+    const cfg = JSON.parse(el.dataset['clockConfig'] ?? '{}') as Clock;
+    const fmtTime = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+    const fmtHour = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false });
+    const tick = () => {
+      const now = new Date();
+      const hour = Number(fmtHour.format(now));
+      const h = hour < 6 ? hour + 24 : hour;
+      const mood = cfg.moods.find((m) => h >= m.from && h < m.to)?.text ?? '';
+      el.textContent = `${cfg.prefix.replace('{time}', fmtTime.format(now))} ${mood}`;
+    };
+    tick();
+    el.hidden = false;
+    window.setInterval(tick, 30_000);
+  }
+
+  // A hello for anyone who opens the console, in the brand colours from tokens.css.
+  const tokens = getComputedStyle(document.documentElement);
+  console.log(
+    '%cHyprLabs%c  Marketing · Strategy · Tech\n\n' + (el?.dataset['console'] ?? ''),
+    `font: italic 28px Georgia, serif; color: ${tokens.getPropertyValue('--maroon').trim()}`,
+    `font: 12px system-ui; color: ${tokens.getPropertyValue('--terracotta-ink').trim()}`,
+  );
+</script>
+
 <style>
   .site-footer {
-    padding-block: var(--space-9) var(--space-6);
-    border-top: var(--border-hairline);
+    padding-block: var(--space-8) var(--space-6);
   }
 
   .site-footer__grid {
     display: grid;
     gap: var(--space-7) var(--space-6);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .site-footer__brand {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: var(--space-5);
-    align-content: start;
-  }
-
-  .site-footer__logo {
-    display: block;
-    width: 13rem;
+    padding-top: var(--space-8);
+    border-top: 1px solid color-mix(in srgb, var(--blush) 40%, transparent);
   }
 
   .site-footer__line {
-    max-width: 26rem;
+    grid-column: 1 / -1;
+    max-width: 24rem;
     font-family: var(--font-display);
     font-style: italic;
     font-size: var(--step-lead);
@@ -134,22 +158,38 @@ const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${w
   }
 
   .site-footer__col a:not(.btn):hover {
-    text-decoration-color: var(--color-accent);
+    text-decoration-color: var(--blush);
   }
 
   .todo {
     width: fit-content;
     padding: 0.1em 0.5em;
-    border: 1px dashed var(--color-accent);
+    border: 1px dashed var(--blush);
     border-radius: 4px;
     font-size: var(--step-small);
-    color: var(--color-accent-text);
+    color: var(--blush);
+  }
+
+  /* The giant wordmark: the last thing on every page. */
+  .site-footer__wordmark {
+    display: block;
+    margin-top: var(--space-9);
+  }
+
+  .site-footer__wordmark :global(img) {
+    width: 100%;
+    height: auto;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .site-footer__wordmark:hover :global(img) {
+    opacity: 0.92;
   }
 
   .site-footer__base {
-    margin-top: var(--space-9);
+    margin-top: var(--space-6);
     padding-top: var(--space-5);
-    border-top: var(--border-hairline);
+    border-top: 1px solid color-mix(in srgb, var(--blush) 40%, transparent);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -163,12 +203,16 @@ const whatsappHref = whatsapp.startsWith('http') ? whatsapp : `https://wa.me/${w
     gap: 0.6em;
   }
 
+  .site-footer__made .dot {
+    background-color: var(--blush);
+  }
+
   @media (min-width: 48rem) {
     .site-footer__grid {
       grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
     }
 
-    .site-footer__brand {
+    .site-footer__line {
       grid-column: auto;
     }
   }

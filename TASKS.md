@@ -10,12 +10,17 @@ Entry format:
 
 ## In progress
 
-- [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
 
 ## In review
 
+- [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro | PR: [claude] T-020
+  Handoff (claude, 2026-12-11)
+  Done: SiteFooter is now a maroon finale that carries on from the CTA band: philosophy line, Explore / Say hello / Follow columns, a giant cream wordmark linking home, and a base row with the year, a live 'It is 9:24 pm in India.' line whose wink changes through the day (hidden without JS), and Made in India. A console greeting for developers in token colours. CTA band bottom padding tightened so band and footer read as one. Copy in site.json → footer.clock and footer.console.
+  Not done / next: none.
+  Placeholders added: none.
+  Watch out: the footer logo is the cream wordmark at up to its 1177px source width; swap in the vector master when it arrives.
 - [ ] T-019 Brief Builder: interactive plan sketch that prefills the contact form | owner: claude | branch: claude/T-019-brief-builder (stacked on claude/T-018-marquee-manifesto) | since: 2026-12-11 | touches: src/components/home/BriefBuilder.astro, src/scripts/brief-builder.ts, src/data/brief.json, src/scripts/contact-form.ts (prefill), src/pages/index.astro | PR: [claude] T-019
   Handoff (claude, 2026-12-11)
   Done: BriefBuilder.astro: three chip questions (real radio groups: I am / I want / Starting from) compose a live 'first sketch' on a printed-brief card: a connected line per pillar, a first move and a note for that kind of business, announced politely; 'Send this sketch to us' opens /contact?sketch=… and contact-form.ts puts the sketch in the message field. Logic in src/lib/brief.ts is shared by the server render (default sketch, works without JS) and the browser. Copy in src/data/brief.json (5 x 5 x 4 combinations).
