@@ -16,7 +16,6 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-013 Infographic: In pieces vs connected (Home) | owner: claude | branch: claude/T-013-connected (stacked on claude/T-012-journey) | since: 2026-12-11 | touches: src/components/infographics/Connected.astro, src/pages/index.astro, src/data/home.json
 - [ ] T-014 Infographic: India shifts stat strip with sourced stat cards (Home) | owner: claude | branch: claude/T-014-india-stats (stacked on claude/T-013-connected) | since: 2026-12-11 | touches: src/components/infographics/IndiaShifts.astro, src/components/cards/StatCard.astro, src/data/stats.json, src/pages/index.astro
 - [ ] T-016 Infographic: How we work timeline (Services, About) | owner: claude | branch: claude/T-016-how-we-work (stacked on claude/T-014-india-stats) | since: 2026-12-11 | touches: src/components/infographics/HowWeWork.astro, src/data/process.json
 - [ ] T-007 Services page from services.json | owner: claude | branch: claude/T-007-services (stacked on claude/T-016-how-we-work) | since: 2026-12-11 | touches: src/pages/services.astro, src/components/services/, src/components/cards/ServiceCard.astro, src/data/services-page.json
@@ -28,6 +27,12 @@ Entry format:
 
 ## In review
 
+- [ ] T-013 Infographic: In pieces vs connected (Home) | owner: claude | branch: claude/T-013-connected (stacked on claude/T-012-journey) | since: 2026-12-11 | touches: src/components/infographics/Connected.astro, src/pages/index.astro, src/data/home.json | PR: [claude] T-013
+  Handoff (claude, 2026-12-11)
+  Done: Connected.astro: 'The usual way' panel (three suppliers, broken dashed links, 'Nobody connecting the three.') beside a maroon 'With HyprLabs' panel whose three nodes move from scattered into a triangle and whose links then draw in when in view. HTML labels, figcaptions and a visually hidden description per diagram. Copy in home.json → connected.
+  Not done / next: none.
+  Placeholders added: none.
+  Watch out: the diagram is a 300x220 box; SVG lines and HTML labels share percentage positions, so move both together.
 - [ ] T-012 Infographic: From scroll to sale journey (Home) | owner: claude | branch: claude/T-012-journey (stacked on claude/T-006-home) | since: 2026-12-11 | touches: src/components/infographics/Journey.astro, src/pages/index.astro, src/data/home.json | PR: [claude] T-012
   Handoff (claude, 2026-12-11)
   Done: Journey.astro: four stages as an ordered list with line icons, one line segment per stage drawn in step with scrolling (CSS scroll-driven animation, transition fallback, fully drawn without JS or with reduced motion); horizontal on desktop, vertical on mobile; end line 'Most agencies stop at step one. We build all four.' id=scroll-to-sale (hero secondary CTA target). Copy in home.json → journey.
