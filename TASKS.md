@@ -19,6 +19,13 @@ Entry format:
 - [ ] T-012 Infographic: From scroll to sale journey (Home) | owner: claude | branch: claude/T-012-journey (stacked on claude/T-006-home) | since: 2026-12-11 | touches: src/components/infographics/Journey.astro, src/pages/index.astro, src/data/home.json
 - [ ] T-013 Infographic: In pieces vs connected (Home) | owner: claude | branch: claude/T-013-connected (stacked on claude/T-012-journey) | since: 2026-12-11 | touches: src/components/infographics/Connected.astro, src/pages/index.astro, src/data/home.json
 - [ ] T-014 Infographic: India shifts stat strip with sourced stat cards (Home) | owner: claude | branch: claude/T-014-india-stats (stacked on claude/T-013-connected) | since: 2026-12-11 | touches: src/components/infographics/IndiaShifts.astro, src/components/cards/StatCard.astro, src/data/stats.json, src/pages/index.astro
+- [ ] T-016 Infographic: How we work timeline (Services, About) | owner: claude | branch: claude/T-016-how-we-work (stacked on claude/T-014-india-stats) | since: 2026-12-11 | touches: src/components/infographics/HowWeWork.astro, src/data/process.json
+- [ ] T-007 Services page from services.json | owner: claude | branch: claude/T-007-services (stacked on claude/T-016-how-we-work) | since: 2026-12-11 | touches: src/pages/services.astro, src/components/services/, src/components/cards/ServiceCard.astro, src/data/services-page.json
+- [ ] T-008 Work page with honest empty state and case study template | owner: claude | branch: claude/T-008-work (stacked on claude/T-007-services) | since: 2026-12-11 | touches: src/pages/work/, src/components/cards/WorkCard.astro, src/data/work-page.json
+- [ ] T-015 Infographic: Strategy in the middle diagram (About) | owner: claude | branch: claude/T-015-strategy-orbits (stacked on claude/T-008-work) | since: 2026-12-11 | touches: src/components/infographics/StrategyOrbits.astro
+- [ ] T-009 About page | owner: claude | branch: claude/T-009-about (stacked on claude/T-015-strategy-orbits) | since: 2026-12-11 | touches: src/pages/about.astro, src/components/about/, src/data/about.json
+- [ ] T-010 Contact page and form (placeholder adapter, no provider) | owner: claude | branch: claude/T-010-contact (stacked on claude/T-009-about) | since: 2026-12-11 | touches: src/pages/contact.astro, src/components/ContactForm.astro, src/scripts/contact-form.ts, src/data/contact.json
+- [ ] T-011 404, sitemap, robots.txt, OG images, Organization JSON-LD | owner: claude | branch: claude/T-011-seo (stacked on claude/T-010-contact) | since: 2026-12-11 | touches: src/pages/404.astro, src/pages/robots.txt.ts, src/pages/og/, astro.config.mjs, package.json + lockfile (@astrojs/sitemap), src/layouts/BaseLayout.astro (JSON-LD + default OG)
 
 ## In review
 
@@ -28,13 +35,6 @@ _Nothing yet._
 
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
 
-- [ ] T-007 Services page from services.json | touches: src/pages/services* | needs: T-003, T-004
-- [ ] T-008 Work page with honest empty state | touches: src/pages/work*, src/content/work/ | needs: T-003
-- [ ] T-009 About page | touches: src/pages/about* | needs: T-003
-- [ ] T-010 Contact page and form (provider is [Open], so use a placeholder endpoint) | touches: src/pages/contact*, ContactForm | needs: T-003
-- [ ] T-011 404, sitemap, robots.txt, OG images, Organization JSON-LD | touches: src/pages/404*, public/ | needs: T-003
-- [ ] T-015 Infographic: Strategy in the middle diagram (About) | touches: src/components/infographics/StrategyOrbits.astro | needs: T-005
-- [ ] T-016 Infographic: How we work timeline (Services, About) | touches: src/components/infographics/HowWeWork.astro | needs: T-002
 
 After T-003 merges, T-006 to T-011 touch separate files, so Claude and Codex can take them in parallel.
 
