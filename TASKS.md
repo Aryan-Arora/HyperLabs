@@ -10,13 +10,18 @@ Entry format:
 
 ## In progress
 
-- [ ] T-019 Brief Builder: interactive plan sketch that prefills the contact form | owner: claude | branch: claude/T-019-brief-builder (stacked on claude/T-018-marquee-manifesto) | since: 2026-12-11 | touches: src/components/home/BriefBuilder.astro, src/scripts/brief-builder.ts, src/data/brief.json, src/scripts/contact-form.ts (prefill), src/pages/index.astro
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
 
 ## In review
 
+- [ ] T-019 Brief Builder: interactive plan sketch that prefills the contact form | owner: claude | branch: claude/T-019-brief-builder (stacked on claude/T-018-marquee-manifesto) | since: 2026-12-11 | touches: src/components/home/BriefBuilder.astro, src/scripts/brief-builder.ts, src/data/brief.json, src/scripts/contact-form.ts (prefill), src/pages/index.astro | PR: [claude] T-019
+  Handoff (claude, 2026-12-11)
+  Done: BriefBuilder.astro: three chip questions (real radio groups: I am / I want / Starting from) compose a live 'first sketch' on a printed-brief card: a connected line per pillar, a first move and a note for that kind of business, announced politely; 'Send this sketch to us' opens /contact?sketch=… and contact-form.ts puts the sketch in the message field. Logic in src/lib/brief.ts is shared by the server render (default sketch, works without JS) and the browser. Copy in src/data/brief.json (5 x 5 x 4 combinations).
+  Not done / next: founders review every plan line.
+  Placeholders added: none.
+  Watch out: brief lines must stay advisory (how we would approach it): no prices, timelines or promised results. The sketch in the URL holds no personal data.
 - [ ] T-018 Marquee band and scroll-lit manifesto | owner: claude | branch: claude/T-018-marquee-manifesto (stacked on claude/T-017-hero-room) | since: 2026-12-11 | touches: src/components/home/Marquee.astro, src/components/home/Positioning.astro, src/data/home.json, src/pages/index.astro | PR: [claude] T-018
   Handoff (claude, 2026-12-11)
   Done: Marquee.astro: full-bleed, slightly tilted maroon band of the things we make in big italic serif, seamless loop (second copy aria-hidden), pauses on hover, still under reduced motion; items in home.json → marquee. Positioning becomes the manifesto: the philosophy line set large, each word filling with ink as it scrolls through (CSS scroll-driven animation, a slice of the range per word); unlit words are a 58% maroon mix (above 3:1 for large text); fully inked without support or under reduced motion.

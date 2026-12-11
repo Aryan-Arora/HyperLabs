@@ -39,6 +39,11 @@ function setError(field: HTMLInputElement | HTMLTextAreaElement, message: string
 }
 
 export function setupContactForm(form: HTMLFormElement): void {
+  // Arriving from the Brief Builder: put the sketch in the message so the visitor only adds their details.
+  const sketch = new URLSearchParams(window.location.search).get('sketch');
+  const message = form.elements.namedItem('message') as HTMLTextAreaElement | null;
+  if (sketch && message && !message.value) message.value = sketch.slice(0, 2000);
+
   const msgs = JSON.parse(form.dataset['messages'] ?? '{}') as Record<string, string>;
   const status = form.querySelector<HTMLElement>('[data-form-status]');
   const submit = form.querySelector<HTMLButtonElement>('[type="submit"]');
