@@ -15,10 +15,10 @@ const { work: copy } = home;
     <section class="section on-cream-2" aria-labelledby="work-teaser-title">
       <div class="container">
         <SectionHeading id="work-teaser-title" eyebrow={copy.eyebrow} heading={copy.heading} />
-        <ul class="work-teaser" role="list" data-reveal-stagger>
+        <ul class:list={['work-teaser', { 'is-single': work.length === 1 }]} role="list" data-reveal-stagger>
           {work.map((entry) => (
             <li>
-              <WorkCard entry={entry} />
+              <WorkCard entry={entry} layout={work.length === 1 ? 'feature' : 'card'} />
             </li>
           ))}
         </ul>
@@ -37,7 +37,7 @@ const { work: copy } = home;
   }
 
   @media (min-width: 48rem) {
-    .work-teaser {
+    .work-teaser:not(.is-single) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
