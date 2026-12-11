@@ -1,0 +1,81 @@
+---
+/* Work index: the portfolio grid from the work collection, or one honest empty-state card until real work exists. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import page from '@/data/work-page.json';
+import { getWork } from '@/lib/content';
+import SectionHeading from '@/components/SectionHeading.astro';
+import WorkCard from '@/components/cards/WorkCard.astro';
+import Button from '@/components/Button.astro';
+import Orbit from '@/components/Orbit.astro';
+import CtaBand from '@/components/CtaBand.astro';
+
+const work = await getWork();
+---
+
+<BaseLayout title={page.meta.title} description={page.meta.description}>
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <SectionHeading id="work-title" level="h1" eyebrow={page.intro.eyebrow} heading={page.intro.heading} twist={page.intro.headingTwist} intro={page.intro.body} />
+
+      {
+        work.length > 0 ? (
+          <ul class="work-grid" role="list" data-reveal-stagger>
+            {work.map((entry) => (
+              <li>
+                <WorkCard entry={entry} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="work-empty on-cream-2" data-reveal>
+            <Orbit size="5rem" stroke={1.25} drift class="work-empty__orbit" />
+            <h2 class="work-empty__title">{page.empty.heading}</h2>
+            <p class="lead work-empty__body">{page.empty.body}</p>
+            <Button href={page.empty.cta.href} arrow magnetic>{page.empty.cta.label}</Button>
+          </div>
+        )
+      }
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .work-grid {
+    display: grid;
+    gap: var(--space-8) var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 44rem) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .work-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .work-empty {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+    max-width: 48rem;
+    padding: clamp(2rem, 1rem + 4vw, 4rem);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+  }
+
+  .work-empty__title {
+    font-size: var(--step-section);
+    max-width: 16ch;
+  }
+
+  .work-empty__body {
+    max-width: 44ch;
+  }
+</style>

@@ -16,7 +16,6 @@ Entry format:
 - [ ] T-020 Finale: maroon footer with giant wordmark, live India time, console note | owner: claude | branch: claude/T-020-finale (stacked on claude/T-019-brief-builder) | since: 2026-12-11 | touches: src/components/SiteFooter.astro, src/components/CtaBand.astro, src/data/site.json, src/layouts/BaseLayout.astro
 - [ ] T-021 Home edit, orbit diet, cursor dot; Connected moves to About | owner: claude | branch: claude/T-021-home-edit (stacked on claude/T-020-finale) | since: 2026-12-11 | touches: src/pages/index.astro, src/pages/about.astro, src/components/home/Bento.astro (removed), src/scripts/motion.ts, src/styles/global.css, Orbit usages
 - [ ] T-022 Case 00: this website as the first, honest case study | owner: claude | branch: claude/T-022-case-00 (stacked on claude/T-021-home-edit) | since: 2026-12-11 | touches: src/content/work/case-00-this-website.md, src/content/work/case-00/, src/data/work-page.json
-- [ ] T-008 Work page with honest empty state and case study template | owner: claude | branch: claude/T-008-work (stacked on claude/T-007-services) | since: 2026-12-11 | touches: src/pages/work/, src/components/cards/WorkCard.astro, src/data/work-page.json
 - [ ] T-015 Infographic: Strategy in the middle diagram (About) | owner: claude | branch: claude/T-015-strategy-orbits (stacked on claude/T-008-work) | since: 2026-12-11 | touches: src/components/infographics/StrategyOrbits.astro
 - [ ] T-009 About page | owner: claude | branch: claude/T-009-about (stacked on claude/T-015-strategy-orbits) | since: 2026-12-11 | touches: src/pages/about.astro, src/components/about/, src/data/about.json
 - [ ] T-010 Contact page and form (placeholder adapter, no provider) | owner: claude | branch: claude/T-010-contact (stacked on claude/T-009-about) | since: 2026-12-11 | touches: src/pages/contact.astro, src/components/ContactForm.astro, src/scripts/contact-form.ts, src/data/contact.json
@@ -24,6 +23,12 @@ Entry format:
 
 ## In review
 
+- [ ] T-008 Work page with honest empty state and case study template | owner: claude | branch: claude/T-008-work (stacked on claude/T-007-services) | since: 2026-12-11 | touches: src/pages/work/, src/components/cards/WorkCard.astro, src/data/work-page.json | PR: [claude] T-008
+  Handoff (claude, 2026-12-11)
+  Done: /work grid of WorkCards (from T-006) or a single 'First case studies are in the making' card while the collection is empty; /work/[slug] case study template (client or labelled concept, title, summary, disciplines, tags, optional outcome, optimised cover, Markdown body with challenge/approach/what we built/outcome, gallery, back link); drafts noindex and dev-only. Copy in src/data/work-page.json. Tested with a temporary draft entry, then removed.
+  Not done / next: founders add real case studies by copying src/content/work/_TEMPLATE.md.
+  Placeholders added: none.
+  Watch out: concept work must set concept: true; the site labels it.
 - [ ] T-007 Services page from services.json | owner: claude | branch: claude/T-007-services (stacked on claude/T-016-how-we-work) | since: 2026-12-11 | touches: src/pages/services.astro, src/components/services/, src/components/cards/ServiceCard.astro, src/data/services-page.json | PR: [claude] T-007
   Handoff (claude, 2026-12-11)
   Done: /services: h1 intro, pillar navigation (chip row on mobile, sticky sidebar on desktop), each pillar's intro and its launched services as ServiceCards ('Part of: Pillar' chip), an honest 'being finalised' panel with example work for pillars with nothing launched (all of them today), How we work timeline, FAQ on native <details> (TODO answers hidden in production) and the CTA band. Copy in src/data/services-page.json. Tested with three services temporarily switched on, then restored.

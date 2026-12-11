@@ -1,0 +1,164 @@
+---
+/*
+  Case study template: header (client or concept, title, summary, tags, pillars, result), cover, the
+  Markdown body (challenge, approach, what we built, outcome; see work/_TEMPLATE.md) and a gallery.
+  Concept work carries a visible label. Pages exist only for published entries (drafts in dev).
+*/
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import page from '@/data/work-page.json';
+import { getWork, getPillars } from '@/lib/content';
+import Button from '@/components/Button.astro';
+import CtaBand from '@/components/CtaBand.astro';
+
+export const getStaticPaths = (async () => {
+  const work = await getWork();
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const pillars = await getPillars();
+const pillarNames = d.pillars.map((ref) => pillars.find((p) => p.id === ref.id)?.data.name ?? ref.id);
+const copy = page.caseStudy;
+---
+
+<BaseLayout title={d.title} description={d.summary} ogType="article" noindex={d.draft}>
+  <article>
+    <header class="section container case-head">
+      <Button href="/work" variant="text" class="case-head__back">{copy.backLabel}</Button>
+      <p class="eyebrow" data-reveal>{d.concept ? `${copy.conceptLabel} · ${d.client}` : d.client}</p>
+      <h1 data-reveal="clip">{d.title}</h1>
+      <p class="lead case-head__summary" data-reveal>{d.summary}</p>
+      {d.concept && <p class="case-head__note small">{copy.conceptNote}</p>}
+      <dl class="case-head__meta small" data-reveal>
+        <div><dt>Disciplines</dt><dd>{pillarNames.join(' · ')}</dd></div>
+        {d.tags.length > 0 && <div><dt>Work</dt><dd>{d.tags.join(' · ')}</dd></div>}
+        {d.result && <div><dt>{copy.resultLabel}</dt><dd>{d.result}</dd></div>}
+      </dl>
+    </header>
+
+    <div class="container case-cover">
+      <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 75rem) 75rem, 100vw" loading="eager" fetchpriority="high" />
+    </div>
+
+    <div class="section container">
+      <div class="case-body">
+        <Content />
+      </div>
+    </div>
+
+    {
+      d.gallery.length > 0 && (
+        <section class="container case-gallery" aria-label={copy.galleryLabel}>
+          {d.gallery.map((img) => (
+            <figure>
+              <Image src={img.src} alt={img.alt} widths={[640, 1024, 1600]} sizes="(min-width: 60rem) 50vw, 100vw" loading="lazy" />
+            </figure>
+          ))}
+        </section>
+      )
+    }
+  </article>
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .case-head {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-7);
+  }
+
+  .case-head h1 {
+    max-width: 16ch;
+    font-size: var(--step-section);
+  }
+
+  :global(.case-head__back) {
+    justify-self: start;
+    flex-direction: row-reverse;
+    margin-bottom: var(--space-4);
+  }
+
+  /* A back link: the arrow points left and nudges left on hover. */
+  :global(.case-head__back .btn__arrow) {
+    rotate: 180deg;
+  }
+
+  :global(.case-head__back:hover .btn__arrow),
+  :global(.case-head__back:focus-visible .btn__arrow) {
+    transform: translateX(-3px);
+  }
+
+  .case-head__summary {
+    max-width: 48ch;
+  }
+
+  .case-head__note {
+    color: var(--color-accent-text);
+  }
+
+  .case-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: var(--border-hairline);
+  }
+
+  .case-head__meta dt {
+    font-weight: var(--weight-semibold);
+    color: var(--color-heading);
+  }
+
+  .case-cover :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+    border: var(--border-hairline);
+  }
+
+  .case-body {
+    max-width: var(--text-max);
+    margin-inline: auto;
+  }
+
+  .case-body :global(h2) {
+    margin: var(--space-8) 0 var(--space-4);
+    font-size: var(--step-h3);
+  }
+
+  .case-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .case-body :global(p + p) {
+    margin-top: var(--space-4);
+  }
+
+  .case-body :global(ul) {
+    margin-top: var(--space-4);
+    padding-left: 1.2em;
+  }
+
+  .case-gallery {
+    display: grid;
+    gap: var(--space-4);
+    padding-bottom: var(--space-section);
+  }
+
+  .case-gallery :global(img) {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 60rem) {
+    .case-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
