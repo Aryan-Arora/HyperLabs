@@ -1,0 +1,280 @@
+---
+/*
+  Full-screen menu for small screens (below 56rem).
+  Uses a native modal <dialog>: the browser traps focus inside it, makes the page behind
+  inert, closes it on Esc and returns focus to the Menu button.
+*/
+import site from '@/data/site.json';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const isCurrent = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<button class="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+  <span class="menu-toggle__label">Menu</span>
+  <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+</button>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menu" data-menu>
+  <div class="mobile-menu__inner container">
+    <div class="mobile-menu__top">
+      <a href="/" class="mobile-menu__brand" aria-label={`${site.name}, home`}>
+        <Logo variant="wordmark" width={132} decorative loading="lazy" />
+      </a>
+      <button class="menu-close" type="button" data-menu-close>
+        <span>Close</span>
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M4.5 4.5l11 11M15.5 4.5l-11 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav aria-label="Main">
+      <ol class="mobile-menu__links" role="list">
+        {
+          site.nav.map((item, i) => (
+            <li style={`--i: ${i}`}>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                <span class="mobile-menu__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="mobile-menu__foot" style={`--i: ${site.nav.length}`}>
+      <Button href={site.cta.href} arrow>{site.cta.label}</Button>
+      <p class="descriptor">
+        {
+          site.descriptor.map((word, i) => (
+            <>
+              {i > 0 && <span class="dot" aria-hidden="true" />}
+              <span>{word}</span>
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  if (dialog && openBtn) {
+    const desktop = window.matchMedia('(min-width: 56rem)');
+
+    openBtn.addEventListener('click', () => {
+      dialog.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
+
+    // Following a link closes the menu (also covers same-page links).
+    dialog.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => dialog.close()));
+
+    // If the window grows past the breakpoint while open, close it.
+    desktop.addEventListener('change', (e) => {
+      if (e.matches && dialog.open) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0 var(--space-2) var(--space-3);
+    border: 0;
+    background: none;
+    color: var(--color-heading);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.04em;
+  }
+
+  .menu-toggle__icon {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+  }
+
+  .menu-toggle__icon span {
+    display: block;
+    height: 1.5px;
+    background-color: currentColor;
+    border-radius: 1px;
+  }
+
+  .menu-toggle__icon span:last-child {
+    width: 70%;
+    justify-self: end;
+  }
+
+  @media (min-width: 56rem) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  /* ---------- Dialog ---------- */
+
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background-color: var(--cream);
+    color: var(--color-text);
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-1.5rem);
+    transition:
+      opacity var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out),
+      overlay var(--dur-base) var(--ease-out) allow-discrete,
+      display var(--dur-base) var(--ease-out) allow-discrete;
+  }
+
+  .mobile-menu[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .mobile-menu[open] {
+      opacity: 0;
+      transform: translateY(-1.5rem);
+    }
+  }
+
+  .mobile-menu::backdrop {
+    background-color: transparent;
+  }
+
+  :global(html:has(.mobile-menu[open])) {
+    overflow: hidden;
+  }
+
+  .mobile-menu__inner {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__top {
+    height: 5.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: none;
+  }
+
+  .mobile-menu__brand {
+    display: block;
+    width: 7.25rem;
+  }
+
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) 0 var(--space-2) var(--space-3);
+    border: 0;
+    background: none;
+    color: var(--color-heading);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.04em;
+  }
+
+  .mobile-menu__links {
+    margin-block: var(--space-7) var(--space-8);
+    padding: 0;
+    list-style: none;
+    border-top: var(--border-hairline);
+  }
+
+  .mobile-menu__links li {
+    border-bottom: var(--border-hairline);
+  }
+
+  .mobile-menu__links a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  .mobile-menu__links a[aria-current='page'] {
+    font-style: italic;
+    color: var(--color-accent-text);
+  }
+
+  .mobile-menu__num {
+    font-family: var(--font-sans);
+    font-size: var(--step-eyebrow);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--color-accent-text);
+    font-variant-numeric: tabular-nums;
+    min-width: 2.5ch;
+    transform: translateY(-0.4em);
+  }
+
+  .mobile-menu__foot {
+    margin-top: auto;
+    padding-bottom: var(--space-7);
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+
+  /* Staggered rise for links and footer as the menu opens. */
+  .mobile-menu__links li,
+  .mobile-menu__foot {
+    opacity: 0;
+    transform: translateY(var(--rise));
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger) + 80ms);
+  }
+
+  .mobile-menu[open] .mobile-menu__links li,
+  .mobile-menu[open] .mobile-menu__foot {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .mobile-menu[open] .mobile-menu__links li,
+    .mobile-menu[open] .mobile-menu__foot {
+      opacity: 0;
+      transform: translateY(var(--rise));
+    }
+  }
+</style>

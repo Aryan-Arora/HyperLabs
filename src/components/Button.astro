@@ -1,0 +1,109 @@
+---
+/*
+  Buttons and button-style links (DESIGN.md section 5).
+  primary: maroon fill, cream text. secondary: maroon outline. text: link with arrow.
+  Renders <a> when href is set, otherwise <button>.
+*/
+import ArrowIcon from './ArrowIcon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'text';
+  size?: 'sm' | 'md';
+  arrow?: boolean;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const { href, variant = 'primary', size = 'md', arrow = variant === 'text', type = 'button', class: className, ...rest } = Astro.props;
+const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <span class="btn__label"><slot /></span>
+      {arrow && <ArrowIcon class="btn__arrow" />}
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <span class="btn__label"><slot /></span>
+      {arrow && <ArrowIcon class="btn__arrow" />}
+    </button>
+  )
+}
+
+<style>
+  .btn {
+    --btn-pad-y: 0.85em;
+    --btn-pad-x: 1.5em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    padding: var(--btn-pad-y) var(--btn-pad-x);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-sans);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  .btn--sm {
+    --btn-pad-y: 0.65em;
+    --btn-pad-x: 1.15em;
+  }
+
+  .btn--primary {
+    background-color: var(--color-heading);
+    color: var(--color-bg);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--maroon-deep);
+  }
+
+  .on-maroon .btn--primary:hover {
+    background-color: var(--cream-on-maroon);
+  }
+
+  .btn--secondary {
+    border-color: var(--color-heading);
+    color: var(--color-heading);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-heading);
+    color: var(--color-bg);
+  }
+
+  .btn--text {
+    padding: 0.25em 0;
+    border-radius: 0;
+    color: var(--color-link);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn__arrow {
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .btn:hover .btn__arrow,
+  .btn:focus-visible .btn__arrow {
+    transform: translateX(3px);
+  }
+</style>

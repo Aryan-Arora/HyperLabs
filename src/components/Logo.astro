@@ -1,0 +1,47 @@
+---
+/*
+  The approved HyprLabs logo, from the brand artwork (never retyped in a font).
+  variant "wordmark": name only, for small sizes such as the header (DESIGN.md: drop the descriptor below 160px).
+  variant "full": name + "MARKETING • STRATEGY • TECH", for 240px and wider.
+  Clear space: callers keep at least the H height around it.
+  {{TODO: swap to the vector SVG master when the designer delivers it}}
+*/
+import { Image } from 'astro:assets';
+import full from '@/assets/brand/hyprlabs-logo.png';
+import wordmark from '@/assets/brand/hyprlabs-wordmark.png';
+
+interface Props {
+  variant?: 'wordmark' | 'full';
+  /** Rendered width in CSS pixels. */
+  width: number;
+  /** Set when the logo is decorative next to visible "HyprLabs" text. */
+  decorative?: boolean;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { variant = 'wordmark', width, decorative = false, loading = 'eager', class: className } = Astro.props;
+const src = variant === 'full' ? full : wordmark;
+const alt = decorative ? '' : variant === 'full' ? 'HyprLabs: Marketing, Strategy, Tech' : 'HyprLabs';
+---
+
+<Image
+  src={src}
+  alt={alt}
+  width={width}
+  densities={[1, 2]}
+  format="webp"
+  quality={92}
+  loading={loading}
+  fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+  decoding="async"
+  class:list={['logo', className]}
+/>
+
+<style>
+  .logo {
+    display: block;
+    height: auto;
+    max-width: 100%;
+  }
+</style>

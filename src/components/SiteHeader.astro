@@ -1,0 +1,183 @@
+---
+/*
+  Sticky site header: logo, main nav and the primary call to action.
+  After the first scroll it settles into a compact bar with a cream panel and hairline.
+  Below 56rem the nav moves into MobileMenu.
+*/
+import site from '@/data/site.json';
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import MobileMenu from './MobileMenu.astro';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+// The CTA already points to Contact, so the desktop bar leaves it out of the link list.
+const desktopNav = site.nav.filter((item) => item.href !== site.cta.href);
+---
+
+<div class="header-sentinel" aria-hidden="true"></div>
+<header class="site-header" data-site-header>
+  <div class="container site-header__bar">
+    <a class="site-header__brand" href="/" aria-label={`${site.name}, home`}>
+      <Logo variant="wordmark" width={132} decorative />
+    </a>
+
+    <nav class="site-header__nav" aria-label="Main">
+      <ul role="list">
+        {
+          desktopNav.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <Button class="site-header__cta" href={site.cta.href} size="sm">{site.cta.label}</Button>
+
+    <MobileMenu currentPath={path} />
+  </div>
+</header>
+
+<script>
+  // Compact state: watch a sentinel at the very top of the page instead of listening to scroll.
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const sentinel = document.querySelector('.header-sentinel');
+  if (header && sentinel) {
+    new IntersectionObserver(([entry]) => {
+      header.toggleAttribute('data-scrolled', !entry?.isIntersecting);
+    }).observe(sentinel);
+  }
+</script>
+
+<style>
+  .header-sentinel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 24px;
+    pointer-events: none;
+  }
+
+  .site-header {
+    --header-h: 5.5rem;
+    --compact-shift: 0.875rem;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-h);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  /* The panel fades in behind the bar once the page scrolls. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-bg);
+    border-bottom: var(--border-hairline);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+  }
+
+  .site-header__bar {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  /* Compact: shift the whole bar up and its contents back down by half, so it reads shorter. */
+  .site-header[data-scrolled] {
+    transform: translateY(calc(-1 * var(--compact-shift)));
+  }
+
+  .site-header[data-scrolled]::before {
+    opacity: 1;
+  }
+
+  .site-header[data-scrolled] .site-header__bar {
+    transform: translateY(calc(var(--compact-shift) / 2));
+  }
+
+  .site-header__brand {
+    display: block;
+    width: 7.25rem;
+    margin-right: auto;
+    transform-origin: left center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .site-header[data-scrolled] .site-header__brand {
+    transform: scale(0.9);
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    text-decoration: none;
+  }
+
+  /* Underline that draws in from the left on hover and focus. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2rem;
+    height: 1px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  /* Current page: the terracotta dot from the logo. */
+  .nav-link[aria-current='page']::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.35rem;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+  }
+
+  @media (min-width: 56rem) {
+    .site-header__brand {
+      width: 8.25rem;
+    }
+  }
+
+  @media (max-width: 55.99rem) {
+    .site-header__nav,
+    .site-header :global(.site-header__cta) {
+      display: none;
+    }
+  }
+</style>
