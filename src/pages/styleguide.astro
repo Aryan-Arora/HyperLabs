@@ -4,6 +4,8 @@
   Not linked from the site and marked noindex. {{TODO: decide whether /styleguide ships at launch}}
 */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Logo from '@/components/Logo.astro';
+import Orbit from '@/components/Orbit.astro';
 
 const colours = [
   { token: '--cream', use: 'Main background' },
@@ -144,11 +146,40 @@ const scale = [
         </div>
       </section>
 
+      <section class="section on-cream-2" aria-labelledby="motif">
+        <div class="container">
+          <p class="eyebrow">04</p>
+          <h2 id="motif">Logo and orbit</h2>
+          <div class="motif-grid">
+            <figure>
+              <Logo variant="full" width={320} loading="lazy" />
+              <figcaption class="small meta">Logo, full. Footer and anywhere 240px or wider.</figcaption>
+            </figure>
+            <figure>
+              <Logo variant="wordmark" width={200} loading="lazy" />
+              <figcaption class="small meta">Logo, wordmark. Header and small sizes.</figcaption>
+            </figure>
+            <figure>
+              <Orbit size="14rem" drift />
+              <figcaption class="small meta">Orbit with drift (80s loop). Hero and CTA band.</figcaption>
+            </figure>
+            <figure>
+              <Orbit size="4rem" stroke={1.25} />
+              <figcaption class="small meta">Orbit glyph. Pillar cards.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <section class="section on-maroon" aria-labelledby="maroon">
         <div class="container">
-          <p class="eyebrow">04 · On maroon</p>
+          <p class="eyebrow">05 · On maroon</p>
           <h2 id="maroon">The so-what moment. <em>Rare on purpose.</em></h2>
           <p class="lead measure">Body text in cream-on-maroon, accents in blush, and <a href="#main">links in cream</a>.</p>
+          <div class="maroon-row">
+            <Logo variant="full" tone="cream" width={280} loading="lazy" />
+            <Orbit size="10rem" drift />
+          </div>
         </div>
       </section>
     <script>
@@ -266,6 +297,27 @@ const scale = [
     background-color: var(--color-surface);
     display: grid;
     gap: var(--space-3);
+  }
+
+  .motif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-7) var(--space-6);
+    align-items: end;
+  }
+
+  .motif-grid figure {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: start;
+  }
+
+  .maroon-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-7);
+    margin-top: var(--space-7);
   }
 
   .on-maroon h2 {
