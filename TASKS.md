@@ -10,7 +10,7 @@ Entry format:
 
 ## In progress
 
-_Nothing yet._
+- [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | owner: claude | branch: claude/T-001-scaffold | since: 2026-12-11 | touches: package.json, package-lock.json, astro.config.mjs, tsconfig.json, .editorconfig, .nvmrc, .gitignore, src/ (placeholder index page and empty folders only)
 
 ## In review
 
@@ -20,7 +20,6 @@ _Nothing yet._
 
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
 
-- [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | touches: root config, package.json, lockfile
 - [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted DM Serif Display + DM Sans | touches: src/styles/, public/fonts/ | needs: T-001
 - [ ] T-003 BaseLayout with SEO head, header (logo), footer | touches: src/layouts/, header/footer components | needs: T-002
 - [ ] T-004 `services.json` from CONTEXT.md, all `launch: false`, plus content schema | touches: src/content/ | needs: T-001
