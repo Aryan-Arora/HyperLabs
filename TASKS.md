@@ -13,6 +13,8 @@ Entry format:
 - [ ] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | owner: claude | branch: claude/T-001-scaffold | since: 2026-12-11 | touches: package.json, package-lock.json, astro.config.mjs, tsconfig.json, .editorconfig, .nvmrc, .gitignore, src/ (placeholder index page and empty folders only)
 - [ ] T-002 Design tokens and global styles from DESIGN.md, self-hosted DM Serif Display + DM Sans | owner: claude | branch: claude/T-002-tokens-fonts (stacked on claude/T-001-scaffold) | since: 2026-12-11 | touches: src/styles/tokens.css, src/styles/global.css, public/fonts/, src/pages/styleguide.astro
 - [ ] T-003 BaseLayout with SEO head, header (logo), footer | owner: claude | branch: claude/T-003-base-layout (stacked on claude/T-002-tokens-fonts) | since: 2026-12-11 | touches: src/layouts/BaseLayout.astro, src/components/SiteHeader.astro, src/components/SiteFooter.astro, src/components/MobileMenu.astro, src/components/Logo.astro, src/assets/brand/, src/data/site.json, src/pages/index.astro (placeholder only), src/pages/styleguide.astro
+- [ ] T-004 Content collections: services.json (all launch: false), pillars.json, work collection schema | owner: claude | branch: claude/T-004-services-data (stacked on claude/T-003-base-layout) | since: 2026-12-11 | touches: src/content.config.ts, src/content/services.json, src/content/pillars.json, src/lib/content.ts
+- [ ] T-005 Orbit component, cream (on-maroon) logo variant, favicon set and web manifest | owner: claude | branch: claude/T-005-orbit-logo-favicons (stacked on claude/T-004-services-data) | since: 2026-12-11 | touches: src/components/Orbit.astro, src/components/Logo.astro, src/assets/brand/, public/ (favicons, site.webmanifest), src/layouts/BaseLayout.astro (icon links only), src/pages/styleguide.astro
 
 ## In review
 
@@ -22,8 +24,6 @@ _Nothing yet._
 
 Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
 
-- [ ] T-004 `services.json` from CONTEXT.md, all `launch: false`, plus content schema | touches: src/content/ | needs: T-001
-- [ ] T-005 Orbit component, cream (on-maroon) logo variant, favicon set. Base Logo.astro lands in T-003 | touches: src/components/Orbit*, src/components/Logo* (after T-003 merges), public/ favicons | needs: T-002, T-003
 - [ ] T-006 Home page sections | touches: src/pages/index*, home section components | needs: T-003, T-005
 - [ ] T-007 Services page from services.json | touches: src/pages/services* | needs: T-003, T-004
 - [ ] T-008 Work page with honest empty state | touches: src/pages/work*, src/content/work/ | needs: T-003
