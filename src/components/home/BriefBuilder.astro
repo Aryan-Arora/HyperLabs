@@ -1,0 +1,305 @@
+---
+/*
+  Brief Builder: the visitor answers three questions with chips (real radio groups) and gets a connected
+  first sketch across the four pillars, plus a first move and a note for their kind of business.
+  "Send this sketch to us" opens the contact form with the sketch in the message field.
+  Without JS, the default sketch is shown and the button still leads to the contact page.
+*/
+import brief from '@/data/brief.json';
+import { composeSketch, sketchAsText, optionLabel, type Selection } from '@/lib/brief';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Button from '@/components/Button.astro';
+
+const defaults = brief.defaults as Selection;
+const sketch = composeSketch(defaults);
+const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(sketch, optionLabel('from', defaults.from)))}`;
+---
+
+<section class="section on-cream-2 brief" aria-labelledby="brief-title">
+  <div class="container">
+    <SectionHeading id="brief-title" eyebrow={brief.eyebrow} heading={brief.heading} twist={brief.headingTwist} intro={brief.intro} />
+
+    <div class="brief__grid" data-brief>
+      <form class="brief__form" aria-label="Describe your business">
+        {
+          brief.questions.map((q) => (
+            <fieldset class="brief__q">
+              <legend class="brief__legend">{q.legend}…</legend>
+              <div class="brief__chips">
+                {q.options.map((o) => (
+                  <label class="brief__chip">
+                    <input type="radio" name={q.id} value={o.id} checked={defaults[q.id as keyof Selection] === o.id} />
+                    <span>{o.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+      </form>
+
+      <article class="brief__card" aria-labelledby="brief-sketch-title">
+        <p class="eyebrow">{brief.sketch.eyebrow}</p>
+        <div aria-live="polite" class="brief__live">
+          <h3 id="brief-sketch-title" class="brief__title" data-sketch-title>{sketch.title}.</h3>
+          <ol class="brief__lines" role="list">
+            {
+              sketch.lines.map((l, i) => (
+                <li class="brief__line">
+                  <span class="brief__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <p class="brief__pillar">{l.pillar}</p>
+                  <p class="brief__text" data-sketch-line={i}>{l.text}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="brief__first" data-sketch-first>{sketch.first}</p>
+          <p class="brief__note" data-sketch-note>{sketch.note}</p>
+        </div>
+        <div class="brief__foot">
+          <Button href={href} arrow magnetic data-sketch-cta>{brief.sketch.cta}</Button>
+          <p class="brief__disclaimer">{brief.sketch.disclaimer}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  import brief from '@/data/brief.json';
+  import { composeSketch, sketchAsText, optionLabel, type Selection } from '@/lib/brief';
+
+  const root = document.querySelector<HTMLElement>('[data-brief]');
+  if (root) {
+    const form = root.querySelector('form');
+    const card = root.querySelector<HTMLElement>('.brief__card');
+    const title = root.querySelector<HTMLElement>('[data-sketch-title]');
+    const first = root.querySelector<HTMLElement>('[data-sketch-first]');
+    const note = root.querySelector<HTMLElement>('[data-sketch-note]');
+    const cta = root.querySelector<HTMLAnchorElement>('[data-sketch-cta]');
+    const lines = Array.from(root.querySelectorAll<HTMLElement>('[data-sketch-line]'));
+
+    const read = (): Selection => {
+      const data = new FormData(form ?? undefined);
+      return {
+        who: String(data.get('who') ?? brief.defaults.who),
+        want: String(data.get('want') ?? brief.defaults.want),
+        from: String(data.get('from') ?? brief.defaults.from),
+      };
+    };
+
+    const render = () => {
+      const sel = read();
+      const sketch = composeSketch(sel);
+      card?.classList.remove('is-updating');
+      void card?.offsetWidth; // restart the swap animation
+      card?.classList.add('is-updating');
+      if (title) title.textContent = `${sketch.title}.`;
+      lines.forEach((el, i) => (el.textContent = sketch.lines[i]?.text ?? ''));
+      if (first) first.textContent = sketch.first;
+      if (note) note.textContent = sketch.note;
+      if (cta) cta.href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(sketch, optionLabel('from', sel.from)))}`;
+    };
+
+    form?.addEventListener('change', render);
+  }
+</script>
+
+<style>
+  .brief__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .brief__form {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .brief__q {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .brief__legend {
+    margin-bottom: var(--space-3);
+    padding: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-h3);
+    color: var(--color-heading);
+  }
+
+  .brief__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .brief__chip {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+
+  .brief__chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  .brief__chip span {
+    padding: 0.55em 1.1em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--cream);
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    color: var(--color-heading);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .brief__chip:hover span {
+    border-color: var(--color-accent);
+  }
+
+  .brief__chip input:checked + span {
+    border-color: var(--maroon);
+    background-color: var(--maroon);
+    color: var(--cream);
+  }
+
+  .brief__chip input:focus-visible + span {
+    outline: var(--focus-width) solid var(--maroon);
+    outline-offset: 2px;
+  }
+
+  /* The sketch: a printed brief on cream paper. */
+  .brief__card {
+    position: relative;
+    display: grid;
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    border: var(--border-hairline);
+    border-radius: var(--radius);
+    background-color: var(--cream);
+  }
+
+  .brief__card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: var(--maroon);
+  }
+
+  .brief__live {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .brief__title {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+    max-width: 24ch;
+  }
+
+  .brief__lines {
+    --dot: 0.7rem;
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .brief__line {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--border-hairline);
+  }
+
+  .brief__num {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--step-lead);
+    color: var(--color-accent-text);
+  }
+
+  .brief__pillar {
+    font-size: var(--step-eyebrow);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .brief__text {
+    color: var(--color-heading);
+  }
+
+  .brief__first {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius);
+    background-color: var(--cream-2);
+    font-family: var(--font-display);
+    font-size: var(--step-lead);
+    line-height: 1.3;
+    color: var(--color-heading);
+  }
+
+  .brief__note {
+    font-size: var(--step-small);
+  }
+
+  .brief__foot {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+    padding-top: var(--space-4);
+    border-top: var(--border-hairline);
+  }
+
+  .brief__disclaimer {
+    font-size: var(--step-eyebrow);
+    color: var(--color-accent-text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brief__card.is-updating :is(.brief__title, .brief__text, .brief__first, .brief__note) {
+      animation: sketch-swap var(--dur-slow) var(--ease-out) both;
+    }
+
+    .brief__card.is-updating .brief__line:nth-child(2) .brief__text { animation-delay: 50ms; }
+    .brief__card.is-updating .brief__line:nth-child(3) .brief__text { animation-delay: 100ms; }
+    .brief__card.is-updating .brief__line:nth-child(4) .brief__text { animation-delay: 150ms; }
+    .brief__card.is-updating .brief__first { animation-delay: 200ms; }
+  }
+
+  @keyframes sketch-swap {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .brief__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: var(--space-8);
+    }
+
+    .brief__card {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

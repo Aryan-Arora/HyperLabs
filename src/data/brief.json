@@ -1,0 +1,96 @@
+{
+  "_note": "Brief Builder copy. Every line is how we would approach it, never a promise, price or timeline.",
+  "eyebrow": "Try it",
+  "heading": "Sketch your plan.",
+  "headingTwist": "Three taps, ten seconds.",
+  "intro": "Tell us where you are. We will show you how we would connect strategy, creative, marketing and tech for you.",
+  "questions": [
+    {
+      "id": "who",
+      "legend": "I am",
+      "options": [
+        { "id": "new", "label": "a new business" },
+        { "id": "local", "label": "a local business" },
+        { "id": "established", "label": "an established company" },
+        { "id": "store", "label": "an online store" },
+        { "id": "creator", "label": "a creator or personal brand" }
+      ]
+    },
+    {
+      "id": "want",
+      "legend": "I want",
+      "options": [
+        { "id": "enquiries", "label": "more enquiries" },
+        { "id": "standout", "label": "a brand that stands out" },
+        { "id": "website", "label": "a website that works" },
+        { "id": "time", "label": "less manual work" },
+        { "id": "launch", "label": "to launch something new" }
+      ]
+    },
+    {
+      "id": "from",
+      "legend": "Starting from",
+      "options": [
+        { "id": "zero", "label": "nothing yet" },
+        { "id": "insta", "label": "an Instagram page" },
+        { "id": "oldsite", "label": "a website that isn't working" },
+        { "id": "scattered", "label": "lots of pieces, none connected" }
+      ]
+    }
+  ],
+  "defaults": { "who": "local", "want": "enquiries", "from": "insta" },
+  "sketch": {
+    "eyebrow": "Your sketch",
+    "titleTemplate": "For {who} that wants {want}",
+    "pillars": ["Strategy", "Creative & Branding", "Marketing", "Technology"],
+    "disclaimer": "A first sketch to start the conversation, not a quote or a promise.",
+    "cta": "Send this sketch to us",
+    "ctaHref": "/contact",
+    "messageIntro": "Hello HyprLabs, here is the sketch I made on your site:"
+  },
+  "plans": {
+    "enquiries": [
+      "Pin down who your best customers are and the one reason they should choose you.",
+      "Content built around the questions people ask just before they get in touch.",
+      "Meta and Google campaigns aimed at a cost per enquiry we agree on up front.",
+      "A focused landing page and WhatsApp chat that catch every lead and send it straight to you."
+    ],
+    "standout": [
+      "Find the gap in your category that nobody is standing in yet.",
+      "An identity, a voice and a look built to be recognised before your name is read.",
+      "A launch plan that puts the new brand in front of the right people, not just more people.",
+      "A website and templates that make it easy to stay consistent everywhere."
+    ],
+    "website": [
+      "Decide what the website is for, whether enquiries, sales or trust, and measure exactly that.",
+      "Words and visuals that answer the obvious questions in the first scroll.",
+      "Search basics and a reason to visit, so the site does not just sit there waiting.",
+      "A fast, mobile-first build with tracking in place from the first day."
+    ],
+    "time": [
+      "Map where the hours go each week and which tasks are worth handing to software.",
+      "Templates and a content system, so making things stops starting from zero.",
+      "Automated follow-ups and email flows that keep working while you are busy.",
+      "Chat, CRM and automations that connect your tools and quietly do the busywork."
+    ],
+    "launch": [
+      "Shape the offer, the audience and the launch plan before anything is made.",
+      "A name check, an identity and launch content that feel ready on day one.",
+      "A launch campaign with a clear goal and a budget you set.",
+      "A landing page or store that is ready for the first wave of visitors."
+    ]
+  },
+  "whoNotes": {
+    "new": "Starting fresh is an advantage: everything can be built to connect from the start.",
+    "local": "Local search and your Google Business Profile will quietly do a lot of the work.",
+    "established": "We start from what already works, so nothing good gets thrown away.",
+    "store": "Product pages, checkout and abandoned-cart follow-ups get extra attention.",
+    "creator": "Your voice is the brand, so the work is built around you, not a logo."
+  },
+  "firstMoves": {
+    "zero": "First move: a clear position and a simple, good-looking home on the web.",
+    "insta": "First move: turn the followers you already have into a way to enquire or buy.",
+    "oldsite": "First move: find what is broken, keep what works and fix the path to an enquiry.",
+    "scattered": "First move: connect what you already have so it finally works as one system."
+  }
+}
