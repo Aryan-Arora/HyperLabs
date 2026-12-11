@@ -33,7 +33,7 @@ npm run preview  # serve the built site
 
 - [CONTEXT.md](CONTEXT.md): the business, audience and what is confirmed versus open
 - [DESIGN.md](DESIGN.md): palette, type, layout, motion and voice
-- [AGENTS.md](AGENTS.md): rules for AI coding agents, including how Claude Code and Codex work in parallel (CLAUDE.md points here)
+- [AGENTS.md](AGENTS.md): rules for AI coding agents, including how Claude Code and Codex share the single `main` branch (CLAUDE.md points here)
 - [TASKS.md](TASKS.md): the shared task board
 - [PROMPT.md](PROMPT.md): the prompt to paste into Claude Code to build the site
 - `public/brand/`: the approved logo files

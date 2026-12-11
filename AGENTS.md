@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for every AI coding agent working in this repository. **Claude Code and OpenAI Codex work here at the same time**, so the rules under "Working alongside another agent" are mandatory.
+Instructions for every AI coding agent working in this repository. **Claude Code and OpenAI Codex may work here at the same time**, and everyone works on a single branch, `main`, so the rules under "Working on main" are mandatory.
 
 Codex reads this file directly. Claude Code reads it through `CLAUDE.md`, which only imports this file. Put every shared rule here, never in CLAUDE.md, so both agents follow the same instructions.
 
@@ -16,43 +16,35 @@ If something you are about to build or write is tagged **[Open]** in those files
 
 The marketing website and portfolio for HyprLabs, a premium Marketing · Strategy · Tech agency in India. The repo is public, so never commit secrets, private client material or personal phone numbers.
 
-## Stack [Proposed: confirm with the founders before a large build]
+## Stack (in use)
 
-- **Astro** (latest stable) with TypeScript, outputting a static site. Chosen because the site is content-led, must be very fast on mobile, and needs good SEO.
-- Styling: plain CSS with custom properties for every design token (`src/styles/tokens.css`). Tailwind is acceptable if the founders prefer it, but tokens must still live in one place.
-- Fonts: DM Serif Display and DM Sans, self-hosted woff2 in `public/fonts/` (see DESIGN.md section 4).
-- Logo: approved image files in `public/brand/`. Use them; never retype the wordmark in a font.
-- Content: Markdown or JSON content collections, so copy and services can change without touching components.
-- Forms: a provider such as Formspree, Web3Forms or a serverless function [Open].
-- Hosting: Vercel or Netlify [Open]. Do not deploy anything without being asked.
+- **Astro 7** with TypeScript (`strictest`), static output. Needs **Node 22.23.4 or newer**; `.nvmrc` pins Node 24 (`fnm use` or `nvm use`).
+- Styling: plain CSS. Every design token lives in `src/styles/tokens.css`; `src/styles/global.css` imports it and holds fonts, base type, utilities and the reveal/cursor styles.
+- Fonts: DM Serif Display and DM Sans, self-hosted woff2 in `public/fonts/` with metric-matched fallbacks.
+- Logo: the approved artwork in `public/brand/`, served through `src/components/Logo.astro` (maroon or cream, wordmark or full). Never retype the wordmark in a font.
+- Content: Astro content collections in `src/content.config.ts` (pillars, services, work) and page copy in `src/data/*.json`, so copy changes never touch components.
+- One dependency beyond Astro: `@astrojs/sitemap`. Add others only when a task truly needs them, and say why in the commit message.
+- Forms: the contact form posts through one adapter (`src/scripts/contact-form.ts`) to `PUBLIC_CONTACT_ENDPOINT`. The provider is **[Open]**.
+- Hosting: **[Open]**. Do not deploy anything without being asked.
 
-If you think another stack is clearly better, say why in your summary instead of switching silently.
-
-## Suggested structure
+## Project structure
 
 ```
 src/
-  components/      Logo, Orbit, Button, Section, ServiceCard, ProcessStep, ContactForm
-  layouts/         BaseLayout (head, meta, fonts, header, footer)
-  pages/           index, services, work, about, contact, 404
-  content/
-    services.json  every service with pillar, name, one-line summary, launch: true|false
-    work/          sample or real projects (empty until founders add them)
-  styles/
-    tokens.css     colours, fonts, spacing, radii from DESIGN.md
-    global.css
-public/
-  fonts/
-  og/              social share images
+  components/      Logo, Orbit, Button, SectionHeading, CtaBand, SiteHeader, SiteFooter, MobileMenu, ContactForm
+    home/          Hero, HeroRoom, Marquee, Positioning, Pillars, BriefBuilder, WorkTeaser
+    infographics/  Journey, Connected, IndiaShifts, StrategyOrbits, HowWeWork
+    cards/         PillarCard, ServiceCard, StatCard, WorkCard
+  content/         pillars.json, services.json, work/*.md (see content/README.md)
+  data/            site.json and one JSON file of copy per page or feature
+  layouts/         BaseLayout (SEO head, share images, JSON-LD, header, footer)
+  lib/             content.ts (collection helpers), brief.ts, placeholder.ts
+  pages/           index, services, work/, about, contact, 404, styleguide, robots.txt
+  scripts/         motion.ts (reveal, magnetic buttons, cursor dot), contact-form.ts
+  styles/          tokens.css, global.css
+public/            fonts/, brand/, og/ (share images), favicons, site.webmanifest
+scripts/           generate-og.py (regenerates public/og/)
 ```
-
-## Pages for a first version [Proposed]
-
-1. **Home:** hero with wordmark, descriptor and orbit motif; one-paragraph positioning; the four pillars; the "scroll to sale" process; a work teaser (hidden if there is no work yet); contact call to action.
-2. **Services:** generated from `services.json`, grouped by pillar, showing only `launch: true` items.
-3. **Work:** portfolio grid. Shows an honest "first case studies coming soon" state until real work exists.
-4. **About:** the philosophy line, how we work, founders by name only (no titles, since roles are open).
-5. **Contact:** short form, WhatsApp link and email, all as placeholders until confirmed.
 
 ## Rules
 
@@ -73,13 +65,13 @@ public/
 - Respect `prefers-reduced-motion`.
 - No heavy JS libraries for effects that CSS can do.
 
-## Working alongside another agent
+## Working on main
 
-Claude Code and Codex can both be working on this repo at any moment. Most collisions come from two agents editing the same file on different branches, so the rules below are about claiming work before starting, keeping changes small, and leaving a clear trail.
+There is one branch: **`main`**. There are no feature branches and no pull requests unless a founder asks for one for a particular change. Because every push lands on `main` directly (and will go live automatically once hosting is connected), `main` must build and work after every push.
 
 ### 1. Who you are
 
-Each agent uses a fixed ID in branch names, commits, TASKS.md and PR titles:
+Each agent uses a fixed ID in commit messages and TASKS.md:
 
 | Agent | ID |
 |---|---|
@@ -89,55 +81,52 @@ Each agent uses a fixed ID in branch names, commits, TASKS.md and PR titles:
 
 ### 2. Claim before you code: TASKS.md
 
-`TASKS.md` in the repo root is the single task board. Its sections are **Backlog**, **In progress**, **In review** and **Done**.
+`TASKS.md` in the repo root is the single task board, with three sections: **In progress**, **Backlog** and **Done**. Claiming still matters on a single branch: it is how two agents avoid editing the same files at once.
 
 Before starting any task:
 
-1. `git fetch origin && git checkout main && git pull --ff-only`
-2. Read TASKS.md. If the task, or any file it needs, is already **In progress** under the other agent, do not start it. Pick something else, or stop and tell the founder.
-3. Move the task to **In progress** with your ID, your branch name, the date and the files or folders you expect to touch.
-4. Commit **only that TASKS.md change** straight to `main` with the message `tasks: claim T-007 (claude)`, and push at once. This claim commit is the **only** kind of direct push to `main` allowed.
-5. If the push is rejected, someone else changed TASKS.md first. Pull, re-read it, and claim again only if the task is still free.
-
-When you open the PR, move the task to **In review** inside your branch. After a merge, the founder (or the next agent to claim) moves it to **Done**.
+1. `git pull --rebase origin main`
+2. Read TASKS.md. If the task, or any file it needs, is already **In progress** under someone else, do not start it. Pick something else, or stop and tell the founder.
+3. Move the task to **In progress** with your ID, the date and the files or folders you expect to touch.
+4. Commit only that change with the message `tasks: claim T-007 (claude)` and push at once.
+5. If the push is rejected, someone else pushed first. Pull with rebase, re-read TASKS.md, and claim again only if the task is still free.
 
 Task IDs are `T-` plus a three-digit number. Take the next free number when you add a task.
 
-### 3. Branches and pull requests
+### 3. Committing
 
-- One task, one branch, one PR. Branch name: `<agent-id>/<task-id>-<short-slug>`, e.g. `claude/T-003-hero-section`, `codex/T-004-services-data`.
-- **Never push code to `main`.** Never force-push to a branch you did not create, and never rewrite history on `main`.
-- PR title: `[claude] T-003: Hero section` or `[codex] T-004: Services data file`.
-- Keep PRs small, ideally under about 400 changed lines. Split bigger work into several tasks.
-- Only a founder merges. Agents never merge their own PR, or the other agent's.
-- An agent may review the other agent's PR when asked, but leaves comments rather than pushing commits to that branch.
+- Commit in small, working steps. Start every message with the task ID: `T-007: Add the FAQ accordion`.
+- Before every push: `git pull --rebase origin main`, then run the build. Push only when it passes.
+- **Never force-push `main`** and never rewrite its history (no `reset --hard` on pushed commits, no `rebase` of pushed commits).
+- Never commit `dist/`, `node_modules/`, `.env` files or anything from the brand's private files.
+- If you are partway through and must stop, leave `main` building: commit what works, and note what is left in your TASKS.md entry.
 
 ### 4. Shared files need a lock
 
 Some files are used everywhere, so two agents editing them at once causes conflicts every time. Only **one** agent may change them at a time, and that agent must list them in its TASKS.md claim:
 
-- `package.json` and the lockfile (`package-lock.json` / `pnpm-lock.yaml`)
-- `astro.config.*`, `tsconfig.json`, any other root config
+- `package.json` and `package-lock.json`
+- `astro.config.mjs`, `tsconfig.json`, `src/content.config.ts`, any other root config
 - `src/styles/tokens.css` and `src/styles/global.css`
-- `src/layouts/BaseLayout.astro`
-- Header and footer components
-- `src/content/config.*` (content collection schemas)
+- `src/layouts/BaseLayout.astro`, `src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`, `src/components/MobileMenu.astro`
+- `src/scripts/motion.ts`
+- `src/data/site.json`
 - `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, `DESIGN.md`
 
-If you need a shared file that the other agent has locked, either wait until its PR merges, or finish what you can without it and note the dependency in your PR.
+If you need a shared file that someone else has claimed, wait until their task is Done, or finish what you can without it and note the dependency in TASKS.md.
 
 Prefer adding new files over editing shared ones. A new component in its own file never conflicts.
 
 ### 5. Staying in sync
 
-- Rebase on `main` before you open a PR and again before asking for a merge: `git fetch origin && git rebase origin/main`.
-- On a lockfile conflict, never hand-edit it. Take `main`'s version, re-run the install command, and commit the regenerated lockfile.
-- Install new dependencies only when a task needs them, and say why in the PR.
-- Use the same package manager as the lockfile. Never add a second lockfile.
+- Pull with rebase before you start, before every push, and whenever a push is rejected.
+- On a rebase conflict in code you did not write, stop and tell the founder rather than guessing.
+- On a lockfile conflict, never hand-edit it. Take `main`'s version, re-run `npm install`, and commit the regenerated lockfile.
+- Use npm (the lockfile is `package-lock.json`). Never add a second lockfile.
 
 ### 6. Handoff notes
 
-Every PR description, and the task's entry in TASKS.md, ends with a short handoff:
+When you finish a task, move it to **Done** in TASKS.md with a short handoff under it:
 
 ```
 Handoff (claude, 2026-12-11)
@@ -149,11 +138,27 @@ Watch out: anything the other agent must know (renamed components, changed token
 
 If you rename or remove something other code may use (a component, a token, a content field), say so under "Watch out", and search the repo for uses before you finish.
 
-### 7. Before you finish any task
+### 7. Before you push a finished task
 
-- Run the build and fix every error and type error.
-- Check the pages you changed in a browser at the widths in "Quality bar".
-- Rebase on the latest `main`.
-- Open the PR, update TASKS.md, and write the handoff.
-- End with a short summary: what you built, what you assumed, and every open placeholder.
+- `npm run build` passes: it runs `astro check` first, so type errors fail the build.
+- `grep -r "{{TODO" dist` prints nothing: placeholders must never reach the built site.
+- Check the pages you changed in a browser at the widths in "Quality bar", including no horizontal scroll.
+- Check accessibility (axe or Lighthouse) on the pages you changed.
+- Move the task to Done with its handoff, and end with a short summary: what you built, what you assumed, and every open placeholder.
 - When a founder confirms something tagged [Open] or [Proposed], update CONTEXT.md or DESIGN.md (claim them first; they are shared files).
+
+## Project conventions and gotchas
+
+Learned while building the first version. They will save you an hour each.
+
+- **Copy lives in JSON.** Page copy is in `src/data/*.json`; services and pillars in `src/content/`. Components should read copy, not contain it.
+- **Unfilled values** are written `{{TODO: …}}`. Use `isPlaceholder()` from `src/lib/placeholder.ts` to hide them in production and show them as dashed chips in `npm run dev`.
+- **Never import `site.json` (or any JSON holding `{{TODO}}` values) inside a client-side `<script>`.** It bundles the whole file into the page's JavaScript. Pass what the script needs through `data-` attributes instead.
+- **Read pillars through `getPillars()`** in `src/lib/content.ts`. Astro only logs broken references between collections; that helper makes them fail the build.
+- **Services show only with `"launch": true`** in `services.json`. Do not flip any without a founder.
+- **Motion hooks** come from `src/scripts/motion.ts`: `data-reveal`, `data-reveal="clip"`, `data-reveal-stagger`, `data-inview`, `data-magnetic`. Everything must stay visible without JS and under reduced motion.
+- **In a component `<style>`, write the `<html>` class as `:global(.js)`.** Astro scopes every part of a selector, so a bare `.js` never matches.
+- **Strict optional props:** with `exactOptionalPropertyTypes`, an optional prop that may receive `undefined` must be typed `?: T | undefined`.
+- **Statistics** live only in `src/data/stats.json`, each with a citable source. Add none without a founder's approval.
+- **Share images** are generated: after changing a page title, run `python3 scripts/generate-og.py`.
+- **Case studies** go in `src/content/work/` (copy `_TEMPLATE.md`). Self-initiated work must set `concept: true` so it is labelled honestly. Case 00's result line quotes measured numbers; re-measure before editing it.

@@ -1,28 +1,24 @@
 # TASKS
 
-The shared task board for every agent and founder. Rules for using it are in AGENTS.md, under "Working alongside another agent".
+The shared task board for every agent and founder. Everyone works on `main`; the rules are in AGENTS.md, under "Working on main". Claim a task here (In progress) before you start, so two agents never edit the same files at once.
 
 Entry format:
 
 ```
-- [ ] T-000 Title | owner: claude/codex/name | branch: agent/T-000-slug | since: YYYY-MM-DD | touches: files or folders
+- [ ] T-000 Title | owner: claude/codex/name | since: YYYY-MM-DD | touches: files or folders
 ```
 
 ## In progress
 
 _Nothing yet._
 
-## In review
-
-_Nothing yet._
-
 ## Backlog
 
-Suggested first tasks. They are ordered so the shared foundations land first, then the parallel work.
-
-After T-003 merges, T-006 to T-011 touch separate files, so Claude and Codex can take them in parallel.
+_Nothing yet._ Add the next task here with the next free number (T-023 onwards).
 
 ## Done
+
+T-001 to T-022 were built as stacked pull requests (#1 to #22) and merged into `main` on 2026-12-11; the `branch:` fields below are history, those branches no longer exist.
 
 - [x] T-001 Scaffold Astro + TypeScript project, base folders, scripts, .editorconfig | owner: claude | branch: claude/T-001-scaffold | since: 2026-12-11 | touches: package.json, package-lock.json, astro.config.mjs, tsconfig.json, .editorconfig, .nvmrc, .gitignore, src/ (placeholder index page and empty folders only) | merged to main in #1 on 2026-12-11 (branch deleted)
   Handoff (claude, 2026-12-11)

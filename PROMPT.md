@@ -15,11 +15,11 @@ You are the lead designer-engineer building the HyprLabs website: a premium, edi
 Then write a short plan (pages, sections, components, infographics, motion) and start building. Do not wait for approval on the plan.
 
 ## 1. How to work with the task board
-- Work through TASKS.md in order: T-001 to T-011. Claim each task exactly as AGENTS.md describes (a claim commit to main that touches only TASKS.md), then build it on `claude/T-0NN-slug` and open one PR per task titled `[claude] T-0NN: ...`.
-- If a task you depend on is still an open PR, branch from that PR's branch (a stacked PR) and say so in the PR description. Do not wait for merges.
-- If Codex has claimed a task, skip it, take the next free one, and build against Codex's interfaces as described in its PR or TASKS.md entry.
-- Add new tasks (T-012 onwards) to TASKS.md for anything extra you build, such as infographic components.
-- Never merge PRs. Never push code to main. Every PR ends with the handoff note from AGENTS.md.
+- Work through TASKS.md in order. Claim each task exactly as AGENTS.md describes (a claim commit to `main` that touches only TASKS.md), then build it directly on `main` in small commits that start with the task ID, e.g. `T-0NN: ...`.
+- Everyone works on the single branch `main`: no feature branches or pull requests unless a founder asks for one. Pull with rebase before every push, run the build, and never force-push.
+- If Codex has claimed a task, skip it, take the next free one, and build against Codex's interfaces as described in its TASKS.md entry.
+- Add new tasks to TASKS.md for anything extra you build, with the next free number.
+- When a task is finished, move it to Done in TASKS.md with the handoff note from AGENTS.md.
 
 ## 2. Stack
 Astro (latest stable), TypeScript strict, static output, plain CSS with custom properties (all tokens in src/styles/tokens.css), content collections for services and work, self-hosted DM Serif Display and DM Sans (woff2, preloaded, font-display swap). Keep client-side JS minimal: vanilla TS, or Astro islands only where interaction needs it. No UI kits, no Tailwind, no animation libraries unless you can show a CSS or Web Animations API version cannot do the job. If you strongly believe another stack is better, say why in your first PR and continue with Astro.
@@ -112,5 +112,5 @@ Write all copy yourself in the HyprLabs voice from DESIGN.md section 7: confiden
 Choosing a form provider or hosting, deploying anything, buying anything, adding analytics or tracking scripts, publishing a tagline as official, adding any statistic not listed in section 6, and changing the logo artwork.
 
 ## 12. When you finish
-Post a final summary: what you built, a link to each PR, Lighthouse scores, screenshots, every {{TODO}} placeholder grouped by page, the decisions you made that founders should review, and the suggested next tasks.
+Post a final summary: what you built, the commits on `main`, Lighthouse scores, screenshots, every {{TODO}} placeholder grouped by page, the decisions you made that founders should review, and the suggested next tasks.
 ````
