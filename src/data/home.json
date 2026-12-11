@@ -86,5 +86,34 @@
     "eyebrow": "Selected work",
     "heading": "Recent work",
     "linkLabel": "See all work"
+  },
+  "journey": {
+    "eyebrow": "From scroll to sale",
+    "heading": "Four steps between a stranger and a customer.",
+    "headingTwist": "All of them connected.",
+    "stages": [
+      {
+        "icon": "reel",
+        "title": "Stop the scroll",
+        "line": "A Reel earns three seconds of attention, then three more."
+      },
+      {
+        "icon": "page",
+        "title": "Earn the trust",
+        "line": "A page that loads fast and answers the obvious questions."
+      },
+      {
+        "icon": "chat",
+        "title": "Capture the lead",
+        "line": "A chat that replies instantly and hands warm leads to you."
+      },
+      {
+        "icon": "dashboard",
+        "title": "See what worked",
+        "line": "A dashboard that shows which step brought the sale."
+      }
+    ],
+    "endLine": "Most agencies stop at step one.",
+    "endTwist": "We build all four."
   }
 }
