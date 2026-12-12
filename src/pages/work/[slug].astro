@@ -42,7 +42,9 @@ const copy = page.caseStudy;
     </header>
 
     <div class="container case-cover">
+      <div class="case-cover__sheet" data-ink="technology">
       <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600, 2000]} sizes="(min-width: 75rem) 75rem, 100vw" loading="eager" fetchpriority="high" />
+      </div>
     </div>
 
     <div class="section container">
@@ -54,8 +56,8 @@ const copy = page.caseStudy;
     {
       d.gallery.length > 0 && (
         <section class="container case-gallery" aria-label={copy.galleryLabel}>
-          {d.gallery.map((img) => (
-            <figure>
+          {d.gallery.map((img, i) => (
+            <figure data-ink={['creative', 'marketing', 'strategy'][i % 3]}>
               <Image src={img.src} alt={img.alt} widths={[640, 1024, 1600]} sizes="(min-width: 60rem) 50vw, 100vw" loading="lazy" />
             </figure>
           ))}
@@ -116,10 +118,24 @@ const copy = page.caseStudy;
     color: var(--color-heading);
   }
 
-  .case-cover :global(img) {
+  /* Images are prints laid on sheets of ink. */
+  .case-cover__sheet {
+    padding: clamp(1rem, 4vw, 4rem);
+    border-radius: var(--radius-lg);
+    background-color: var(--hue);
+  }
+
+  .case-cover :global(img),
+  .case-gallery :global(img) {
     width: 100%;
-    border-radius: var(--radius);
-    border: var(--border-hairline);
+    border-radius: 6px;
+    box-shadow: 0 1rem 2.5rem -1rem color-mix(in srgb, var(--plum) 55%, transparent);
+  }
+
+  .case-gallery figure {
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border-radius: var(--radius-lg);
+    background-color: var(--hue);
   }
 
   .case-body {
@@ -129,7 +145,7 @@ const copy = page.caseStudy;
 
   .case-body :global(h2) {
     margin: var(--space-8) 0 var(--space-4);
-    font-size: var(--step-h3);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
   }
 
   .case-body :global(h2:first-child) {
@@ -149,11 +165,6 @@ const copy = page.caseStudy;
     display: grid;
     gap: var(--space-4);
     padding-bottom: var(--space-section);
-  }
-
-  .case-gallery :global(img) {
-    width: 100%;
-    border-radius: var(--radius);
   }
 
   @media (min-width: 60rem) {

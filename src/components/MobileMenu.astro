@@ -7,6 +7,10 @@
 import site from '@/data/site.json';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
+import InkShape from './InkShape.astro';
+
+// Same inks as the desktop nav; Contact wears Strategy's maroon.
+const navInk: Record<string, string> = { '/services': 'creative', '/work': 'marketing', '/about': 'technology', '/contact': 'strategy' };
 
 interface Props {
   currentPath: string;
@@ -41,7 +45,7 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
           site.nav.map((item, i) => (
             <li style={`--i: ${i}`}>
               <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                <span class="mobile-menu__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <InkShape ink={navInk[item.href] ?? 'strategy'} size="1.6rem" class="mobile-menu__num" />
                 {item.label}
               </a>
             </li>
@@ -231,18 +235,10 @@ const isCurrent = (href: string) => currentPath === href || currentPath.startsWi
 
   .mobile-menu__links a[aria-current='page'] {
     font-style: italic;
-    color: var(--color-accent-text);
   }
 
-  .mobile-menu__num {
-    font-family: var(--font-sans);
-    font-size: var(--step-eyebrow);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-eyebrow);
-    color: var(--color-accent-text);
-    font-variant-numeric: tabular-nums;
-    min-width: 2.5ch;
-    transform: translateY(-0.4em);
+  .mobile-menu__links :global(.mobile-menu__num) {
+    align-self: center;
   }
 
   .mobile-menu__foot {

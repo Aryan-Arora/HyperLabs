@@ -8,10 +8,14 @@ import Logo from '@/components/Logo.astro';
 import Orbit from '@/components/Orbit.astro';
 
 const colours = [
-  { token: '--cream', use: 'Main background' },
+  { token: '--maroon', use: 'Ink: Strategy, the logo colour, headings and primary buttons' },
+  { token: '--marigold', use: 'Ink: Creative & Branding. Never text on cream' },
+  { token: '--rani', use: 'Ink: Marketing' },
+  { token: '--indigo', use: 'Ink: Technology' },
+  { token: '--cream', use: 'Main background (the paper)' },
   { token: '--cream-2', use: 'Alternate sections, cards' },
-  { token: '--maroon', use: 'Headings, primary buttons, dark sections' },
-  { token: '--maroon-deep', use: 'Button hover [Proposed]' },
+  { token: '--maroon-deep', use: 'Button hover' },
+  { token: '--plum', use: 'Where every ink overprints; deep shadows' },
   { token: '--ink', use: 'Body text' },
   { token: '--terracotta-ink', use: 'Small terracotta-tone text' },
   { token: '--terracotta', use: 'Decorative only. Never text.' },
@@ -21,6 +25,11 @@ const colours = [
 ];
 
 const contrast = [
+  { pair: 'Maroon on marigold', ratio: '5.8 : 1', ok: true },
+  { pair: 'Cream on rani', ratio: '4.8 : 1', ok: true },
+  { pair: 'Cream on indigo', ratio: '10.5 : 1', ok: true },
+  { pair: 'Marigold on indigo', ratio: '5.9 : 1', ok: true },
+  { pair: 'Marigold on cream', ratio: '1.8 : 1', ok: false },
   { pair: 'Maroon on cream', ratio: '9.4 : 1', ok: true },
   { pair: 'Ink on cream', ratio: '11.3 : 1', ok: true },
   { pair: 'Terracotta-ink on cream', ratio: '5.2 : 1', ok: true },

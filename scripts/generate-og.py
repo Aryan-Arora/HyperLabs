@@ -8,10 +8,10 @@ Needs Pillow and fontTools with brotli (pip install pillow fonttools brotli). Us
 and logo artwork already in the repo, so the images match the site.
 """
 import io
-import math
+
 from pathlib import Path
 from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
@@ -20,8 +20,10 @@ W, H = 1200, 630
 # Colours mirror src/styles/tokens.css.
 CREAM = (0xFF, 0xF0, 0xE2)
 MAROON = (0x76, 0x1D, 0x35)
-TERRACOTTA = (0xC3, 0x7D, 0x69)
-TERRACOTTA_INK = (0x9A, 0x52, 0x40)
+CREAM_2 = (0xF6, 0xE1, 0xCD)
+MARIGOLD = (0xF5, 0xB5, 0x44)
+RANI = (0xC4, 0x2E, 0x5E)
+INDIGO = (0x26, 0x30, 0x7A)
 
 PAGES = {
     "default": ("Brand, marketing and tech.", "Finally in the same room."),
@@ -55,29 +57,41 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, fnt, max_w: int) -> list[str]:
     return lines
 
 
-def ellipse_points(cx, cy, rx, ry, angle_deg, n=360):
-    a = math.radians(angle_deg)
-    return [
-        (cx + rx * math.cos(t) * math.cos(a) - ry * math.sin(t) * math.sin(a),
-         cy + rx * math.cos(t) * math.sin(a) + ry * math.sin(t) * math.cos(a))
-        for t in (2 * math.pi * i / n for i in range(n + 1))
-    ]
+def ink(img: Image.Image, draw_fn) -> Image.Image:
+    """Overprint one ink: draw it on white and multiply it onto the image, like the site's mix-blend-mode."""
+    layer = Image.new("RGB", img.size, (255, 255, 255))
+    draw_fn(ImageDraw.Draw(layer), layer)
+    return ImageChops.multiply(img, layer)
 
 
-def orbit(draw: ImageDraw.ImageDraw, cx: int, cy: int, s: float):
-    draw.ellipse((cx - 150 * s, cy - 150 * s, cx + 150 * s, cy + 150 * s), outline=(*TERRACOTTA, 110), width=2)
-    draw.line(ellipse_points(cx, cy, 188 * s, 72 * s, -22), fill=(*TERRACOTTA, 255), width=2)
-    draw.line(ellipse_points(cx, cy, 176 * s, 58 * s, 28), fill=(*TERRACOTTA, 255), width=2)
-    mx, my = cx + 174 * s, cy - 70 * s
-    draw.ellipse((mx - 7, my - 7, mx + 7, my + 7), fill=(*TERRACOTTA, 255))
-    draw.ellipse((cx - 9, cy - 9, cx + 9, cy + 9), fill=(*MAROON, 255))
+def room(img: Image.Image, x: int, y: int, w: int) -> Image.Image:
+    """The hero's room: a maroon arch (Strategy) with the three other inks overprinted inside it."""
+    h = round(w * 1.2)
+    d = ImageDraw.Draw(img)
+    ax0, ax1, ay0 = x + round(w * 0.1), x + round(w * 0.9), y + round(h * 0.03)
+    r = (ax1 - ax0) // 2
+    d.rounded_rectangle((ax0, ay0, ax1, img.height + r), r, fill=CREAM_2, outline=MAROON, width=4)
+    img = ink(img, lambda g, _: g.ellipse((x + w * 0.13, y + h * 0.2, x + w * 0.63, y + h * 0.2 + w * 0.5), fill=MARIGOLD))
+
+    def capsule(g, layer):
+        cap = Image.new("RGBA", (round(w * 0.6), round(w * 0.22)), (0, 0, 0, 0))
+        ImageDraw.Draw(cap).rounded_rectangle((0, 0, cap.width - 1, cap.height - 1), cap.height // 2, fill=(*RANI, 255))
+        cap = cap.rotate(32, expand=True, resample=Image.BICUBIC)
+        layer.paste(cap, (x + round(w * 0.34), y + round(h * 0.38)), cap)
+
+    img = ink(img, capsule)
+
+    def block(g, layer):
+        b = Image.new("RGBA", (round(w * 0.38), round(w * 0.38)), (0, 0, 0, 0))
+        ImageDraw.Draw(b).rounded_rectangle((0, 0, b.width - 1, b.height - 1), 6, fill=(*INDIGO, 255))
+        b = b.rotate(-8, expand=True, resample=Image.BICUBIC)
+        layer.paste(b, (x + round(w * 0.2), y + round(h * 0.55)), b)
+
+    return ink(img, block)
 
 
 def render(slug: str, title: str, twist: str):
-    img = Image.new("RGBA", (W, H), (*CREAM, 255))
-    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    orbit(ImageDraw.Draw(layer), 1010, 330, 1.45)
-    img.alpha_composite(layer)
+    img = room(Image.new("RGB", (W, H), CREAM), 830, 80, 330).convert("RGBA")
 
     logo = Image.open(ROOT / "src" / "assets" / "brand" / "hyprlabs-logo.png").convert("RGBA")
     lw = 300
@@ -87,9 +101,9 @@ def render(slug: str, title: str, twist: str):
     d = ImageDraw.Draw(img)
     serif = font("dm-serif-display-latin-400-normal.woff2", 68)
     italic = font("dm-serif-display-latin-400-italic.woff2", 68)
-    max_w = 760
+    max_w = 720
     lines = [(l, serif, MAROON) for l in wrap(d, title, serif, max_w)]
-    lines += [(l, italic, TERRACOTTA_INK) for l in wrap(d, twist, italic, max_w)]
+    lines += [(l, italic, MAROON) for l in wrap(d, twist, italic, max_w)]
     line_h = 78
     y = H - 80 - line_h * len(lines)
     for text, fnt, colour in lines:

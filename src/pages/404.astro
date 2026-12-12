@@ -2,12 +2,17 @@
 /* Not found: short and in the brand voice, with a way back. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Button from '@/components/Button.astro';
-import Orbit from '@/components/Orbit.astro';
+
 ---
 
 <BaseLayout title="Page not found" description="This page does not exist. Head back to HyprLabs." noindex>
   <section class="section container not-found" aria-labelledby="nf-title">
-    <div class="not-found__orbit" aria-hidden="true"><Orbit size="100%" drift /></div>
+    <div class="lost" aria-hidden="true">
+      <span class="lost__arch"></span>
+      <span class="lost__ink lost__ink--seal" data-ink="creative"></span>
+      <span class="lost__ink lost__ink--capsule" data-ink="marketing"></span>
+      <span class="lost__ink lost__ink--block" data-ink="technology"></span>
+    </div>
     <p class="eyebrow">Error 404</p>
     <h1 id="nf-title">This page drifted out of orbit. <em>The rest of us are still here.</em></h1>
     <p class="lead">The link may be old, or the page may have moved. Either way, here is how to get back.</p>
@@ -45,13 +50,56 @@ import Orbit from '@/components/Orbit.astro';
     gap: var(--space-4) var(--space-6);
   }
 
-  .not-found__orbit {
+  /* The room, empty: its three inks have wandered off outside the arch. */
+  .lost {
     position: absolute;
     z-index: -1;
-    right: -10%;
+    right: -12%;
     top: 50%;
-    width: min(36rem, 80vw);
-    transform: translateY(-50%);
-    opacity: 0.6;
+    width: min(30rem, 70vw);
+    aspect-ratio: 5 / 6;
+    translate: 0 -50%;
+    opacity: 0.35;
+  }
+
+  .lost__arch {
+    position: absolute;
+    inset: 15% 22% 0;
+    border: 3px dashed var(--maroon);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .lost__ink {
+    position: absolute;
+    background-color: var(--hue);
+    mix-blend-mode: multiply;
+  }
+
+  .lost__ink--seal { left: -6%; top: 0; width: 32%; aspect-ratio: 1; border-radius: 50%; }
+  .lost__ink--capsule { right: -8%; top: 30%; width: 42%; height: 14%; border-radius: 999px; rotate: -32deg; }
+  .lost__ink--block { left: 8%; bottom: -4%; width: 26%; aspect-ratio: 1; border-radius: 6px; rotate: 18deg; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lost__ink {
+      animation: wander 9s ease-in-out infinite alternate;
+    }
+    .lost__ink--capsule { animation-duration: 11s; animation-direction: alternate-reverse; }
+    .lost__ink--block { animation-duration: 13s; }
+  }
+
+  @keyframes wander {
+    to {
+      translate: 6% 8%;
+      rotate: 12deg;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .lost {
+      right: 6%;
+      width: min(26rem, 32vw);
+      opacity: 1;
+    }
   }
 </style>

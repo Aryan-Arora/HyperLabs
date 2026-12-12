@@ -13,6 +13,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
 // The CTA already points to Contact, so the desktop bar leaves it out of the link list.
 const desktopNav = site.nav.filter((item) => item.href !== site.cta.href);
+// Each section of the site wears one ink in the nav: Services marigold, Work rani, About indigo.
+const navInk: Record<string, string> = { '/services': 'creative', '/work': 'marketing', '/about': 'technology' };
 ---
 
 <div class="header-sentinel" aria-hidden="true"></div>
@@ -26,7 +28,7 @@ const desktopNav = site.nav.filter((item) => item.href !== site.cta.href);
       <ul role="list">
         {
           desktopNav.map((item) => (
-            <li>
+            <li data-ink={navInk[item.href] ?? 'strategy'}>
               <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
               </a>
@@ -120,52 +122,48 @@ const desktopNav = site.nav.filter((item) => item.href !== site.cta.href);
 
   .site-header__nav ul {
     display: flex;
-    gap: var(--space-6);
+    gap: var(--space-1);
     padding: 0;
     list-style: none;
   }
 
   .nav-link {
     position: relative;
-    display: inline-block;
-    padding-block: var(--space-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.45em 0.95em;
+    border-radius: var(--radius-pill);
     font-size: var(--step-small);
     font-weight: var(--weight-medium);
     color: var(--color-heading);
     text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
   }
 
-  /* Underline that draws in from the left on hover and focus. */
-  .nav-link::after {
+  /* Each link carries its section's ink as a dot; hover tints the pill, the current page fills it. */
+  .nav-link::before {
     content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0.2rem;
-    height: 1px;
-    background-color: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: left center;
-  }
-
-  /* Current page: the terracotta dot from the logo. */
-  .nav-link[aria-current='page']::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: -0.35rem;
-    width: 5px;
-    height: 5px;
-    margin-left: -2.5px;
+    width: 0.55em;
+    height: 0.55em;
     border-radius: 50%;
-    background-color: var(--color-accent);
+    background-color: var(--hue);
+    scale: 0;
+    transition: scale var(--dur-base) var(--ease-out);
+  }
+
+  .nav-link:hover::before,
+  .nav-link:focus-visible::before,
+  .nav-link[aria-current='page']::before {
+    scale: 1;
+  }
+
+  .nav-link:hover {
+    background-color: color-mix(in srgb, var(--hue-soft) 60%, transparent);
+  }
+
+  .nav-link[aria-current='page'] {
+    background-color: var(--hue-soft);
   }
 
   @media (min-width: 56rem) {

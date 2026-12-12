@@ -1,0 +1,74 @@
+---
+/*
+  The four discipline shapes, one per ink: Strategy is the arch (the room), Creative & Branding the seal
+  (a circle with halftone), Marketing the capsule (a tag, a chip), Technology the ruled block.
+  Used as glyphs on cards, nav and section labels. Decorative: always aria-hidden.
+*/
+interface Props {
+  ink: string;
+  size?: string;
+  class?: string;
+}
+
+const { ink, size = '3rem', class: className } = Astro.props;
+const shape: Record<string, string> = {
+  strategy: 'arch',
+  creative: 'seal',
+  brand: 'seal',
+  marketing: 'capsule',
+  technology: 'block',
+  tech: 'block',
+};
+---
+
+<span class:list={['ink-shape', `ink-shape--${shape[ink] ?? 'seal'}`, className]} data-ink={ink} style={`--size: ${size}`} aria-hidden="true"></span>
+
+<style>
+  .ink-shape {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--size);
+    aspect-ratio: 1;
+  }
+
+  .ink-shape::before {
+    content: '';
+    position: absolute;
+    background-color: var(--shape-fill, var(--hue));
+  }
+
+  .ink-shape--arch::before {
+    inset: 4% 16% 0;
+    border-radius: 999px 999px 0 0;
+  }
+
+  .ink-shape--seal::before {
+    inset: 4%;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--maroon) 30%, transparent) 0.9px, transparent 1.4px);
+    background-size: 6px 6px;
+  }
+
+  .ink-shape--capsule::before {
+    inset: 30% -2%;
+    border-radius: 999px;
+    rotate: -32deg;
+  }
+
+  .ink-shape--block::before {
+    inset: 10%;
+    border-radius: 4px;
+    rotate: 8deg;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--cream) 28%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--cream) 28%, transparent) 1px, transparent 1px);
+    background-size: 25% 25%;
+  }
+
+  @media (forced-colors: active) {
+    .ink-shape::before {
+      background: CanvasText;
+    }
+  }
+</style>

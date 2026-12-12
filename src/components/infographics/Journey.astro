@@ -8,6 +8,11 @@
 */
 import home from '@/data/home.json';
 import SectionHeading from '@/components/SectionHeading.astro';
+import InkShape from '@/components/InkShape.astro';
+
+// Each step is printed in one discipline's ink, so the journey reads as all four working in a row.
+const inks = ['marketing', 'creative', 'technology', 'strategy'];
+const inkVar: Record<string, string> = { marketing: '--rani', creative: '--marigold', technology: '--indigo', strategy: '--maroon' };
 
 const { journey } = home;
 
@@ -19,7 +24,7 @@ const icons: Record<string, string> = {
 };
 ---
 
-<section id="scroll-to-sale" class="section journey-section" aria-labelledby="journey-title">
+<section id="scroll-to-sale" class="section journey-section on-cream-2" aria-labelledby="journey-title">
   <div class="container">
     <SectionHeading id="journey-title" eyebrow={journey.eyebrow} heading={journey.heading} twist={journey.headingTwist} />
 
@@ -27,7 +32,7 @@ const icons: Record<string, string> = {
       <ol class="journey__stages" role="list" data-reveal-stagger>
         {
           journey.stages.map((stage, i) => (
-            <li class="journey__stage" style={`--i: ${i}`}>
+            <li class="journey__stage" data-ink={inks[i]} style={`--i: ${i}; --next: var(${inkVar[inks[i + 1] ?? 'strategy']})`}>
               {i < journey.stages.length - 1 && (
                 <span class="journey__seg" aria-hidden="true">
                   <span class="journey__progress" />
@@ -36,10 +41,7 @@ const icons: Record<string, string> = {
               <span class="journey__node" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false" set:html={icons[stage.icon]} />
               </span>
-              <p class="journey__num eyebrow">
-                <span class="visually-hidden">Step </span>
-                {String(i + 1).padStart(2, '0')}
-              </p>
+              <p class="journey__num">Step {i + 1}</p>
               <h3 class="journey__title">{stage.title}</h3>
               <p class="journey__line">{stage.line}</p>
             </li>
@@ -48,15 +50,20 @@ const icons: Record<string, string> = {
       </ol>
     </div>
 
-    <p class="journey__end display" data-reveal>
-      {journey.endLine} <em>{journey.endTwist}</em>
-    </p>
+    <div class="journey__end-wrap" data-reveal>
+      <p class="journey__end display">
+        {journey.endLine} <em>{journey.endTwist}</em>
+      </p>
+      <div class="journey__all" aria-hidden="true">
+        {['strategy', 'creative', 'marketing', 'technology'].map((ink) => <InkShape ink={ink} size="clamp(3rem, 2rem + 3vw, 5rem)" />)}
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .journey {
-    --node: 3.5rem;
+    --node: 4.25rem;
     position: relative;
   }
 
@@ -84,22 +91,21 @@ const icons: Record<string, string> = {
     width: var(--node);
     height: var(--node);
     border-radius: 50%;
-    border: 1px solid var(--color-accent);
-    background-color: var(--color-bg);
-    color: var(--color-heading);
+    background-color: var(--hue);
+    color: var(--hue-on);
+    box-shadow: 0 0 0 6px var(--color-bg);
   }
 
-  /* The maroon dot on each node, echoing the logo's dots. */
-  .journey__node::after {
-    content: '';
-    position: absolute;
-    right: -2px;
-    top: -2px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--maroon);
-    border: 2px solid var(--color-bg);
+  .journey__node svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .journey__num {
+    margin-top: var(--space-2);
+    font-size: var(--step-small);
+    font-weight: var(--weight-semibold);
+    color: var(--maroon);
   }
 
   .journey__title {
@@ -116,21 +122,43 @@ const icons: Record<string, string> = {
     left: calc(var(--node) / 2);
     top: var(--node);
     height: calc(100% - var(--node) + var(--space-7));
-    width: 1px;
-    background-color: var(--color-border);
+    width: 3px;
+    translate: -1.5px 0;
+    background-color: color-mix(in srgb, var(--maroon) 12%, transparent);
   }
 
   .journey__progress {
     position: absolute;
     inset: 0;
-    background-color: var(--color-accent);
+    background-image: linear-gradient(var(--hue), var(--next));
     transform-origin: top center;
   }
 
-  .journey__end {
+  .journey__end-wrap {
+    display: grid;
+    gap: var(--space-6);
     margin-top: var(--space-9);
-    font-size: var(--step-section);
-    max-width: 20ch;
+    padding-top: var(--space-8);
+    border-top: 3px solid var(--maroon);
+  }
+
+  .journey__end {
+    font-size: clamp(2.75rem, 1.3rem + 5.6vw, 6.5rem);
+    line-height: 0.98;
+    max-width: 14ch;
+  }
+
+  .journey__all {
+    display: flex;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  @media (min-width: 60rem) {
+    .journey__end-wrap {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
   }
 
   @media (min-width: 60rem) {
@@ -148,11 +176,13 @@ const icons: Record<string, string> = {
       left: var(--node);
       top: calc(var(--node) / 2);
       width: calc(100% - var(--node) + var(--space-6));
-      height: 1px;
+      height: 3px;
+      translate: 0 -1.5px;
     }
 
     .journey__progress {
       transform-origin: left center;
+      background-image: linear-gradient(90deg, var(--hue), var(--next));
     }
   }
 

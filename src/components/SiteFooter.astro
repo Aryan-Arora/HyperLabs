@@ -114,7 +114,7 @@ const clock = site.footer.clock;
   console.log(
     '%cHyprLabs%c  Marketing · Strategy · Tech\n\n' + (el?.dataset['console'] ?? ''),
     `font: italic 28px Georgia, serif; color: ${tokens.getPropertyValue('--maroon').trim()}`,
-    `font: 12px system-ui; color: ${tokens.getPropertyValue('--terracotta-ink').trim()}`,
+    `font: 12px system-ui; color: ${tokens.getPropertyValue('--rani').trim()}`,
   );
 </script>
 
@@ -127,8 +127,6 @@ const clock = site.footer.clock;
     display: grid;
     gap: var(--space-7) var(--space-6);
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-top: var(--space-8);
-    border-top: 1px solid color-mix(in srgb, var(--blush) 40%, transparent);
   }
 
   .site-footer__line {
@@ -204,7 +202,7 @@ const clock = site.footer.clock;
   }
 
   .site-footer__made .dot {
-    background-color: var(--blush);
+    background-color: var(--marigold);
   }
 
   @media (min-width: 48rem) {

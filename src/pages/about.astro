@@ -8,6 +8,7 @@ import StrategyOrbits from '@/components/infographics/StrategyOrbits.astro';
 import HowWeWork from '@/components/infographics/HowWeWork.astro';
 import FounderCard from '@/components/about/FounderCard.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import InkShape from '@/components/InkShape.astro';
 
 const { intro, philosophy, orbits, process, founders, values } = about;
 type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary: string; covers: string[] };
@@ -15,8 +16,13 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
 
 <BaseLayout title={about.meta.title} description={about.meta.description}>
   <section class="section about-intro" aria-labelledby="about-title">
-    <div class="container">
+    <div class="container about-intro__grid">
       <SectionHeading id="about-title" level="h1" eyebrow={intro.eyebrow} heading={intro.heading} twist={intro.headingTwist} intro={intro.body} />
+      <div class="arches" aria-hidden="true">
+        <span data-ink="creative"></span>
+        <span data-ink="marketing"></span>
+        <span data-ink="technology"></span>
+      </div>
     </div>
   </section>
 
@@ -64,17 +70,17 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
   <section class="section" aria-labelledby="values-title">
     <div class="container">
       <SectionHeading id="values-title" eyebrow={values.eyebrow} heading={values.heading} twist={values.headingTwist} />
-      <ol class="values" role="list" data-reveal-stagger>
+      <ul class="values" role="list" data-reveal-stagger>
         {
           values.items.map((v, i) => (
-            <li class="value">
-              <span class="value__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <li class="value" data-ink={['strategy', 'creative', 'marketing', 'technology'][i % 4]}>
+              <InkShape ink={['strategy', 'creative', 'marketing', 'technology'][i % 4] ?? 'strategy'} size="3.25rem" />
               <h3 class="value__title">{v.title}</h3>
               <p>{v.body}</p>
             </li>
           ))
         }
-      </ol>
+      </ul>
     </div>
   </section>
 
@@ -83,7 +89,68 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
 
 <style>
   .about-intro {
-    padding-bottom: var(--space-6);
+    overflow: hidden;
+  }
+
+  .about-intro__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .about-intro :global(h1) {
+    max-width: 13ch;
+    font-size: clamp(3rem, 1.5rem + 5.2vw, 7rem);
+  }
+
+  /* Three founders, three arches, overprinting into one room. */
+  .arches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: min(100%, 26rem);
+    aspect-ratio: 4 / 3;
+    isolation: isolate;
+  }
+
+  .arches span {
+    grid-row: 1;
+    width: 160%;
+    height: 100%;
+    border-radius: 999px 999px 0 0;
+    background-color: var(--hue);
+    mix-blend-mode: multiply;
+  }
+
+  .arches span:nth-child(1) { grid-column: 1; }
+  .arches span:nth-child(2) { grid-column: 2; margin-left: -30%; height: 88%; align-self: end; }
+  .arches span:nth-child(3) { grid-column: 3; margin-left: -60%; height: 76%; align-self: end; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arches span {
+      animation: arch-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .arches span:nth-child(2) { animation-delay: 150ms; }
+    .arches span:nth-child(3) { animation-delay: 300ms; }
+  }
+
+  @keyframes arch-up {
+    from {
+      translate: 0 40%;
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .about-intro__grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .arches {
+      justify-self: end;
+      margin-bottom: var(--space-8);
+    }
   }
 
   .philosophy__grid {
@@ -130,14 +197,7 @@ type OrbitItem = { id: 'marketing' | 'strategy' | 'tech'; label: string; summary
     gap: var(--space-3);
     align-content: start;
     padding-top: var(--space-5);
-    border-top: 1px solid var(--color-accent);
-  }
-
-  .value__num {
-    font-size: var(--step-eyebrow);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-eyebrow);
-    color: var(--color-accent-text);
+    border-top: 3px solid var(--hue);
   }
 
   .value__title {

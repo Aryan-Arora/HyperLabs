@@ -9,13 +9,16 @@ import brief from '@/data/brief.json';
 import { composeSketch, sketchAsText, optionLabel, type Selection } from '@/lib/brief';
 import SectionHeading from '@/components/SectionHeading.astro';
 import Button from '@/components/Button.astro';
+import InkShape from '@/components/InkShape.astro';
+
+const inks = ['strategy', 'creative', 'marketing', 'technology'];
 
 const defaults = brief.defaults as Selection;
 const sketch = composeSketch(defaults);
 const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(sketch, optionLabel('from', defaults.from)))}`;
 ---
 
-<section class="section on-cream-2 brief" aria-labelledby="brief-title">
+<section class="section on-marigold brief" aria-labelledby="brief-title">
   <div class="container">
     <SectionHeading id="brief-title" eyebrow={brief.eyebrow} heading={brief.heading} twist={brief.headingTwist} intro={brief.intro} />
 
@@ -39,14 +42,15 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
       </form>
 
       <article class="brief__card" aria-labelledby="brief-sketch-title">
+        <div class="brief__strip" aria-hidden="true">{inks.map((ink) => <span data-ink={ink} />)}</div>
         <p class="eyebrow">{brief.sketch.eyebrow}</p>
         <div aria-live="polite" class="brief__live">
           <h3 id="brief-sketch-title" class="brief__title" data-sketch-title>{sketch.title}.</h3>
           <ol class="brief__lines" role="list">
             {
               sketch.lines.map((l, i) => (
-                <li class="brief__line">
-                  <span class="brief__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <li class="brief__line" data-ink={inks[i]}>
+                  <InkShape ink={inks[i] ?? 'strategy'} size="1.9rem" class="brief__num" />
                   <p class="brief__pillar">{l.pillar}</p>
                   <p class="brief__text" data-sketch-line={i}>{l.text}</p>
                 </li>
@@ -124,7 +128,7 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
   }
 
   .brief__legend {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
     padding: 0;
     font-family: var(--font-display);
     font-size: var(--step-h3);
@@ -153,20 +157,22 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
 
   .brief__chip span {
     padding: 0.55em 1.1em;
-    border: 1px solid var(--color-border);
+    border: 1.5px solid color-mix(in srgb, var(--maroon) 22%, transparent);
     border-radius: var(--radius-pill);
     background-color: var(--cream);
     font-size: var(--step-small);
     font-weight: var(--weight-medium);
-    color: var(--color-heading);
+    color: var(--maroon);
     transition:
       background-color var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out);
+      color var(--dur-fast) var(--ease-out),
+      translate var(--dur-fast) var(--ease-out);
   }
 
   .brief__chip:hover span {
-    border-color: var(--color-accent);
+    border-color: var(--maroon);
+    translate: 0 -1px;
   }
 
   .brief__chip input:checked + span {
@@ -180,24 +186,40 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
     outline-offset: 2px;
   }
 
-  /* The sketch: a printed brief on cream paper. */
+  /* The sketch: a printed brief on cream paper, laid on the marigold field. Resets the field's tokens. */
   .brief__card {
+    --color-bg: var(--cream);
+    --color-text: var(--ink);
+    --color-heading: var(--maroon);
+    --color-accent-text: var(--terracotta-ink);
+    --color-border: var(--line);
+    --hue: var(--maroon);
     position: relative;
     display: grid;
     gap: var(--space-5);
+    overflow: hidden;
     padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
-    border: var(--border-hairline);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     background-color: var(--cream);
+    color: var(--ink);
+    box-shadow: 0.75rem 0.75rem 0 color-mix(in srgb, var(--maroon) 85%, transparent);
   }
 
-  .brief__card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 6px;
-    border-radius: var(--radius) var(--radius) 0 0;
-    background-color: var(--maroon);
+  /* Four-ink strip across the top, like the colour bar on a print proof. */
+  .brief__strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    height: 8px;
+    margin-bottom: calc(-1 * var(--space-2));
+  }
+
+  .brief__strip span {
+    border-radius: 2px;
+  }
+
+  .brief__strip span {
+    background-color: var(--hue);
   }
 
   .brief__live {
@@ -221,25 +243,21 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
   .brief__line {
     position: relative;
     display: grid;
-    grid-template-columns: 2.25rem 1fr;
+    grid-template-columns: 2.5rem 1fr;
     column-gap: var(--space-3);
     padding-top: var(--space-4);
     border-top: var(--border-hairline);
   }
 
-  .brief__num {
+  .brief__line :global(.brief__num) {
     grid-row: span 2;
-    font-family: var(--font-display);
-    font-size: var(--step-lead);
-    color: var(--color-accent-text);
+    margin-top: 0.1rem;
   }
 
   .brief__pillar {
-    font-size: var(--step-eyebrow);
-    font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--color-accent-text);
+    font-size: var(--step-small);
+    font-weight: var(--weight-semibold);
+    color: var(--maroon);
   }
 
   .brief__text {
@@ -247,13 +265,13 @@ const href = `${brief.sketch.ctaHref}?sketch=${encodeURIComponent(sketchAsText(s
   }
 
   .brief__first {
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-5);
     border-radius: var(--radius);
-    background-color: var(--cream-2);
+    background-color: var(--maroon);
     font-family: var(--font-display);
     font-size: var(--step-lead);
-    line-height: 1.3;
-    color: var(--color-heading);
+    line-height: 1.25;
+    color: var(--cream);
   }
 
   .brief__note {

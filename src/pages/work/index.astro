@@ -7,6 +7,7 @@ import SectionHeading from '@/components/SectionHeading.astro';
 import WorkCard from '@/components/cards/WorkCard.astro';
 import Button from '@/components/Button.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import InkShape from '@/components/InkShape.astro';
 
 const work = await getWork();
 ---
@@ -19,15 +20,15 @@ const work = await getWork();
       {
         work.length > 0 ? (
           <ul class:list={['work-grid', { 'is-single': work.length === 1 }]} role="list" data-reveal-stagger>
-            {work.map((entry) => (
+            {work.map((entry, i) => (
               <li>
-                <WorkCard entry={entry} layout={work.length === 1 ? 'feature' : 'card'} headingLevel="h2" />
+                <WorkCard entry={entry} layout={work.length === 1 ? 'feature' : 'card'} headingLevel="h2" ink={['technology', 'marketing', 'creative', 'strategy'][i % 4]} />
               </li>
             ))}
           </ul>
         ) : (
-          <div class="work-empty on-cream-2" data-reveal>
-            <span class="work-empty__dots" aria-hidden="true"><span class="dot" /><span class="dot" /><span class="dot" /></span>
+          <div class="work-empty on-marigold" data-reveal>
+            <span class="work-empty__dots" aria-hidden="true">{['strategy', 'creative', 'marketing', 'technology'].map((ink) => <InkShape ink={ink} size="2.5rem" />)}</span>
             <h2 class="work-empty__title">{page.empty.heading}</h2>
             <p class="lead work-empty__body">{page.empty.body}</p>
             <Button href={page.empty.cta.href} arrow magnetic>{page.empty.cta.label}</Button>
@@ -65,8 +66,7 @@ const work = await getWork();
     justify-items: start;
     max-width: 48rem;
     padding: clamp(2rem, 1rem + 4vw, 4rem);
-    border: var(--border-hairline);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
   }
 
   .work-empty__dots {

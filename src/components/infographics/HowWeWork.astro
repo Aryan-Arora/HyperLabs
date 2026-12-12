@@ -7,6 +7,9 @@
 import process from '@/data/process.json';
 import SectionHeading from '@/components/SectionHeading.astro';
 
+// The steps run through the inks in turn: the whole team, one after another.
+const inks = ['strategy', 'creative', 'marketing', 'technology', 'strategy'];
+
 interface Props {
   eyebrow?: string;
   heading?: string;
@@ -32,13 +35,10 @@ const {
     <ol class="steps" role="list" data-reveal-stagger>
       {
         process.steps.map((step, i) => (
-          <li class="step">
-            <span class="step__dot" aria-hidden="true" />
+          <li class="step" data-ink={inks[i % inks.length]}>
+            <span class="step__dot" aria-hidden="true">{i + 1}</span>
             <div class="step__head">
-              <p class="eyebrow step__num">
-                <span class="visually-hidden">Step </span>
-                {String(i + 1).padStart(2, '0')}
-              </p>
+              <p class="visually-hidden">Step {i + 1}</p>
               <h3 class="step__title">{step.title}</h3>
               <p class="step__summary">{step.summary}</p>
             </div>
@@ -57,7 +57,7 @@ const {
 
 <style>
   .steps {
-    --dot: 0.875rem;
+    --dot: 3rem;
     --rail-x: calc(var(--dot) / 2);
     padding: 0;
     list-style: none;
@@ -77,8 +77,10 @@ const {
     left: calc(var(--rail-x) - 0.5px);
     top: calc(var(--dot) + 0.5rem);
     bottom: 0.25rem;
-    width: 1px;
-    background-color: var(--color-accent);
+    width: 3px;
+    translate: -1px 0;
+    background-color: var(--hue);
+    opacity: 0.35;
   }
 
   .step:last-child {
@@ -88,16 +90,18 @@ const {
   .step__dot {
     position: absolute;
     left: 0;
-    top: 0.35rem;
+    top: 0;
+    display: grid;
+    place-items: center;
     width: var(--dot);
     height: var(--dot);
     border-radius: 50%;
-    background-color: var(--color-accent);
-    box-shadow: 0 0 0 4px var(--color-bg);
-  }
-
-  .step:first-child .step__dot {
-    background-color: var(--maroon);
+    background-color: var(--hue);
+    color: var(--hue-on);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1;
+    box-shadow: 0 0 0 6px var(--color-bg);
   }
 
   .step__head {
@@ -106,7 +110,8 @@ const {
   }
 
   .step__title {
-    font-size: var(--step-h3);
+    font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+    line-height: 1;
   }
 
   .step__summary {
@@ -133,7 +138,9 @@ const {
     }
 
     .step__gets {
-      padding-top: 1.6rem;
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius);
+      background-color: var(--paper);
     }
   }
 </style>

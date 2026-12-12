@@ -28,9 +28,9 @@ const pos = {
 <figure class="orbits" data-orbits data-active="strategy">
   <div class="orbits__diagram">
     <svg viewBox="0 0 600 380" aria-hidden="true" focusable="false">
-      <ellipse class="orbits__ring" data-ring="marketing" cx="220" cy="190" rx="200" ry="120" transform="rotate(-12 220 190)" />
-      <ellipse class="orbits__ring" data-ring="tech" cx="380" cy="190" rx="200" ry="120" transform="rotate(12 380 190)" />
-      <ellipse class="orbits__ring orbits__ring--strategy" data-ring="strategy" cx="300" cy="190" rx="110" ry="170" />
+      <ellipse class="orbits__ring" data-ring="marketing" data-ink="marketing" cx="220" cy="190" rx="200" ry="120" transform="rotate(-12 220 190)" />
+      <ellipse class="orbits__ring" data-ring="tech" data-ink="tech" cx="380" cy="190" rx="200" ry="120" transform="rotate(12 380 190)" />
+      <ellipse class="orbits__ring orbits__ring--strategy" data-ring="strategy" data-ink="strategy" cx="300" cy="190" rx="110" ry="170" />
       <circle class="orbits__core" cx="300" cy="190" r="6" />
     </svg>
     {
@@ -38,6 +38,7 @@ const pos = {
         <button
           type="button"
           class:list={['orbits__label', `orbits__label--${item.id}`]}
+          data-ink={item.id}
           style={`left: ${pos[item.id].x}%; top: ${pos[item.id].y}%`}
           data-orbit={item.id}
           aria-pressed={item.id === 'strategy' ? 'true' : 'false'}
@@ -106,16 +107,24 @@ const pos = {
     overflow: visible;
   }
 
+  /* Each orbit is printed in its discipline's ink; they overprint where they meet. */
   .orbits__ring {
-    fill: var(--color-accent);
-    fill-opacity: 0;
-    stroke: var(--color-accent);
-    stroke-width: 1;
+    fill: var(--hue);
+    fill-opacity: 0.16;
+    stroke: var(--hue);
+    stroke-width: 1.5;
+    mix-blend-mode: multiply;
     vector-effect: non-scaling-stroke;
     transition:
       fill-opacity var(--dur-base) var(--ease-out),
       stroke var(--dur-base) var(--ease-out),
       stroke-width var(--dur-base) var(--ease-out);
+  }
+
+  /* Strategy is the room the others meet in: drawn as a line, never filled. */
+  .orbits__ring--strategy {
+    fill-opacity: 0 !important;
+    stroke-width: 2.5;
   }
 
   .orbits__core {
@@ -125,18 +134,17 @@ const pos = {
   .orbits[data-active='marketing'] [data-ring='marketing'],
   .orbits[data-active='tech'] [data-ring='tech'],
   .orbits[data-active='strategy'] [data-ring='strategy'] {
-    fill-opacity: 0.12;
-    stroke: var(--maroon);
-    stroke-width: 1.75;
+    fill-opacity: 0.42;
+    stroke-width: 2.5;
   }
 
   .orbits__label {
     position: absolute;
     transform: translate(-50%, -50%);
     padding: 0.45em 1.1em;
-    border: 1px solid var(--color-accent);
+    border: 1.5px solid var(--hue);
     border-radius: var(--radius-pill);
-    background-color: var(--color-bg);
+    background-color: var(--paper);
     font-size: var(--step-small);
     font-weight: var(--weight-medium);
     color: var(--color-heading);
@@ -156,9 +164,9 @@ const pos = {
   }
 
   .orbits__label[aria-pressed='true'] {
-    background-color: var(--maroon);
-    border-color: var(--maroon);
-    color: var(--cream);
+    background-color: var(--hue);
+    border-color: var(--hue);
+    color: var(--hue-on);
   }
 
   .orbits__panel {

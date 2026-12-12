@@ -18,7 +18,23 @@
   --blush: #e8b4a0;          /* accent text on maroon, 5.7:1 */
   --line: #e2c3ae;           /* hairlines and dividers */
   --cream-on-maroon: #f6dccd; /* body text on maroon, 8.0:1 */
-  --maroon-deep: #5e1529;    /* [Proposed] hover/pressed state for maroon buttons; not in DESIGN.md yet */
+  --maroon-deep: #5e1529;    /* hover/pressed state for maroon buttons */
+
+  /* ---------- Colour: the four inks (T-023) ----------
+     One ink per discipline, printed on cream paper. Where two disciplines meet on the page they overprint
+     (mix-blend-mode: multiply), which is the whole idea of the brand made visible.
+     Strategy stays maroon, the logo's colour, and sits in the middle. Contrast checked (scripts in T-023):
+       cream on maroon 9.4, maroon on marigold 5.8, cream on rani 4.8, cream on indigo 10.5, marigold on indigo 5.9.
+     Marigold is never text on cream (1.8:1); rani and indigo are fine as text on cream. */
+  --marigold: #f5b544;       /* Creative & Branding */
+  --rani: #c42e5e;           /* Marketing (rani pink) */
+  --indigo: #26307a;         /* Technology (neel) */
+  --marigold-soft: #fbe0a8;  /* tints for large quiet fields */
+  --rani-soft: #f5cdd8;
+  --indigo-soft: #d5d9ef;
+  --paper: var(--cream);
+  --paper-2: var(--cream-2);
+  --plum: #2b1422;           /* where all four inks overprint; footer depth and deep shadows */
 
   /* ---------- Colour: roles (components use these) ---------- */
   --color-bg: var(--cream);
@@ -34,14 +50,18 @@
   --color-selection-bg: var(--maroon);
   --color-selection-text: var(--cream);
 
+  /* ---------- Discipline roles: set by [data-ink] in global.css ---------- */
+  --hue: var(--maroon);      /* the discipline's ink */
+  --hue-on: var(--cream);    /* text that sits on that ink */
+
   /* ---------- Type: families ---------- */
   /* DM Serif Display lacks ₹: Georgia supplies it where installed, DM Sans elsewhere. */
   --font-display: "DM Serif Display", "DM Serif Display Fallback", "DM Sans", Georgia, serif;
   --font-sans: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* ---------- Type: fluid scale, 360px → 1600px viewport ---------- */
-  --step-hero: clamp(3.5rem, 2.339rem + 5.161vw, 7.5rem);       /* 56 → 120px */
-  --step-section: clamp(2.25rem, 1.597rem + 2.903vw, 4.5rem);   /* 36 → 72px */
+  --step-hero: clamp(3.25rem, 1.8rem + 6.4vw, 8.5rem);          /* 52 → 136px */
+  --step-section: clamp(2.375rem, 1.5rem + 3.9vw, 5.5rem);      /* 38 → 88px */
   --step-number: clamp(4rem, 2.258rem + 7.742vw, 10rem);        /* 64 → 160px, infographic numbers */
   --step-h3: clamp(1.5rem, 1.282rem + 0.968vw, 2.25rem);        /* 24 → 36px */
   --step-lead: clamp(1.25rem, 1.141rem + 0.484vw, 1.625rem);    /* 20 → 26px */
@@ -49,10 +69,10 @@
   --step-small: clamp(0.875rem, 0.857rem + 0.081vw, 0.9375rem); /* 14 → 15px */
   --step-eyebrow: clamp(0.75rem, 0.732rem + 0.081vw, 0.8125rem); /* 12 → 13px */
 
-  --leading-tight: 1.05;     /* hero */
-  --leading-heading: 1.12;
+  --leading-tight: 0.98;     /* hero */
+  --leading-heading: 1.04;
   --leading-body: 1.55;
-  --tracking-display: -0.01em;
+  --tracking-display: -0.022em;
   --tracking-eyebrow: 0.22em; /* DESIGN.md: 0.18–0.3em */
   --weight-regular: 400;
   --weight-medium: 500;
@@ -78,6 +98,7 @@
 
   /* ---------- Shape ---------- */
   --radius: 8px;
+  --radius-lg: 20px;   /* big colour fields and feature panels */
   --radius-pill: 999px;
   --border-hairline: 1px solid var(--color-border);
   --border-pill: 2px solid var(--color-accent);
@@ -104,5 +125,5 @@
   --z-skip: 200;
 
   /* ---------- Texture ---------- */
-  --grain-opacity: 0.035;
+  --grain-opacity: 0.05;
 }

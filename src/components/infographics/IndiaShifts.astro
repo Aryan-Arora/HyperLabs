@@ -11,7 +11,7 @@ const stats = data.stats.filter((s) => s.featured);
 const { section } = data;
 ---
 
-<section class="section india" aria-labelledby="india-title">
+<section class="section india on-maroon" aria-labelledby="india-title">
   <div class="container">
     <SectionHeading id="india-title" eyebrow={section.eyebrow} heading={section.heading} twist={section.headingTwist} intro={section.intro} />
   </div>
@@ -68,6 +68,7 @@ const { section } = data;
 
 <style>
   .india__scroller {
+    position: relative;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -86,7 +87,7 @@ const { section } = data;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: min(84vw, 22rem);
-    gap: var(--space-4);
+    gap: var(--space-6) var(--space-7);
     padding-bottom: var(--space-2);
     list-style: none;
   }

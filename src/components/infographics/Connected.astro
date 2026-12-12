@@ -55,7 +55,7 @@ const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rot
         </figcaption>
       </figure>
 
-      <figure class="compare__panel compare__panel--together on-maroon" data-reveal>
+      <figure class="compare__panel compare__panel--together on-indigo" data-reveal>
         <div class="compare__diagram" aria-hidden="true">
           <svg viewBox="0 0 300 220" focusable="false">
             <path class="compare__link" pathLength="1" d={`M${t0.x} ${t0.y} L${t1.x} ${t1.y} L${t2.x} ${t2.y} Z`} />
@@ -66,7 +66,7 @@ const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rot
           </svg>
           <span class="compare__centre" style={`left: ${(centre.x / 300) * 100}%; top: ${(centre.y / 220) * 100}%`}>{c.together.centre}</span>
           {c.together.nodes.map((label, i) => (
-            <span class="compare__node compare__node--move" style={`left: ${togetherPos[i]!.x}%; top: ${togetherPos[i]!.y}%; --from: ${scatter[i]}`}>{label}</span>
+            <span class="compare__node compare__node--move" data-ink={label.toLowerCase()} style={`left: ${togetherPos[i]!.x}%; top: ${togetherPos[i]!.y}%; --from: ${scatter[i]}`}>{label}</span>
           ))}
         </div>
         <figcaption class="compare__caption">
@@ -129,7 +129,8 @@ const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rot
 
   .compare__panel--together .compare__link,
   .compare__panel--together .compare__spoke {
-    stroke: var(--blush);
+    stroke: var(--marigold);
+    stroke-width: 1.5;
   }
 
   .compare__spoke {
@@ -155,7 +156,15 @@ const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rot
   }
 
   .compare__panel--together .compare__node {
-    border-color: var(--blush);
+    border: 0;
+    background-color: var(--hue);
+    color: var(--hue-on);
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+
+  /* Tech's own ink would vanish on the indigo field: give it a cream ring. */
+  .compare__panel--together .compare__node[data-ink='tech'] {
+    box-shadow: 0 0 0 1.5px var(--cream), 0 0 0 4px var(--color-bg);
   }
 
   .compare__centre {
@@ -163,10 +172,10 @@ const scatter = ['translate(-22%, 30%) rotate(-6deg)', 'translate(40%, -60%) rot
     padding: 0;
     border: 0;
     background: none;
-    font-size: var(--step-eyebrow);
-    letter-spacing: var(--tracking-eyebrow);
-    text-transform: uppercase;
-    color: var(--blush);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-body);
+    color: var(--marigold);
   }
 
   .compare__caption {

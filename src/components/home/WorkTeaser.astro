@@ -12,13 +12,13 @@ const { work: copy } = home;
 
 {
   work.length > 0 && (
-    <section class="section on-cream-2" aria-labelledby="work-teaser-title">
+    <section class="section" aria-labelledby="work-teaser-title">
       <div class="container">
         <SectionHeading id="work-teaser-title" eyebrow={copy.eyebrow} heading={copy.heading} />
         <ul class:list={['work-teaser', { 'is-single': work.length === 1 }]} role="list" data-reveal-stagger>
-          {work.map((entry) => (
+          {work.map((entry, i) => (
             <li>
-              <WorkCard entry={entry} layout={work.length === 1 ? 'feature' : 'card'} />
+              <WorkCard entry={entry} layout={work.length === 1 ? 'feature' : 'card'} ink={['technology', 'marketing', 'creative'][i % 3]} />
             </li>
           ))}
         </ul>

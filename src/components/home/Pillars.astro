@@ -10,7 +10,7 @@ const nameById = new Map(services.map((s) => [s.id, s.data.name]));
 const { pillars: copy } = home;
 ---
 
-<section class="section on-cream-2" aria-labelledby="pillars-title">
+<section class="section pillars" aria-labelledby="pillars-title">
   <div class="container">
     <SectionHeading id="pillars-title" eyebrow={copy.eyebrow} heading={copy.heading} twist={copy.headingTwist} intro={copy.intro} />
     <ul class="pillars-grid" role="list" data-reveal-stagger>
@@ -37,7 +37,7 @@ const { pillars: copy } = home;
 <style>
   .pillars-grid {
     display: grid;
-    gap: var(--space-5);
+    gap: var(--space-4);
     padding: 0;
     list-style: none;
   }

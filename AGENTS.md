@@ -31,7 +31,7 @@ The marketing website and portfolio for HyprLabs, a premium Marketing · Strateg
 
 ```
 src/
-  components/      Logo, Orbit, Button, SectionHeading, CtaBand, SiteHeader, SiteFooter, MobileMenu, ContactForm
+  components/      Logo, Orbit, InkShape, MiniRoom, Button, SectionHeading, CtaBand, SiteHeader, SiteFooter, MobileMenu, ContactForm
     home/          Hero, HeroRoom, Marquee, Positioning, Pillars, BriefBuilder, WorkTeaser
     infographics/  Journey, Connected, IndiaShifts, StrategyOrbits, HowWeWork
     cards/         PillarCard, ServiceCard, StatCard, WorkCard
@@ -151,6 +151,7 @@ If you rename or remove something other code may use (a component, a token, a co
 
 Learned while building the first version. They will save you an hour each.
 
+- **Colour means a discipline.** Put `data-ink="strategy|creative|marketing|technology"` on an element and use `var(--hue)` and `var(--hue-on)` inside it; use the `.on-*` field classes for whole sections. Marigold is never text on cream. See DESIGN.md section 3.
 - **Copy lives in JSON.** Page copy is in `src/data/*.json`; services and pillars in `src/content/`. Components should read copy, not contain it.
 - **Unfilled values** are written `{{TODO: …}}`. Use `isPlaceholder()` from `src/lib/placeholder.ts` to hide them in production and show them as dashed chips in `npm run dev`.
 - **Never import `site.json` (or any JSON holding `{{TODO}}` values) inside a client-side `<script>`.** It bundles the whole file into the page's JavaScript. Pass what the script needs through `data-` attributes instead.

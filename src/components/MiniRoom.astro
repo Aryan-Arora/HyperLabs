@@ -1,0 +1,100 @@
+---
+/*
+  The hero's room, small and still: an arch of cream paper with the three inks overprinted inside, like
+  a print pinned to a colour field.
+  Used as the closing image on colour fields (CTA band, 404, contact). Decorative.
+  `drift` lets the inks sway very slowly; off under reduced motion.
+*/
+interface Props {
+  class?: string;
+  drift?: boolean;
+  /** Arch outline colour; defaults to the field's heading colour. */
+  line?: string;
+}
+
+const { class: className, drift = false, line = 'var(--color-heading)' } = Astro.props;
+---
+
+<div class:list={['mini-room', { 'mini-room--drift': drift }, className]} style={`--line: ${line}`} aria-hidden="true">
+  <span class="mini-room__arch"></span>
+  <span class="mini-room__ink mini-room__ink--seal" data-ink="creative"></span>
+  <span class="mini-room__ink mini-room__ink--capsule" data-ink="marketing"></span>
+  <span class="mini-room__ink mini-room__ink--block" data-ink="technology"></span>
+</div>
+
+<style>
+  .mini-room {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    isolation: isolate;
+  }
+
+  .mini-room__arch {
+    position: absolute;
+    inset: 3% 10% 0;
+    border: 3px solid var(--line);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    background-color: var(--paper);
+  }
+
+  .mini-room__ink {
+    position: absolute;
+    background-color: var(--hue);
+    mix-blend-mode: multiply;
+  }
+
+  .mini-room__ink--seal {
+    left: 16%;
+    top: 22%;
+    width: 48%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--maroon) 26%, transparent) 0.9px, transparent 1.5px);
+    background-size: 7px 7px;
+  }
+
+  .mini-room__ink--capsule {
+    left: 34%;
+    top: 48%;
+    width: 58%;
+    height: 22%;
+    border-radius: 999px;
+    rotate: -32deg;
+  }
+
+  .mini-room__ink--block {
+    left: 24%;
+    top: 58%;
+    width: 36%;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    rotate: 8deg;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--cream) 24%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--cream) 24%, transparent) 1px, transparent 1px);
+    background-size: 12.5% 12.5%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mini-room--drift .mini-room__ink {
+      animation: sway 14s ease-in-out infinite alternate;
+    }
+
+    .mini-room--drift .mini-room__ink--capsule {
+      animation-duration: 17s;
+      animation-direction: alternate-reverse;
+    }
+
+    .mini-room--drift .mini-room__ink--block {
+      animation-duration: 19s;
+    }
+  }
+
+  @keyframes sway {
+    to {
+      translate: 4% -3%;
+    }
+  }
+</style>

@@ -1,7 +1,8 @@
 ---
 /*
-  Services: intro, pillar navigation (sticky on desktop), launched services grouped by pillar,
-  the How we work timeline, FAQ and the CTA band. Only services with launch: true appear;
+  Services: the intro with the four disciplines as ink swatches you can jump to, then one band per
+  discipline (its ink panel stays in view beside the detail on desktop), the How we work timeline, FAQ
+  and the CTA band. Only services with launch: true appear;
   a pillar with none shows an honest "being finalised" state with example work instead.
 */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -12,6 +13,7 @@ import ServiceCard from '@/components/cards/ServiceCard.astro';
 import HowWeWork from '@/components/infographics/HowWeWork.astro';
 import Faq from '@/components/services/Faq.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import InkShape from '@/components/InkShape.astro';
 
 const groups = await getServicesByPillar();
 const allServices = await getServices({ all: true });
@@ -22,59 +24,61 @@ const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
   <section class="section services-intro" aria-labelledby="services-title">
     <div class="container">
       <SectionHeading id="services-title" level="h1" eyebrow={page.intro.eyebrow} heading={page.intro.heading} twist={page.intro.headingTwist} intro={page.intro.body} />
+      <nav class="swatches" aria-label={page.navLabel}>
+        <ul role="list" data-reveal-stagger>
+          {
+            groups.map(({ pillar }) => (
+              <li data-ink={pillar.id}>
+                <a href={`#${pillar.id}`} class="swatch">
+                  <InkShape ink={pillar.id} size="3.5rem" class="swatch__shape" />
+                  <span class="swatch__name">{pillar.data.name}</span>
+                  <span class="swatch__promise">{pillar.data.promise}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
     </div>
   </section>
 
-  <div class="container services-layout">
-    <nav class="pillar-nav" aria-label={page.navLabel}>
-      <p class="eyebrow pillar-nav__label">{page.navLabel}</p>
-      <ol class="pillar-nav__list" role="list">
-        {
-          groups.map(({ pillar }) => (
-            <li>
-              <a href={`#${pillar.id}`} class:list={{ 'is-highlight': pillar.data.highlight }}>
-                <span class="pillar-nav__num" aria-hidden="true">{String(pillar.data.order).padStart(2, '0')}</span>
-                {pillar.data.name}
-              </a>
-            </li>
-          ))
-        }
-      </ol>
-    </nav>
-
-    <div class="services-groups">
-      {
-        groups.map(({ pillar, services }) => (
-          <section id={pillar.id} class="pillar-group" aria-labelledby={`${pillar.id}-title`}>
-            <header class="pillar-group__head" data-reveal>
-              <p class="pillar-group__num" aria-hidden="true">{String(pillar.data.order).padStart(2, '0')}</p>
+  <div class="services-groups">
+    {
+      groups.map(({ pillar, services }) => (
+        <section id={pillar.id} class="pillar-group" data-ink={pillar.id} aria-labelledby={`${pillar.id}-title`}>
+          <div class="container pillar-group__inner">
+            <header class="pillar-group__panel">
+              <InkShape ink={pillar.id} size="clamp(9rem, 6rem + 10vw, 16rem)" class="pillar-group__shape" />
               <h2 id={`${pillar.id}-title`}>{pillar.data.name}</h2>
-              <p class="lead pillar-group__intro">{pillar.data.intro}</p>
+              <p class="pillar-group__promise">{pillar.data.promise}</p>
             </header>
 
-            {services.length > 0 ? (
-              <ul class="service-grid" role="list" data-reveal-stagger>
-                {services.map((s) => (
-                  <li>
-                    <ServiceCard name={s.data.name} summary={s.data.summary} pillarName={pillar.data.name} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div class="pillar-empty" data-reveal>
-                <p class="pillar-empty__lead">{page.empty.lead}</p>
-                <p>{page.empty.body}</p>
-                <ul class="pillar-empty__pills" role="list">
-                  {pillar.data.featured.map((ref) => (
-                    <li>{nameById.get(ref.id) ?? ref.id}</li>
+            <div class="pillar-group__body">
+              <p class="lead pillar-group__intro" data-reveal>{pillar.data.intro}</p>
+              {services.length > 0 ? (
+                <ul class="service-grid" role="list" data-reveal-stagger>
+                  {services.map((s) => (
+                    <li>
+                      <ServiceCard name={s.data.name} summary={s.data.summary} pillarName={pillar.data.name} />
+                    </li>
                   ))}
                 </ul>
-              </div>
-            )}
-          </section>
-        ))
-      }
-    </div>
+              ) : (
+                <div class="pillar-empty" data-reveal>
+                  <p class="pillar-empty__lead">{page.empty.lead}</p>
+                  <p>{page.empty.body}</p>
+                  <ul class="pillar-empty__pills" role="list">
+                    {pillar.data.featured.map((ref) => (
+                      <li>{nameById.get(ref.id) ?? ref.id}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
   </div>
 
   <HowWeWork tone="cream-2" />
@@ -84,79 +88,146 @@ const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
 
 <style>
   .services-intro {
-    padding-bottom: var(--space-6);
-  }
-
-  .services-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr); /* lets the chip row scroll instead of widening the page */
-    gap: var(--space-7);
     padding-bottom: var(--space-section);
   }
 
-  /* Mobile: a horizontal row of pillar links. */
-  .pillar-nav__label {
-    margin-bottom: var(--space-3);
-  }
-
-  .pillar-nav__list {
-    display: flex;
-    gap: var(--space-2);
-    overflow-x: auto;
-    padding: 0 0 var(--space-2);
-    list-style: none;
-    scrollbar-width: none;
-  }
-
-  .pillar-nav__list a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5em;
-    padding: 0.45em 1em;
-    border: var(--border-hairline);
-    border-radius: var(--radius-pill);
-    font-size: var(--step-small);
-    font-weight: var(--weight-medium);
-    color: var(--color-heading);
-    text-decoration: none;
-    white-space: nowrap;
-    transition: border-color var(--dur-fast) var(--ease-out);
-  }
-
-  .pillar-nav__list a:hover {
-    border-color: var(--color-accent);
-  }
-
-  .pillar-nav__num {
-    font-size: var(--step-eyebrow);
-    color: var(--color-accent-text);
-  }
-
-  .services-groups {
-    display: grid;
-    gap: var(--space-9);
-  }
-
-  .pillar-group {
-    scroll-margin-top: 6rem;
-  }
-
-  .pillar-group__head {
+  /* The four disciplines as a row of ink swatches, like a printer's colour card. */
+  .swatches ul {
     display: grid;
     gap: var(--space-3);
-    margin-bottom: var(--space-6);
-    padding-top: var(--space-5);
-    border-top: var(--border-hairline);
+    padding: 0;
+    list-style: none;
   }
 
-  .pillar-group__num {
+  .swatch {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    height: 100%;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--hue);
+    color: var(--hue-on);
+    text-decoration: none;
+    transition: translate var(--dur-base) var(--ease-out);
+  }
+
+  .swatch:hover {
+    translate: 0 -4px;
+  }
+
+  .swatch :global(.swatch__shape) {
+    --shape-fill: color-mix(in srgb, var(--hue) 55%, var(--cream));
+    grid-row: span 2;
+  }
+
+  .swatches [data-ink='strategy'] .swatch :global(.swatch__shape) {
+    --shape-fill: var(--rani);
+  }
+
+  .swatch__name {
     font-family: var(--font-display);
     font-size: var(--step-h3);
-    color: var(--color-accent-text);
+    line-height: 1;
+  }
+
+  .swatch__promise {
+    font-size: var(--step-small);
+    line-height: 1.4;
+  }
+
+  @media (min-width: 44rem) {
+    .swatches ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .swatches ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .swatch {
+      grid-template-columns: 1fr;
+      align-content: start;
+      min-height: 15rem;
+    }
+
+    .swatch :global(.swatch__shape) {
+      grid-row: auto;
+      margin-bottom: var(--space-5);
+    }
+  }
+
+  /* One band per discipline. */
+  .pillar-group {
+    scroll-margin-top: 5rem;
+    padding-block: var(--space-section);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .pillar-group:nth-child(even) {
+    background-color: var(--paper-2);
+  }
+
+  .pillar-group__inner {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .pillar-group__panel {
+    position: relative;
+    display: grid;
+    align-content: end;
+    gap: var(--space-3);
+    min-height: 22rem;
+    overflow: hidden;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background-color: var(--hue);
+    color: var(--hue-on);
+    isolation: isolate;
+  }
+
+  .pillar-group__panel :global(.pillar-group__shape) {
+    --shape-fill: color-mix(in srgb, var(--hue) 55%, var(--cream));
+    position: absolute;
+    top: -1.5rem;
+    right: -1.5rem;
+    z-index: -1;
+  }
+
+  .pillar-group[data-ink='strategy'] .pillar-group__panel :global(.pillar-group__shape) {
+    --shape-fill: var(--rani);
+  }
+
+  .pillar-group[data-ink='creative'] .pillar-group__panel :global(.pillar-group__shape) {
+    --shape-fill: color-mix(in srgb, var(--hue) 50%, var(--rani));
+  }
+
+  .pillar-group__panel h2 {
+    color: var(--hue-on);
+    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+    line-height: 0.98;
+  }
+
+  .pillar-group__promise {
+    max-width: 30ch;
+    font-size: var(--step-lead);
+    line-height: 1.35;
+  }
+
+  .pillar-group__body {
+    display: grid;
+    gap: var(--space-6);
   }
 
   .pillar-group__intro {
-    max-width: 46ch;
+    max-width: 40ch;
+    color: var(--color-heading);
   }
 
   .service-grid {
@@ -169,16 +240,16 @@ const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
   .pillar-empty {
     display: grid;
     gap: var(--space-3);
-    max-width: 46rem;
     padding: var(--space-6);
-    border: 1px dashed var(--color-accent);
-    border-radius: var(--radius);
+    border-left: 4px solid var(--hue);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background-color: color-mix(in srgb, var(--hue-soft) 55%, var(--paper));
   }
 
   .pillar-empty__lead {
     font-family: var(--font-display);
     font-size: var(--step-h3);
-    line-height: 1.2;
+    line-height: 1.15;
     color: var(--color-heading);
   }
 
@@ -192,10 +263,12 @@ const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
   }
 
   .pillar-empty__pills li {
-    padding: 0.2em 0.8em;
-    border: var(--border-pill);
+    padding: 0.3em 0.9em;
     border-radius: var(--radius-pill);
+    background-color: var(--paper);
+    box-shadow: inset 0 0 0 1.5px var(--hue);
     font-size: var(--step-small);
+    font-weight: var(--weight-medium);
     color: var(--color-heading);
   }
 
@@ -205,43 +278,21 @@ const nameById = new Map(allServices.map((s) => [s.id, s.data.name]));
     }
   }
 
-  /* Desktop: the pillar nav becomes a sticky sidebar. */
+  /* Desktop: the ink panel holds its place while the detail scrolls beside it. */
   @media (min-width: 64rem) {
-    .services-layout {
-      grid-template-columns: 14rem minmax(0, 1fr);
+    .pillar-group__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: var(--space-8);
     }
 
-    .pillar-nav {
+    .pillar-group__panel {
       position: sticky;
       top: 6.5rem;
-      align-self: start;
+      min-height: 28rem;
     }
 
-    .pillar-nav__list {
-      flex-direction: column;
-      overflow: visible;
-      gap: 0;
-      border-top: var(--border-hairline);
-    }
-
-    .pillar-nav__list a {
-      display: flex;
-      padding: var(--space-3) 0;
-      border: 0;
-      border-bottom: var(--border-hairline);
-      border-radius: 0;
-      font-size: var(--step-body);
-    }
-
-    .pillar-nav__list a.is-highlight {
-      font-style: italic;
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .service-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .pillar-group__body {
+      padding-top: var(--space-6);
     }
   }
 </style>

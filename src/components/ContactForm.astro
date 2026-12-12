@@ -63,7 +63,7 @@ const messages = JSON.stringify({
       <div class="needs__options">
         {
           pillars.map((p) => (
-            <label class="check">
+            <label class="check" data-ink={p.id}>
               <input type="checkbox" name="needs" value={p.data.name} />
               <span>{p.data.name}</span>
             </label>
@@ -118,11 +118,28 @@ const messages = JSON.stringify({
 </script>
 
 <style>
+  /* The form is printed like the Brief Builder's sketch: cream sheet, four-ink colour bar, maroon offset. */
   .contact-form-wrap {
+    position: relative;
     padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
-    border: var(--border-hairline);
-    border-radius: var(--radius);
-    background-color: var(--cream-2);
+    padding-top: calc(clamp(1.5rem, 1rem + 2.5vw, 3rem) + 1rem);
+    border-radius: var(--radius-lg);
+    background-color: var(--paper);
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      0.75rem 0.75rem 0 var(--maroon);
+  }
+
+  .contact-form-wrap::before {
+    content: '';
+    position: absolute;
+    top: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    left: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    right: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+    height: 8px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--maroon) 0 24.5%, transparent 24.5% 25.5%, var(--marigold) 25.5% 49.5%, transparent 49.5% 50.5%, var(--rani) 50.5% 74.5%, transparent 74.5% 75.5%, var(--indigo) 75.5%);
+    translate: 0 -1.5rem;
   }
 
   .contact-form {
@@ -250,13 +267,13 @@ const messages = JSON.stringify({
     width: 1rem;
     height: 1rem;
     margin: 0;
-    accent-color: var(--maroon);
+    accent-color: var(--hue-on, var(--maroon));
   }
 
   .check:has(input:checked) {
-    border-color: var(--maroon);
-    background-color: var(--maroon);
-    color: var(--cream);
+    border-color: var(--hue, var(--maroon));
+    background-color: var(--hue, var(--maroon));
+    color: var(--hue-on, var(--cream));
   }
 
   .check:has(input:focus-visible) {

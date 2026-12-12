@@ -2,8 +2,9 @@
 /*
   The manifesto: the founders' philosophy set large, filling with ink word by word as it scrolls through
   the viewport (CSS scroll-driven animation; each word gets its own slice of the scroll range).
-  Unlit words are a 58% maroon mix, still above the 3:1 contrast needed for large text, so it is readable
-  at every point. Browsers without scroll-driven animations, and reduced motion, show it fully inked.
+  Set on the indigo field (the tech ink, ruled into a faint grid) with a marigold sun rising behind it:
+  the technology backbone and the creative soul. Unlit words are a 55% cream mix, above the 3:1 needed
+  for large text. Browsers without scroll-driven animations, and reduced motion, show it fully lit.
 */
 import home from '@/data/home.json';
 
@@ -20,7 +21,8 @@ const range = (i: number) => {
 };
 ---
 
-<section class="section positioning" aria-labelledby="positioning-title">
+<section class="section positioning on-indigo" aria-labelledby="positioning-title">
+  <div class="positioning__sun" aria-hidden="true"></div>
   <div class="container positioning__grid">
     <p class="eyebrow" data-reveal>{p.eyebrow}</p>
     <div class="positioning__body">
@@ -41,7 +43,31 @@ const range = (i: number) => {
 </section>
 
 <style>
+  .positioning {
+    position: relative;
+    overflow: hidden;
+    padding-block: calc(var(--space-section) * 1.25);
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--cream) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--cream) 7%, transparent) 1px, transparent 1px);
+    background-size: 4rem 4rem;
+    background-position: center top;
+  }
+
+  .positioning__sun {
+    position: absolute;
+    right: -12vw;
+    bottom: -26vw;
+    width: 52vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--marigold);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--rani) 45%, transparent) 1.2px, transparent 1.8px);
+    background-size: 10px 10px;
+  }
+
   .positioning__grid {
+    position: relative;
     display: grid;
     gap: var(--space-5);
   }
@@ -52,18 +78,25 @@ const range = (i: number) => {
   }
 
   .positioning__statement {
-    font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
-    line-height: 1.04;
-    max-width: 17ch;
+    font-size: clamp(2.6rem, 1.3rem + 5vw, 6.25rem);
+    line-height: 1;
+    max-width: 16ch;
+  }
+
+  .ink {
+    color: var(--cream);
   }
 
   .ink--twist {
     font-style: italic;
-    color: var(--color-accent-text);
+    color: var(--marigold);
   }
 
   .positioning__text {
-    max-width: 52ch;
+    max-width: 46ch;
+    padding: var(--space-5) var(--space-6);
+    border-left: 3px solid var(--marigold);
+    background-color: color-mix(in srgb, var(--indigo) 88%, var(--plum));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -85,19 +118,19 @@ const range = (i: number) => {
 
   @keyframes ink-fill {
     from {
-      color: color-mix(in srgb, var(--maroon) 58%, var(--cream));
+      color: color-mix(in srgb, var(--cream) 55%, var(--indigo));
     }
     to {
-      color: var(--maroon);
+      color: var(--cream);
     }
   }
 
   @keyframes ink-fill-twist {
     from {
-      color: color-mix(in srgb, var(--maroon) 58%, var(--cream));
+      color: color-mix(in srgb, var(--cream) 55%, var(--indigo));
     }
     to {
-      color: var(--terracotta-ink);
+      color: var(--marigold);
     }
   }
 

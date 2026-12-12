@@ -1,12 +1,13 @@
 ---
 /*
-  "The room": the hero's interactive orbit. Brand, Marketing and Tech start scattered, fly in and settle
-  into orbit around a maroon Strategy core: the headline's "finally in the same room", acted out.
-  - Each planet follows a tilted ellipse with faked depth (smaller and fainter behind the core).
-  - The whole system leans gently toward the pointer.
-  - Hovering a planet (or its word in the headline, via data-word) lights both up and pauses that planet.
-  - Pauses off-screen and in background tabs. Under reduced motion it is a still composition.
-  Decorative: the headline carries the meaning, so the room is aria-hidden.
+  "The room": the hero's one big moment. Strategy is the room itself, a maroon arch. Brand, Marketing and
+  Tech are three inks (marigold, rani, indigo) that slide in from outside and come to rest overlapping
+  inside it. They are printed with mix-blend-mode: multiply, so wherever two disciplines meet a new colour
+  appears: the headline's "finally in the same room", acted out in ink.
+  - CSS runs the entrance, so it never waits on JavaScript.
+  - The script adds a gentle parallax toward the pointer and links each shape to its word in the headline
+    (data-word): hovering either lifts that ink and lets the others recede.
+  - Under reduced motion it is a still composition. Decorative: the headline carries the meaning.
 */
 interface Planet {
   id: string;
@@ -19,154 +20,87 @@ interface Props {
 }
 
 const { planets, core } = Astro.props;
-// Orbits in a 600 x 600 box: radius x, radius y, tilt in degrees, seconds per revolution, starting phase.
-const orbits = [
-  { rx: 255, ry: 98, tilt: -18, period: 46, phase: 0.15 },
-  { rx: 220, ry: 116, tilt: 24, period: 58, phase: 0.55 },
-  { rx: 282, ry: 76, tilt: 6, period: 70, phase: 0.85 },
-];
+const shapes = ['circle', 'capsule', 'grid'] as const;
+const depths = [18, -24, 12];
 ---
 
-<div class="room" data-room aria-hidden="true" data-orbits={JSON.stringify(orbits)}>
-  <div class="room__stage" data-room-stage>
-    <svg class="room__lines" viewBox="0 0 600 600" focusable="false">
-      <circle class="room__ring" cx="300" cy="300" r="190" />
-      <circle class="room__ring room__ring--inner" cx="300" cy="300" r="118" />
-      {orbits.map((o, i) => (
-        <ellipse class="room__orbit" data-orbit-line={planets[i]?.id} cx="300" cy="300" rx={o.rx} ry={o.ry} transform={`rotate(${o.tilt} 300 300)`} />
-      ))}
-    </svg>
-    <div class="room__core">
-      <span class="room__core-dot"></span>
-      <span class="room__core-label">{core}</span>
-    </div>
+<div class="room" data-room aria-hidden="true">
+  <div class="room__arch">
+    <span class="room__keystone">{core}</span>
+  </div>
+  <div class="room__inks">
     {
-      planets.map((p) => (
-        <span class="room__planet" data-planet={p.id}>
-          <span class="room__planet-dot" />
-          <span class="room__planet-label">{p.label}</span>
-        </span>
+      planets.map((p, i) => (
+        <div class:list={['room__layer', `room__layer--${i + 1}`]} data-depth={depths[i]}>
+          <div class:list={['room__ink', `room__ink--${shapes[i]}`]} data-ink={p.id} data-planet={p.id} />
+        </div>
       ))
     }
   </div>
+  <div class="room__labels">
+    {
+      planets.map((p, i) => (
+        <div class:list={['room__layer', `room__layer--${i + 1}`]} data-depth={depths[i]}>
+          <span class:list={['room__label', `room__label--${shapes[i]}`]} data-ink={p.id}>
+            <span class="room__label-dot" />
+            {p.label}
+          </span>
+        </div>
+      ))
+    }
+  </div>
+  {
+    ['start', 'end'].map((side) => (
+      <svg class:list={['room__reg', `room__reg--${side}`]} viewBox="0 0 24 24" focusable="false">
+        <circle cx="12" cy="12" r="5" />
+        <path d="M0 12 H24 M12 0 V24" />
+      </svg>
+    ))
+  }
 </div>
 
 <script>
-  type Orbit = { rx: number; ry: number; tilt: number; period: number; phase: number };
-
   const room = document.querySelector<HTMLElement>('[data-room]');
-  const stage = room?.querySelector<HTMLElement>('[data-room-stage]');
-  if (room && stage) {
-    const orbits = JSON.parse(room.dataset['orbits'] ?? '[]') as Orbit[];
-    const planets = Array.from(room.querySelectorAll<HTMLElement>('[data-planet]'));
+  if (room) {
+    const inks = Array.from(room.querySelectorAll<HTMLElement>('[data-planet]'));
+    const layers = Array.from(room.querySelectorAll<HTMLElement>('[data-depth]'));
     const words = Array.from(document.querySelectorAll<HTMLElement>('[data-word]'));
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Where each planet starts before flying in: scattered well outside its orbit.
-    const scatter = [
-      { x: -180, y: 40 },
-      { x: 720, y: -60 },
-      { x: 520, y: 700 },
-    ];
-    const ENTRY_MS = 1600;
-    const paused = new Set<string>();
-    const angles = orbits.map((o) => o.phase * Math.PI * 2);
-    let size = stage.clientWidth;
-    let last = performance.now();
-    let start = last;
-    let running = false;
-    let frame = 0;
-    let tilt = { x: 0, y: 0 };
-    let target = { x: 0, y: 0 };
-
-    const place = (now: number) => {
-      const dt = Math.min(now - last, 64) / 1000;
-      last = now;
-      const entry = reduce ? 1 : Math.min((now - start) / ENTRY_MS, 1);
-      const ease = 1 - Math.pow(1 - entry, 3);
-      const k = size / 600;
-
-      planets.forEach((el, i) => {
-        const o = orbits[i];
-        if (!o) return;
-        const id = el.dataset['planet'] ?? '';
-        if (!reduce && !paused.has(id)) angles[i] = (angles[i] ?? 0) + ((Math.PI * 2) / o.period) * dt;
-        const a = angles[i] ?? 0;
-        const t = (o.tilt * Math.PI) / 180;
-        const ex = o.rx * Math.cos(a);
-        const ey = o.ry * Math.sin(a);
-        const ox = 300 + ex * Math.cos(t) - ey * Math.sin(t);
-        const oy = 300 + ex * Math.sin(t) + ey * Math.cos(t);
-        const s = scatter[i] ?? { x: 300, y: 300 };
-        const x = s.x + (ox - s.x) * ease;
-        const y = s.y + (oy - s.y) * ease;
-        // Depth: sin(a) > 0 is the near side of the orbit.
-        const depth = Math.sin(a);
-        const scale = 0.82 + 0.18 * (depth + 1) / 2 + (paused.has(id) ? 0.08 : 0);
-        el.style.transform = `translate(${(x * k).toFixed(1)}px, ${(y * k).toFixed(1)}px) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
-        el.style.opacity = String((0.55 + 0.45 * (depth + 1) / 2) * (0.3 + 0.7 * ease));
-        el.style.zIndex = depth > 0 ? '3' : '1';
-      });
-
-      tilt.x += (target.x - tilt.x) * 0.06;
-      tilt.y += (target.y - tilt.y) * 0.06;
-      stage.style.transform = `rotateX(${tilt.y.toFixed(2)}deg) rotateY(${tilt.x.toFixed(2)}deg)`;
-
-      if (running) frame = requestAnimationFrame(place);
-    };
-
-    const play = () => {
-      if (running || reduce) return;
-      running = true;
-      last = performance.now();
-      frame = requestAnimationFrame(place);
-    };
-    const stop = () => {
-      running = false;
-      cancelAnimationFrame(frame);
-    };
-
-    // Light a planet and its headline word together.
     const light = (id: string, on: boolean) => {
-      if (on) paused.add(id);
-      else paused.delete(id);
-      room.querySelector(`[data-planet="${id}"]`)?.classList.toggle('is-lit', on);
-      room.querySelector(`[data-orbit-line="${id}"]`)?.classList.toggle('is-lit', on);
-      words.forEach((w) => w.dataset['word'] === id && w.classList.toggle('is-lit', on));
-      if (reduce) place(performance.now());
+      room.classList.toggle('has-lit', on);
+      inks.forEach((el) => el.classList.toggle('is-lit', on && el.dataset['planet'] === id));
+      words.forEach((w) => w.classList.toggle('is-lit', on && w.dataset['word'] === id));
     };
-    planets.forEach((el) => {
-      const id = el.dataset['planet'] ?? '';
+    [...inks, ...words].forEach((el) => {
+      const id = el.dataset['planet'] ?? el.dataset['word'] ?? '';
       el.addEventListener('pointerenter', () => light(id, true));
       el.addEventListener('pointerleave', () => light(id, false));
     });
-    words.forEach((w) => {
-      const id = w.dataset['word'] ?? '';
-      w.addEventListener('pointerenter', () => light(id, true));
-      w.addEventListener('pointerleave', () => light(id, false));
-    });
 
     if (finePointer && !reduce) {
+      let frame = 0;
+      const cur = { x: 0, y: 0 };
+      let target = { x: 0, y: 0 };
+      const tick = () => {
+        cur.x += (target.x - cur.x) * 0.08;
+        cur.y += (target.y - cur.y) * 0.08;
+        layers.forEach((l) => {
+          const d = Number(l.dataset['depth'] ?? 0);
+          l.style.transform = `translate3d(${(cur.x * d).toFixed(2)}px, ${(cur.y * d).toFixed(2)}px, 0)`;
+        });
+        frame = Math.abs(target.x - cur.x) + Math.abs(target.y - cur.y) > 0.001 ? requestAnimationFrame(tick) : 0;
+      };
       window.addEventListener(
         'pointermove',
         (e) => {
-          target = { x: (e.clientX / window.innerWidth - 0.5) * 14, y: -(e.clientY / window.innerHeight - 0.5) * 10 };
+          target = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
+          if (!frame) frame = requestAnimationFrame(tick);
         },
         { passive: true },
       );
     }
-
-    new ResizeObserver(() => {
-      size = stage.clientWidth;
-      if (!running) place(performance.now());
-    }).observe(stage);
-
-    new IntersectionObserver(([entry]) => (entry?.isIntersecting ? play() : stop())).observe(room);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : play()));
-
-    start = performance.now();
-    place(start);
   }
 </script>
 
@@ -174,115 +108,199 @@ const orbits = [
   .room {
     position: relative;
     width: 100%;
-    aspect-ratio: 1;
-    perspective: 1200px;
+    aspect-ratio: 5 / 6;
   }
 
-  .room__stage {
+  /* Strategy: the room. A maroon arch, the shape Indian doorways and windows frame a view with. */
+  .room__arch {
+    position: absolute;
+    inset: 3% 10% 3% 10%;
+    border: clamp(2px, 0.3vw, 3.5px) solid var(--maroon);
+    border-radius: 999px 999px 0 0;
+    background-color: var(--paper-2);
+  }
+
+  .room__keystone {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    translate: -50% -50%;
+    padding: 0.25em 1em 0.3em;
+    border-radius: var(--radius-pill);
+    background-color: var(--maroon);
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 0.85rem + 0.7vw, 1.5rem);
+    white-space: nowrap;
+  }
+
+  /* Inks share one stacking context so they multiply with each other and the arch, not the labels. */
+  .room__inks,
+  .room__labels {
     position: absolute;
     inset: 0;
-    transform-style: preserve-3d;
+  }
+
+  .room__layer {
+    position: absolute;
     will-change: transform;
   }
 
-  .room__lines {
+  /* Positions are % of the room so the composition scales as one piece. */
+  .room__layer--1 { left: 13%; top: 20%; width: 50%; aspect-ratio: 1; }
+  .room__layer--2 { left: 36%; top: 36%; width: 52%; aspect-ratio: 1; }
+  .room__layer--3 { left: 20%; top: 55%; width: 38%; aspect-ratio: 1; }
+
+  /* Each layer is its own stacking context (it moves), so the blend sits on the layer. */
+  .room__inks .room__layer {
+    mix-blend-mode: multiply;
+  }
+
+  .room__ink {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .room__ring {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-width: 1;
-    opacity: 0.45;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .room__ring--inner {
-    stroke-dasharray: 2 6;
-    opacity: 0.5;
-  }
-
-  .room__orbit {
-    fill: none;
-    stroke: var(--color-accent);
-    stroke-width: 1;
-    vector-effect: non-scaling-stroke;
-    transition:
-      stroke var(--dur-base) var(--ease-out),
-      stroke-width var(--dur-base) var(--ease-out);
-  }
-
-  .room__orbit.is-lit {
-    stroke: var(--maroon);
-    stroke-width: 1.75;
-  }
-
-  .room__core {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: 2;
-    display: grid;
-    justify-items: center;
-    gap: 0.6rem;
-    transform: translate(-50%, -0.55rem);
-  }
-
-  .room__core-dot {
-    width: 1.1rem;
-    height: 1.1rem;
-    border-radius: 50%;
-    background-color: var(--maroon);
-    box-shadow: 0 0 0 0.45rem color-mix(in srgb, var(--maroon) 12%, transparent);
-  }
-
-  .room__core-label {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
-    color: var(--color-heading);
-  }
-
-  .room__planet {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    padding: 0.45em 1em 0.45em 0.6em;
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-bg);
-    font-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.0625rem);
-    font-weight: var(--weight-medium);
-    color: var(--color-heading);
-    white-space: nowrap;
+    background-color: var(--hue);
     cursor: default;
     transition:
-      background-color var(--dur-fast) var(--ease-out),
-      color var(--dur-fast) var(--ease-out),
-      border-color var(--dur-fast) var(--ease-out);
+      opacity var(--dur-base) var(--ease-out),
+      scale var(--dur-base) var(--ease-out);
   }
 
-  .room__planet-dot {
-    width: 0.55em;
-    height: 0.55em;
+  /* Brand: a marigold seal with a printer's halftone. */
+  .room__ink--circle {
     border-radius: 50%;
-    background-color: var(--color-accent);
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--maroon) 26%, transparent) 0.9px, transparent 1.5px);
+    background-size: 7px 7px;
   }
 
-  .room__planet.is-lit {
-    background-color: var(--maroon);
-    border-color: var(--maroon);
-    color: var(--cream);
+  /* Marketing: a rani capsule, the shape of a tag, a chip, a speech bubble on its side. */
+  .room__ink--capsule {
+    inset: 22% -6%;
+    border-radius: 999px;
+    rotate: -32deg;
   }
 
-  .room__planet.is-lit .room__planet-dot {
-    background-color: var(--blush);
+  /* Tech: an indigo block ruled into a grid. */
+  .room__ink--grid {
+    border-radius: 6px;
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--cream) 24%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--cream) 24%, transparent) 1px, transparent 1px);
+    background-size: 12.5% 12.5%;
+    background-position: -1px -1px;
+    rotate: 8deg;
+  }
+
+  .room.has-lit .room__ink:not(.is-lit) {
+    opacity: 0.25;
+  }
+
+  .room__ink.is-lit {
+    scale: 1.05;
+  }
+
+  .room__labels {
+    pointer-events: none;
+  }
+
+  .room__label {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.35em 0.85em 0.35em 0.6em;
+    border-radius: var(--radius-pill);
+    background-color: var(--cream);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--maroon) 20%, transparent);
+    color: var(--maroon);
+    font-size: clamp(0.8125rem, 0.75rem + 0.25vw, 1rem);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+
+  .room__label-dot {
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background-color: var(--hue);
+  }
+
+  .room__label--circle { left: -8%; top: 8%; }
+  .room__label--capsule { right: -6%; top: 6%; }
+  .room__label--grid { left: -10%; bottom: 2%; }
+
+  /* Printer's registration marks at the foot of the room. */
+  .room__reg {
+    position: absolute;
+    bottom: 3%;
+    width: clamp(14px, 1.4vw, 20px);
+    translate: 0 50%;
+    fill: none;
+    stroke: var(--maroon);
+    stroke-width: 1.25;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .room__reg--start { left: 2%; }
+  .room__reg--end { right: 2%; }
+
+  /* The entrance: the arch rises, then each ink slides in from outside the room and lands overlapping. */
+  @media (prefers-reduced-motion: no-preference) {
+    .room__arch {
+      animation: arch-rise 1.1s var(--ease-out) 100ms both;
+    }
+
+    .room__keystone {
+      animation: fade 600ms var(--ease-out) 900ms both;
+    }
+
+    .room__inks .room__layer--1 { --from: -60% -45%; --delay: 450ms; }
+    .room__inks .room__layer--2 { --from: 75% -15%; --delay: 620ms; }
+    .room__inks .room__layer--3 { --from: -25% 85%; --delay: 790ms; }
+
+    .room__inks .room__layer {
+      animation: ink-enter 1.6s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both;
+    }
+
+    .room__label {
+      animation: fade 500ms var(--ease-out) 1.7s both;
+    }
+
+    .room__reg {
+      animation: fade 800ms var(--ease-out) 1.5s both;
+    }
+  }
+
+  @keyframes arch-rise {
+    from {
+      clip-path: inset(100% -10% 0 -10%);
+    }
+    to {
+      clip-path: inset(-10% -10% 0 -10%);
+    }
+  }
+
+  @keyframes ink-enter {
+    from {
+      translate: var(--from);
+      opacity: 0;
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .room__ink {
+      border: 2px solid CanvasText;
+    }
   }
 </style>

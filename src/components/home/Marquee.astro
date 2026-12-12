@@ -1,7 +1,7 @@
 ---
 /*
-  Full-bleed marquee band: the things we make, in big italic serif, drifting sideways on a slightly
-  tilted maroon band. Breaks the page's card rhythm right after the hero.
+  Two printed tapes crossing under the hero: a marigold one listing the things we make in big italic serif,
+  and an indigo one running the other way with the descriptor. They cross like two disciplines meeting.
   The list is real text once; the second copy that makes the loop seamless is aria-hidden.
   Pauses on hover; still under reduced motion.
 */
@@ -11,33 +11,58 @@ const { marquee } = home;
 ---
 
 <div class="marquee-wrap">
-<section class="marquee on-maroon" aria-label={marquee.label}>
-  <div class="marquee__track">
-    <ul class="marquee__list" role="list">
-      {marquee.items.map((item) => <li>{item}<span class="marquee__dot" aria-hidden="true" /></li>)}
-    </ul>
-    <ul class="marquee__list" role="list" aria-hidden="true">
-      {marquee.items.map((item) => <li>{item}<span class="marquee__dot" /></li>)}
-    </ul>
+  <section class="marquee marquee--make on-marigold" aria-label={marquee.label}>
+    <div class="marquee__track">
+      <ul class="marquee__list" role="list">
+        {marquee.items.map((item) => <li>{item}<span class="marquee__dot" aria-hidden="true" /></li>)}
+      </ul>
+      <ul class="marquee__list" role="list" aria-hidden="true">
+        {marquee.items.map((item) => <li>{item}<span class="marquee__dot" /></li>)}
+      </ul>
+    </div>
+  </section>
+  <div class="marquee marquee--descriptor on-indigo" aria-hidden="true">
+    <div class="marquee__track">
+      {[0, 1].map(() => (
+        <ul class="marquee__list" role="list">
+          {Array.from({ length: 6 }, () => ['Marketing', 'Strategy', 'Tech']).flat().map((w, i) => (
+            <li data-ink={['marketing', 'strategy', 'tech'][i % 3]}>{w}<span class="marquee__chip" /></li>
+          ))}
+        </ul>
+      ))}
+    </div>
   </div>
-</section>
 </div>
 
 <style>
-  /* Clips the tilted, over-wide band so it never widens the page. */
+  /* Clips the tilted, over-wide tapes so they never widen the page. */
   .marquee-wrap {
+    position: relative;
+    display: grid;
     overflow: hidden;
-    padding-block: var(--space-6) var(--space-7);
+    padding-block: var(--space-7) var(--space-8);
   }
 
   .marquee {
+    grid-area: 1 / 1;
     position: relative;
-    z-index: 1;
     overflow: hidden;
-    padding-block: clamp(1rem, 0.7rem + 1.2vw, 1.75rem);
-    transform: rotate(-1.5deg);
-    width: calc(100% + 4rem);
-    margin-inline: -2rem;
+    width: calc(100% + 6rem);
+    margin-inline: -3rem;
+  }
+
+  .marquee--make {
+    z-index: 2;
+    padding-block: clamp(0.9rem, 0.6rem + 1.2vw, 1.6rem);
+    transform: rotate(-3deg);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--maroon) 25%, transparent);
+  }
+
+  .marquee--descriptor {
+    z-index: 1;
+    align-self: center;
+    padding-block: 0.7rem;
+    transform: rotate(3.5deg);
   }
 
   .marquee__track {
@@ -52,32 +77,56 @@ const { marquee } = home;
     list-style: none;
   }
 
-  .marquee__list li {
+  .marquee--make li {
     display: inline-flex;
     align-items: center;
     font-family: var(--font-display);
     font-style: italic;
     font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
     line-height: 1.1;
-    color: var(--cream);
+    color: var(--maroon);
     white-space: nowrap;
   }
 
   .marquee__dot {
     display: inline-block;
-    width: 0.32em;
-    height: 0.32em;
+    width: 0.3em;
+    height: 0.3em;
     margin-inline: 0.7em;
     border-radius: 50%;
-    background-color: var(--blush);
+    background-color: var(--maroon);
+  }
+
+  .marquee--descriptor li {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--step-small);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+
+  .marquee__chip {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-inline: 1.2em 1.5em;
+    border-radius: 50%;
+    background-color: var(--marigold);
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .marquee__track {
-      animation: marquee 48s linear infinite;
+    .marquee--make .marquee__track {
+      animation: marquee 52s linear infinite;
     }
 
-    .marquee:hover .marquee__track {
+    .marquee--descriptor .marquee__track {
+      animation: marquee 40s linear infinite reverse;
+    }
+
+    .marquee--make:hover .marquee__track {
       animation-play-state: paused;
     }
   }

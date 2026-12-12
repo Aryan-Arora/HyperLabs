@@ -1,8 +1,8 @@
 ---
-/* Full-width maroon call to action with the orbit (PROMPT section 4.7). Default copy in site.json → ctaBand; any prop overrides it. */
+/* The closing call to action on the rani field, with the room from the hero reprised. Default copy in site.json → ctaBand; any prop overrides it. */
 import site from '@/data/site.json';
 import Button from './Button.astro';
-import Orbit from './Orbit.astro';
+import MiniRoom from './MiniRoom.astro';
 
 interface Props {
   eyebrow?: string;
@@ -15,10 +15,7 @@ const c = site.ctaBand;
 const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body = c.body } = Astro.props;
 ---
 
-<section class="cta-band on-maroon" aria-labelledby="cta-band-title">
-  <div class="cta-band__orbit" aria-hidden="true">
-    <Orbit drift />
-  </div>
+<section class="cta-band on-rani" aria-labelledby="cta-band-title">
   <div class="container cta-band__inner">
     <p class="eyebrow" data-reveal>{eyebrow}</p>
     <h2 id="cta-band-title" data-reveal="clip">{heading} {twist && <em>{twist}</em>}</h2>
@@ -28,6 +25,9 @@ const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body =
       <Button href={c.secondary.href} variant="secondary">{c.secondary.label}</Button>
     </div>
   </div>
+  <div class="cta-band__room">
+    <MiniRoom drift line="var(--cream)" />
+  </div>
 </section>
 
 <style>
@@ -35,16 +35,13 @@ const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body =
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: var(--space-section) var(--space-7);
+    padding-top: var(--space-section);
   }
 
-  .cta-band__orbit {
-    position: absolute;
-    z-index: -1;
-    right: -22vw;
-    bottom: -30%;
-    width: min(48rem, 110vw);
-    opacity: 0.55;
+  /* Phones: the room stands at the foot of the band, under the buttons. */
+  .cta-band__room {
+    width: min(18rem, 62vw);
+    margin: var(--space-8) var(--gutter) 0 auto;
   }
 
   .cta-band__inner {
@@ -54,11 +51,13 @@ const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body =
   }
 
   .cta-band h2 {
-    max-width: 18ch;
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1.4rem + 5.4vw, 6.5rem);
+    line-height: 0.98;
   }
 
   .cta-band__body {
-    max-width: 44ch;
+    max-width: 40ch;
   }
 
   .cta-band__actions {
@@ -69,13 +68,17 @@ const { eyebrow = c.eyebrow, heading = c.heading, twist = c.headingTwist, body =
   }
 
   @media (min-width: 48rem) {
-    .cta-band__orbit {
-      right: -6vw;
-      top: 50%;
-      bottom: auto;
-      width: min(44rem, 55vw);
-      transform: translateY(-50%);
-      opacity: 0.8;
+    .cta-band {
+      padding-bottom: var(--space-section);
+    }
+
+    .cta-band__room {
+      position: absolute;
+      z-index: -1;
+      right: max(var(--gutter), calc((100vw - var(--content-max)) / 2));
+      bottom: 0;
+      width: min(30rem, 36vw);
+      margin: 0;
     }
   }
 </style>

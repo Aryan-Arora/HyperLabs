@@ -26,7 +26,7 @@ const parts = hero.headline.split(pattern).map((text) => ({
       <Descriptor class="hero__descriptor" />
       <h1 id="hero-title" class="hero__title">
         <span class="hero__line">
-          {parts.map((part) => (part.planet ? <span class="hero__word" data-word={part.planet}>{part.text}</span> : part.text))}
+          {parts.map((part) => (part.planet ? <span class="hero__word" data-word={part.planet} data-ink={part.planet}>{part.text}</span> : part.text))}
         </span>{' '}
         <em class="hero__line hero__line--twist">{hero.headlineTwist}</em>
       </h1>
@@ -46,7 +46,7 @@ const parts = hero.headline.split(pattern).map((text) => ({
   .hero {
     position: relative;
     overflow: hidden;
-    padding-block: var(--space-7) var(--space-8);
+    padding-block: var(--space-6) var(--space-8);
   }
 
   .hero__grid {
@@ -75,24 +75,43 @@ const parts = hero.headline.split(pattern).map((text) => ({
     position: relative;
     display: inline-block;
     cursor: default;
+    z-index: 0;
   }
 
-  /* A terracotta underline draws under the word when its planet is lit. */
+  /* Each discipline's word carries a stroke of its ink, the key to the shapes in the room.
+     Hovering the word (or its shape) floods the stroke up behind the letters. */
   .hero__word::after {
     content: '';
     position: absolute;
-    left: 0.02em;
-    right: 0.02em;
-    bottom: 0.02em;
-    height: 0.06em;
-    background-color: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform var(--dur-base) var(--ease-out);
+    z-index: -1;
+    left: -0.04em;
+    right: -0.04em;
+    bottom: 0.04em;
+    height: 0.13em;
+    border-radius: 0.06em;
+    background-color: var(--hue);
+    mix-blend-mode: multiply;
+    transition: height var(--dur-base) var(--ease-out);
   }
 
   :global(.hero__word.is-lit)::after {
-    transform: scaleX(1);
+    height: 0.62em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__word::after {
+      animation: stroke-in 700ms var(--ease-out) both;
+    }
+    .hero__word:nth-child(1)::after { animation-delay: 1.1s; }
+    .hero__word:nth-child(2)::after { animation-delay: 1.25s; }
+    .hero__word:nth-child(3)::after { animation-delay: 1.4s; }
+  }
+
+  @keyframes stroke-in {
+    from {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
   }
 
   .hero__promise {
@@ -108,9 +127,9 @@ const parts = hero.headline.split(pattern).map((text) => ({
   }
 
   .hero__room {
-    width: min(100%, 30rem);
+    width: min(100%, 26rem);
     justify-self: center;
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
   }
 
   @media (min-width: 64rem) {
@@ -122,8 +141,8 @@ const parts = hero.headline.split(pattern).map((text) => ({
     }
 
     .hero__grid {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: var(--space-4);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: var(--space-7);
     }
 
     .hero__copy {
@@ -132,14 +151,13 @@ const parts = hero.headline.split(pattern).map((text) => ({
 
     /* Size the headline to its column: "Brand, marketing" (about 7.8em wide) always fits on one line. */
     .hero__title {
-      font-size: clamp(3.5rem, 12.4cqi, 7.5rem);
+      font-size: clamp(3.5rem, 12.6cqi, 8.25rem);
       max-width: none;
     }
 
     .hero__room {
       width: 100%;
-      max-width: 38rem;
-      padding-inline: var(--space-5);
+      max-width: 34rem;
       justify-self: end;
     }
   }
@@ -161,9 +179,7 @@ const parts = hero.headline.split(pattern).map((text) => ({
     .hero__promise { animation-delay: 380ms; }
     .hero__actions { animation-delay: 480ms; }
 
-    .hero__room {
-      animation: hero-fade 1.2s var(--ease-out) 200ms both;
-    }
+
   }
 
   @keyframes hero-rise {
@@ -183,9 +199,4 @@ const parts = hero.headline.split(pattern).map((text) => ({
     }
   }
 
-  @keyframes hero-fade {
-    from {
-      opacity: 0;
-    }
-  }
 </style>

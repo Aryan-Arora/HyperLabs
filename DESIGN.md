@@ -11,7 +11,7 @@ The **logo is final** (December 2026). The exact palette hex codes and the typog
 Premium, artistic, contemporary, refined [Confirmed]. Youthful creativity with mature business execution.
 
 - Feels like an editorial studio, not a SaaS startup and not a "growth hacker" agency.
-- Light, warm and calm, with confident type doing most of the work.
+- Warm paper and confident type, printed in four strong inks (see section 3). Colour is loud in places on purpose, but every colour means a discipline.
 - Generous whitespace. Few elements per screen. Let one idea land at a time.
 - Avoid: corporate stiffness, childish or loud visuals, neon gradients, glassmorphism, trend-of-the-month effects, and stock imagery of laptops, handshakes, rockets, megaphones or rising charts.
 
@@ -43,13 +43,33 @@ Rules:
 - `{{TODO: vector SVG master of the logo from the designer}}`. The current files are raster PNGs traced from one upload, so they will look soft at very large sizes. Use them at 2x for retina and do not scale them beyond the source width (1875px).
 - Favicon and app icons: use the "H" from the wordmark on cream or maroon as a **small-size icon only**. This is not a monogram logo and must not appear anywhere else.
 
-Supporting graphics [Proposed]: elegant orbital lines, flowing waves or minimal abstract shapes that sit behind or beside content, never over the logo. The carousel uses two tilted ellipses and a faint circle in terracotta with a maroon centre dot. Reuse that orbit motif for the hero and the final call to action. The terracotta dot from the logo is a natural recurring accent (bullets, separators, progress markers).
+Supporting graphics [Proposed, T-023]: **the room.** Strategy is a maroon arch; the other three disciplines are flat shapes in their inks (a marigold halftone seal, a rani capsule, an indigo ruled block) that overlap inside it and overprint where they meet. It opens the home page (`HeroRoom`), closes every page (`MiniRoom` in the CTA band), and appears on share images. The four shapes also work alone as glyphs (`InkShape`). Never place them over the logo. The terracotta dot stays in the logo descriptor.
 
 Light backgrounds first [Confirmed].
 
-## 3. Colour [Current direction: cream, maroon, terracotta]
+## 3. Colour [Proposed, T-023: four inks on cream paper]
 
-The logo uses the cream / maroon / terracotta palette, so this is now the working palette for the site. The exact hex codes still need the designer's sign-off: the values sampled from the logo file are maroon about `#7E162C` and terracotta about `#CA8165`, a little different from the tokens below because of image compression. `{{TODO: exact brand hex codes from the logo source file}}`. Until then, use the tokens below.
+In December 2026 the founders asked for more than the two-colour look. The site now prints four inks on the logo's cream paper, one per discipline. Maroon stays the brand colour and the logo is unchanged.
+
+### The four inks
+
+| Token | Hex | Discipline | Text on it | Rules |
+|---|---|---|---|---|
+| `--maroon` | `#761D35` | Strategy | cream (9.4:1) | Logo colour, headings, primary buttons |
+| `--marigold` | `#F5B544` | Creative & Branding | maroon (5.8:1) | **Never text on cream** (1.8:1) |
+| `--rani` | `#C42E5E` | Marketing | cream (4.8:1) | Fine as text on cream |
+| `--indigo` | `#26307A` | Technology | cream (10.5:1), marigold (5.9:1) | Fine as text on cream |
+
+Plus soft tints for quiet fields (`--marigold-soft`, `--rani-soft`, `--indigo-soft`) and `--plum` `#2B1422`, the colour where every ink overprints.
+
+How to use them:
+
+- **Colour carries meaning.** Anything about one discipline wears its ink. Set `data-ink="strategy|creative|marketing|technology"` on an element and use `var(--hue)` (the ink) and `var(--hue-on)` (text on it) inside; `global.css` maps them.
+- **Overprint where disciplines meet.** Overlapping inks use `mix-blend-mode: multiply`, so marigold and rani make red, rani and indigo make plum. That is the brand idea made visible.
+- **Colour fields:** `.on-maroon`, `.on-indigo`, `.on-rani`, `.on-marigold`, `.on-plum` and `.on-cream-2` set every role token for a section, so components read correctly on any of them.
+- The original cream, maroon and terracotta tokens below are still in use for paper, text and the logo.
+
+`{{TODO: exact brand hex codes from the logo source file}}` still applies to maroon and terracotta.
 
 ### Core
 
@@ -92,7 +112,8 @@ Working pair [Proposed: chosen to sit close to the logo]:
 
 - **Display: DM Serif Display** (Google Fonts, OFL, regular and italic). Its high contrast, sharp serifs and ball terminals are the closest free match to the wordmark, so headlines feel like part of the same family as the logo. Use it for H1 to H3, big numbers in infographics, and pull quotes. Tracking about -0.01em at large sizes. Italic for the second half of a headline, in terracotta-ink, to add voice: *"Marketing in India changed this year. Most brands didn't."*
 - **Body and UI: DM Sans** (variable, 400–700). Same design family as DM Serif, so the pairing is coherent.
-- **Eyebrows, labels and the descriptor:** DM Sans 500, uppercase, letter-spacing 0.18–0.3em, echoing the descriptor under the logo. Use the terracotta dot `•` as the separator, as in the logo.
+- **Section labels** [T-023]: DM Sans 500, sentence case, led by a dot in the section's ink. Uppercase with wide tracking is kept only for the logo descriptor `MARKETING • STRATEGY • TECH`.
+- **Italic twists** keep the heading's colour; the voice change is in the italic, not a second colour.
 - Fallback if DM Serif Display feels too heavy in long headings: **Fraunces** (used in the first Instagram carousel), optical size high, weight 400–500.
 
 Self-host the fonts as woff2 with `font-display: swap` and preload the display font. Keep font families in tokens so a final brand font can replace them in one place. Final licensed brand fonts [Open].
@@ -102,16 +123,16 @@ Suggested fluid scale: hero 56–120px, section heading 36–72px, big infograph
 ## 5. Layout and components
 
 - Wide margins and a calm grid. Content max-width around 1200px, text blocks narrower.
-- Sections alternate cream, cream-2 and an occasional full maroon section for emphasis (the "so what" moment).
-- Cards: flat, 8px radius, no heavy shadows. Highlighted card in maroon with cream text.
-- Lists and processes: thin hairlines between rows; numbered steps with terracotta dots joined by a thin terracotta line (as in the carousel's "scroll to sale" flow).
-- Pill tags with a 2px terracotta border for service chips.
-- Buttons: primary is maroon with cream text; secondary is a maroon outline or text link with an arrow (→).
-- Imagery: real, art-directed work or abstract brand graphics. No stock photos of people at laptops.
+- Sections alternate paper, cream-2 and full colour fields. On Home: paper hero, crossing tapes, indigo manifesto, ink tiles, cream-2 journey, marigold Brief Builder, maroon numbers, paper work, rani call to action, maroon footer. Never put two fields of the same ink next to each other.
+- Cards: big ones are solid ink tiles (20px radius) with their discipline's shape bleeding off a corner; small ones are cream sheets with a 4px ink rule.
+- "Printed" panels (the sketch, the contact form) are cream sheets with a four-ink colour bar and a solid maroon offset shadow.
+- Steps and timelines: filled ink discs joined by a line that blends from one ink to the next. Numbers only where the content really is a sequence.
+- Buttons: primary is maroon with cream text (cream with the field's colour on dark fields); secondary is an outline; text links carry an arrow.
+- Imagery: real, art-directed work laid on sheets of ink, or the brand shapes. No stock photos.
 
 ## 6. Motion
 
-Subtle and slow. Fades and short upward reveals on scroll, a gentle drift on the orbit graphic. Nothing that bounces, spins or loops for attention. Respect `prefers-reduced-motion` by turning motion off.
+One orchestrated moment per page: on Home, the inks slide into the room and overprint. Elsewhere, short reveals on scroll, a scroll-lit manifesto, slow drift on the small room and the two tapes. Nothing that bounces or spins for attention. Respect `prefers-reduced-motion` by turning motion off; every composition is designed to read as a still.
 
 ## 7. Voice on the page
 
