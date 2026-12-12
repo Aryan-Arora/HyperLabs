@@ -10,13 +10,21 @@ Entry format:
 
 ## In progress
 
-- [ ] T-023 Visual redesign: four-ink overprint system, colour per discipline, every page restyled | owner: claude | since: 2026-12-12 | touches: src/styles/tokens.css, src/styles/global.css, src/components/ (all), src/pages/ (all), src/layouts/BaseLayout.astro, src/scripts/motion.ts, DESIGN.md
+_Nothing yet._
 
 ## Backlog
 
 _Nothing yet._ Add the next task here with the next free number (T-024 onwards).
 
 ## Done
+
+- [x] T-023 Visual redesign: four-ink overprint system, colour per discipline, every page restyled | owner: claude | since: 2026-12-12 | touches: src/styles/tokens.css, src/styles/global.css, src/components/ (all), src/pages/ (all), src/layouts/BaseLayout.astro, src/scripts/motion.ts, DESIGN.md, AGENTS.md, scripts/generate-og.py, public/og/, src/content/work/
+  Handoff (claude, 2026-12-12)
+  Done: Redesign from two colours to four inks on cream paper, one per discipline: maroon Strategy, marigold Creative & Branding, rani Marketing, indigo Technology. New tokens and `data-ink` / `.on-*` field system in tokens.css and global.css. Home hero is "the room" (maroon arch, three inks slide in and overprint with multiply). Crossing tapes, indigo manifesto, solid ink pillar tiles, ink journey, marigold Brief Builder with a printed sketch, maroon numbers, ink-sheet work cards, rani CTA with MiniRoom. Services: ink swatches and one band per discipline with a sticky ink panel. About: overprinted arches, ink orbits and connected diagram, founder plates, ink values. Contact form styled as a printed sheet with ink checkboxes. 404: an empty room with its inks wandering. Header and mobile menu colour-code sections. Case 00 images, text and share images regenerated from the new design. DESIGN.md sections 1, 2, 3, 4, 5 and 6 updated.
+  Checked: build clean, axe 0 violations on all 8 pages at 1280 and 360px, no horizontal overflow at 360/768/1280/1600, reduced motion leaves everything visible, Lighthouse mobile 99–100 in all four categories, JS 2–5 KB per page.
+  Not done / next: founders to approve the four-ink palette (tagged [Proposed] in DESIGN.md); exact logo hex codes still open.
+  Placeholders added: none.
+  Watch out: new components InkShape and MiniRoom; new tokens --marigold, --rani, --indigo, their -soft tints, --plum, --hue, --hue-on, --radius-lg; .eyebrow is now sentence case with an ink dot; PillarCard no longer shows numbers or the Orbit; StatCard numbers use var(--hue). Fixed an old bug: the stats scroller's hidden labels widened the page at 360px.
 
 T-001 to T-022 were built as stacked pull requests (#1 to #22) and merged into `main` on 2026-12-11; the `branch:` fields below are history, those branches no longer exist.
 
