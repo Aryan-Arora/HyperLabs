@@ -10,11 +10,11 @@ Entry format:
 
 ## In progress
 
-_Nothing yet._
+- [ ] T-023 Visual redesign: four-ink overprint system, colour per discipline, every page restyled | owner: claude | since: 2026-12-12 | touches: src/styles/tokens.css, src/styles/global.css, src/components/ (all), src/pages/ (all), src/layouts/BaseLayout.astro, src/scripts/motion.ts, DESIGN.md
 
 ## Backlog
 
-_Nothing yet._ Add the next task here with the next free number (T-023 onwards).
+_Nothing yet._ Add the next task here with the next free number (T-024 onwards).
 
 ## Done
 
