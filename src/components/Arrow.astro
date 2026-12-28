@@ -1,0 +1,7 @@
+---
+/* The deck's arrow: north-east for links that leave the site, down for links within the page. */
+const { down = false } = Astro.props as { down?: boolean };
+---
+<svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+  {down ? <path d="M6 1v9.5M1.8 6.4 6 10.6l4.2-4.2" /> : <path d="M1.5 10.5 10.3 1.7M3 1.5h7.5V9" />}
+</svg>

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Words from './Words.astro';
+import { clients } from '@/data/site';
+---
+
+<section class="dark clients section wrap" id="clients" aria-labelledby="clients-title">
+  <h2 id="clients-title"><Words text={clients.heading} /></h2>
+  <ul>
+    {clients.items.map((c) => (
+      <li>
+        <a href={c.url} target="_blank" rel="noopener">
+          <Image src={c.logo} alt={c.name} class:list={{ round: c.round }} style={`width:${c.size}%`} />
+          <span class="hush"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .clients {
+    display: grid;
+    gap: 2.5rem;
+    background: radial-gradient(48% 82% at 74% 55%, #c66f4a, transparent), radial-gradient(80% 120% at 72% 55%, var(--wine), transparent), var(--merlot);
+  }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.6vw, 1.25rem); }
+  a { display: grid; place-items: center; aspect-ratio: 1.72; border-radius: 10px; background: #fff; transition: box-shadow var(--speed); }
+  a:hover { box-shadow: 0 0 0 3px var(--apricot); }
+  img { max-width: none; mix-blend-mode: multiply; }
+  .round { border-radius: 50%; mix-blend-mode: normal; }
+  @media (max-width: 30rem) { a { aspect-ratio: 1.4; } }
+  @media (min-width: 56rem) {
+    .clients { grid-template-columns: 4fr 8fr; align-items: center; gap: var(--gap); }
+    h2 { max-width: 8.5ch; text-wrap: wrap; }
+  }
+</style>

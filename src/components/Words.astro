@@ -1,0 +1,5 @@
+---
+import { parts } from '@/lib';
+const { text } = Astro.props as { text: string };
+---
+{parts(text).map((p) => (p.italic ? <em>{p.text}</em> : <Fragment>{p.text}</Fragment>))}

@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 const SITE_URL = 'https://hyprlabs.example';
 
 // Internal or utility pages that should never be listed in the sitemap.
-const EXCLUDE = ['/styleguide', '/404'];
+const EXCLUDE = ['/404'];
 
 export default defineConfig({
   site: SITE_URL,

@@ -14,9 +14,17 @@ _Nothing yet._
 
 ## Backlog
 
-_Nothing yet._ Add the next task here with the next free number (T-024 onwards).
+_Nothing yet._ Add the next task here with the next free number (T-025 onwards).
 
 ## Done
+
+- [x] T-024 New one-page website with interactive 3D, from Aryan's brief and pitch deck | owner: claude | since: 2026-12-28 | touches: everything in src/, public/, scripts/, root config and docs
+  Handoff (claude, 2026-12-28)
+  Done: replaced the four-ink multi-page site with one page (opening, disciplines, Reels, websites, services, clients and results, process, contact) and nine real 3D views. Docs updated to match. `npm test` added.
+  Checked: `npm test` at 320, 390, 768, 1280, 1440 and 1600px; Lighthouse 94 mobile and 100 desktop for performance, 100 for the other three. Tested in Chromium with software rendering, not on physical phones or in Safari.
+  Not done / next: production domain (astro.config.mjs), contact endpoint, hosting, higher-resolution Reel stills.
+  Placeholders added: none on the page. `site` in astro.config.mjs is still a placeholder domain.
+  Watch out: the old pages, components, collections, tokens.css, motion.ts and site.json are gone (see git history). Built on a branch with a pull request, so Aryan can review it before it reaches `main`.
 
 - [x] T-023 Visual redesign: four-ink overprint system, colour per discipline, every page restyled | owner: claude | since: 2026-12-12 | touches: src/styles/tokens.css, src/styles/global.css, src/components/ (all), src/pages/ (all), src/layouts/BaseLayout.astro, src/scripts/motion.ts, DESIGN.md, AGENTS.md, scripts/generate-og.py, public/og/, src/content/work/
   Handoff (claude, 2026-12-12)

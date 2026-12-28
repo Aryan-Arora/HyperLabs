@@ -1,0 +1,41 @@
+/* HyprLabs website foundations, as supplied in the website kit (fonts converted to WOFF2, colours unchanged). */
+@font-face{font-family:Lora;src:url("/fonts/lora-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Lora;src:url("/fonts/lora-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Lora;src:url("/fonts/lora-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("/fonts/dm-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("/fonts/dm-sans-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+
+:root {
+  --cream: #fff1df;
+  --ink: #351a21;
+  --wine: #751d34;
+  --merlot: #35090f;
+  --apricot: #ffca93;
+  --clay: #944437;
+  --rule: #d8ae93;
+  --headline: var(--wine);
+  --link: var(--wine);
+  --accent: var(--clay);
+  --button: var(--wine);
+  --on-button: var(--cream);
+  --button-hover: var(--merlot);
+  --display: Lora, Georgia, serif;
+  --body: "DM Sans", Arial, sans-serif;
+  --margin: clamp(1.25rem, 4.6875vw, 5.25rem);
+  --section: clamp(3.5rem, 7.5vw, 7rem);
+  --gap: clamp(1.25rem, 1.953125vw, 2rem);
+  --max: 85rem;
+  --inset: max(var(--margin), (100vw - var(--max)) / 2);
+  --speed: 200ms;
+
+  /* Added for the build. */
+  --paper: #f8e8d6; /* the backdrop in services-still.png */
+  --glow: #b4553f; /* the spot on the back wall in the deck */
+  --night: #1e0408;
+  --white: #ffffff;
+  --alert: #a3182b;
+  --alert-on-dark: #ffb4a6;
+  --clicks: #1a66c2;
+  --impressions: #5b39a8;
+  --header: 4rem;
+}

@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import folder from '@/assets/studio/project-folder.png';
+import Words from './Words.astro';
+import { process } from '@/data/site';
+---
+
+<section class="process" id="process" aria-labelledby="process-title">
+  <div class="photo">
+    <Image src={folder} alt="A HyprLabs project folder and pen in warm window light." widths={[480, 768, 1122]} sizes="(min-width: 56rem) 44vw, 100vw" />
+  </div>
+  <div class="copy">
+    <h2 id="process-title"><Words text={process.heading} /></h2>
+    <ol data-steps>
+      {process.steps.map((s, i) => (
+        <li><span class="n" aria-hidden="true">{i + 1}</span><div><h3>{s.name}</h3><p>{s.text}</p></div></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process { display: grid; background: radial-gradient(60% 80% at 100% 0, #fff8ee, transparent), var(--cream); }
+  .photo { aspect-ratio: 1.05; overflow: hidden; background: var(--merlot); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
+  .copy { padding: var(--section) var(--inset); }
+  ol { margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  li { display: grid; grid-template-columns: 3rem 1fr; padding-block: 1.6rem; border-top: 1px solid var(--rule); }
+  .n { font: italic 400 1.75rem/1.1 var(--display); color: var(--clay); font-variant-numeric: lining-nums; }
+  li p { margin-top: 0.5rem; max-width: 44ch; }
+  @media (min-width: 56rem) {
+    .process { grid-template-columns: 44fr 56fr; }
+    .photo { aspect-ratio: auto; min-height: 44rem; position: relative; }
+    .photo img { position: absolute; inset: 0; object-position: 50% 45%; }
+    .copy { align-self: center; padding-left: clamp(3rem, 5.2vw, 5rem); }
+  }
+</style>

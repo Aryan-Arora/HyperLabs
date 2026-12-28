@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import phone from '@/assets/studio/rotary-phone.png';
+import Words from './Words.astro';
+import { contact } from '@/data/site';
+
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || contact.endpoint;
+const live = Boolean(endpoint);
+---
+
+<section class="dark contact" id="contact" aria-labelledby="contact-title" data-contact>
+  <div class="set">
+    <div class="plate">
+    <Image src={phone} alt="A burgundy rotary telephone with a brass dial." widths={[480, 800, 1254]} sizes="(min-width: 56rem) 56vw, 100vw" />
+    <span class="gleam" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="talk">
+    <h2 id="contact-title"><Words text={contact.heading} /></h2>
+    <p class="lead">{contact.copy}</p>
+
+    <form novalidate data-endpoint={endpoint} data-contact-form>
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-error" />
+        <p class="error" id="c-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="c-email-error" />
+        <p class="error" id="c-email-error" hidden></p>
+      </div>
+      <div class="field field--wide">
+        <label for="c-service">What do you need?</label>
+        <select id="c-service" name="service" required aria-describedby="c-service-error">
+          <option value="">Choose a service</option>
+          {contact.services.map((s) => <option>{s}</option>)}
+        </select>
+        <p class="error" id="c-service-error" hidden></p>
+      </div>
+      <div class="field field--wide">
+        <label for="c-brief">Your brief</label>
+        <textarea id="c-brief" name="brief" rows="4" required aria-describedby="c-brief-error"></textarea>
+        <p class="error" id="c-brief-error" hidden></p>
+      </div>
+      <div class="trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+
+      <div class="finish field--wide">
+        <button class="button" type="submit" data-label={live ? 'Send project brief' : 'Copy project brief'}>{live ? 'Send project brief' : 'Copy project brief'}</button>
+        {!live && <p class="device-note">This copies your brief so you can paste it into a message. Nothing is sent, and it stays on your device.</p>}
+      </div>
+      <p class="status field--wide" role="status" data-status></p>
+      <div class="copybox field--wide" data-copybox hidden>
+        <label for="c-copy">Your project brief, ready to copy</label>
+        <textarea id="c-copy" rows="7" readonly></textarea>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/contact';
+</script>
+
+<style>
+  .contact { position: relative; isolation: isolate; display: grid; overflow: hidden; background: #26040a; }
+
+  /* The photo keeps its square, so the light always lands on the dial; its edges melt into the wall. */
+  .set { display: grid; align-items: center; margin-top: -12%; mask-image: linear-gradient(#000 78%, transparent); }
+  .plate { position: relative; aspect-ratio: 1; }
+  .plate img { width: 100%; height: 100%; }
+
+  /* The studio light reaches the dial when someone starts to write. Sits over the dial in the photo. */
+  .gleam {
+    position: absolute;
+    left: 64.4%;
+    width: 30%;
+    aspect-ratio: 1.15;
+    top: 50.4%;
+    translate: -50% -50%;
+    rotate: 14deg;
+    border-radius: 50%;
+    background:
+      radial-gradient(38% 30% at 40% 30%, rgb(255 240 205 / 0.95), transparent),
+      radial-gradient(50% 50% at 50% 50%, rgb(255 196 110 / 0.75), rgb(255 170 90 / 0.28) 62%, transparent);
+    mix-blend-mode: color-dodge;
+    opacity: 0;
+    transition: opacity 600ms ease-out;
+  }
+  .contact:has(form :focus) .gleam { opacity: 0.62; }
+
+  .talk { padding: 1rem var(--inset) var(--section); }
+  h2 { font-size: clamp(3.25rem, 2rem + 4.6vw, 6rem); line-height: 1; }
+  .lead { max-width: 37ch; margin-top: 1.5rem; font-size: 1.1875rem; }
+
+  form { display: grid; gap: 1.25rem var(--gap); margin-top: 2rem; }
+  label { display: block; margin-bottom: 0.4rem; font-weight: 700; color: var(--cream); }
+  input, select, textarea { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1px solid #b98474; border-radius: 6px; background: #3a0a12; color: var(--cream); font-size: 1rem; }
+  textarea { display: block; resize: vertical; line-height: 1.5; }
+  select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23ffca93' stroke-width='1.6'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; background-size: 0.75rem; padding-right: 2.5rem; }
+  option { background: #3a0a12; }
+  :is(input, select, textarea):focus-visible { outline: 2px solid var(--apricot); outline-offset: 2px; border-color: var(--apricot); border-radius: 6px; }
+  [aria-invalid='true'] { border-color: var(--alert-on-dark); border-width: 2px; }
+  .error { margin-top: 0.35rem; color: var(--alert-on-dark); }
+  .trap { position: absolute; left: -999rem; }
+  .finish { display: grid; gap: 0.9rem; justify-items: start; }
+  .device-note { max-width: 46ch; font-size: 0.9375rem; }
+  .status { min-height: 1.6em; color: var(--apricot); font-weight: 700; }
+  .status[data-tone='error'] { color: var(--alert-on-dark); }
+
+  @media (min-width: 40rem) {
+    form { grid-template-columns: 1fr 1fr; }
+    .field--wide { grid-column: 1 / -1; }
+  }
+  @media (min-width: 56rem) {
+    .contact { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); align-items: center; }
+    .talk { grid-area: 1 / 1; padding: var(--section) 0 var(--section) var(--inset); }
+    .set { grid-area: 1 / 2; align-self: center; margin-top: 0; mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
+  }
+</style>
