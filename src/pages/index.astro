@@ -1,29 +1,28 @@
 ---
-/*
-  Home, in order: the room (hero), the marquee, the manifesto, the four pillars, how scroll becomes sale,
-  the Brief Builder (try it), why now (India in numbers), recent work, and the finale.
-*/
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import home from '@/data/home.json';
-import Hero from '@/components/home/Hero.astro';
-import Marquee from '@/components/home/Marquee.astro';
-import Positioning from '@/components/home/Positioning.astro';
-import Pillars from '@/components/home/Pillars.astro';
-import Journey from '@/components/infographics/Journey.astro';
-import BriefBuilder from '@/components/home/BriefBuilder.astro';
-import IndiaShifts from '@/components/infographics/IndiaShifts.astro';
-import WorkTeaser from '@/components/home/WorkTeaser.astro';
-import CtaBand from '@/components/CtaBand.astro';
+import Clients from '@/components/Clients.astro';
+import Contact from '@/components/Contact.astro';
+import Disciplines from '@/components/Disciplines.astro';
+import Opening from '@/components/Opening.astro';
+import Process from '@/components/Process.astro';
+import Reels from '@/components/Reels.astro';
+import Results from '@/components/Results.astro';
+import Services from '@/components/Services.astro';
+import Websites from '@/components/Websites.astro';
 ---
 
-<BaseLayout description={home.meta.description}>
-  <Hero />
-  <Marquee />
-  <Positioning />
-  <Pillars />
-  <Journey />
-  <BriefBuilder />
-  <IndiaShifts />
-  <WorkTeaser />
-  <CtaBand />
+<BaseLayout home>
+  <Opening />
+  <Disciplines />
+  <Reels />
+  <Websites />
+  <Services />
+  <Clients />
+  <Results />
+  <Process />
+  <Contact />
 </BaseLayout>
+
+<script>
+  import '@/scripts/studio';
+</script>

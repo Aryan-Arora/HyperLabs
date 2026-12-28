@@ -1,56 +1,28 @@
 ---
-/*
-  Every page renders inside this layout: <head> with SEO and social tags, fonts,
-  global styles, the skip link, header, <main id="main"> and footer.
-*/
 import '@/styles/global.css';
-import site from '@/data/site.json';
-import SiteHeader from '@/components/SiteHeader.astro';
 import SiteFooter from '@/components/SiteFooter.astro';
+import SiteHeader from '@/components/SiteHeader.astro';
+import { site } from '@/data/site';
 
 interface Props {
-  /** Page title without the brand. Omit on Home to use the default title. */
   title?: string;
-  /** Unique meta description for this page (aim for 120–160 characters). */
   description?: string;
-  /** Absolute path or URL of a 1200x630 share image. Defaults to public/og/<section>.png. */
-  ogImage?: string;
-  ogImageAlt?: string;
-  ogType?: 'website' | 'article';
-  /** Keep the page out of search results (drafts, internal pages). */
   noindex?: boolean;
+  home?: boolean;
 }
-
-const {
-  title,
-  description = site.defaultDescription,
-  ogImage,
-  ogImageAlt,
-  ogType = 'website',
-  noindex = false,
-} = Astro.props;
-
-const fullTitle = title ? `${title} · ${site.name}` : site.defaultTitle;
+const { title = site.title, description = site.description, noindex = false, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const share = new URL('/og/home.png', Astro.site).href;
 
-// Share images live in public/og/ (made by scripts/generate-og.py). Main pages get their own; others the default.
-const ogBySection: Record<string, string> = { '': 'home', services: 'services', work: 'work', about: 'about', contact: 'contact' };
-const section = Astro.url.pathname.split('/')[1] ?? '';
-const imageUrl = new URL(ogImage ?? `/og/${ogBySection[section] ?? 'default'}.png`, Astro.site).href;
-const imageAlt = ogImageAlt ?? `${fullTitle}: the HyprLabs logo and page title on cream with the orbit motif.`;
-
-// Organization structured data. Only confirmed facts: no address or phone (CONTEXT.md section 6).
-const sameAs = site.social.map((s) => s.href).filter((href) => href.startsWith('http'));
+// Confirmed facts only: no address, phone or individual names.
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: site.name,
   url: new URL('/', Astro.site).href,
-  logo: new URL('/brand/hyprlabs-logo-cream-tight.png', Astro.site).href,
-  description: site.defaultDescription,
-  founder: ['Aryan Arora', 'Kiah Tandon', 'Rudra Chauhan'].map((name) => ({ '@type': 'Person', name })),
+  logo: new URL('/icon-512.png', Astro.site).href,
+  description: site.description,
   areaServed: 'IN',
-  ...(sameAs.length > 0 && { sameAs }),
 };
 ---
 
@@ -58,76 +30,41 @@ const organization = {
 <html lang="en-IN">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-
-    <link rel="preload" href="/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-
-    {/* Icons: the "H" from the wordmark, small sizes only (DESIGN.md section 2). */}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href="/fonts/lora-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/lora-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-
-    {/* Mirrors --cream in tokens.css: meta tags cannot read CSS variables. */}
-    <meta name="theme-color" content="#FFF0E2" />
-    <meta name="color-scheme" content="light" />
-    <meta name="generator" content={Astro.generator} />
-
+    <meta name="theme-color" content="#fff1df" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={site.locale} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image" content={share} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt} />
-
+    <meta property="og:image:alt" content="The HyprLabs wordmark on warm cream paper." />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content={imageAlt} />
-
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
-
-    <slot name="head" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader home={home} />
+    <main id="main" tabindex="-1"><slot /></main>
     <SiteFooter />
-    <script>
-      import '@/scripts/motion';
-    </script>
   </body>
 </html>
 
-<style is:global>
-  /* Native cross-document view transitions: a soft cross-fade between pages, no JS.
-     Browsers without support simply navigate normally. */
-  @view-transition {
-    navigation: auto;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    @view-transition {
-      navigation: none;
-    }
-  }
-
-  main:focus {
-    outline: none;
-  }
+<style>
+  main:focus { outline: 0; }
 </style>

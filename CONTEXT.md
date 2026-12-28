@@ -19,7 +19,7 @@ Every item is tagged:
 | Founders | Aryan Arora, Kiah Tandon, Rudra Chauhan [Confirmed] |
 | Founder roles and titles | [Open] Do not give anyone a title such as CEO or Creative Director on the site. |
 | Base market | India first, with room to work internationally [Confirmed] |
-| Stage | Early stage, pre-launch. No public client list yet. |
+| Stage | Early stage, pre-launch. |
 | Legal entity, registration, address, GST | [Open] |
 | Launch date | [Open] |
 
@@ -51,8 +51,7 @@ The full list below is a long list the founders are still narrowing down. **[Ope
 How to handle this on the site:
 
 - Group services under four pillars: **Strategy, Creative & Branding, Marketing, Technology** [Proposed].
-- Build the service list from a single data file (see AGENTS.md) so services can be switched on and off without touching layouts.
-- Mark every service in that file `launch: false` by default. The founders will flip the ones they are ready to sell.
+- The website shows the three areas in Aryan's brief: brand strategy and social media, websites and online stores, custom apps and automation. The copy is in `src/data/site.ts`.
 
 **Strategy:** brand positioning, market research, competitor analysis, customer research, marketing strategy, business growth consulting, go-to-market strategy, digital transformation planning, campaign planning, customer acquisition strategy.
 
@@ -82,9 +81,12 @@ What a visitor should be able to do on the site:
 | Item | Status |
 |---|---|
 | Prices, packages, "starting from" figures | [Open] Do not show any. |
-| Client logos, case studies, testimonials, results numbers | [Open] None exist yet. Never fabricate them. Use clearly labelled sample or concept work, or leave the section out. |
+| Clients and work | [Confirmed, 28 December 2026] Aryan supplied Hostiggo, Dr. Nitika Grover / ASHA Women’s Health Clinic, P/ PRABHAVEE and Nodda Paws, plus five Reels. The CVB Cosmetics shoot is credited to HK Marketing Solutions. Use only what is in `src/data/site.ts`. |
+| Results | [Confirmed] Only the Search Console figures in `src/data/site.ts`, as of 27 December 2026. No views, likes or other numbers. |
+| Testimonials, case studies | [Open] None exist yet. Never fabricate them. |
 | Team size, years of experience, "X+ projects" counters | Do not invent. |
-| Contact phone, email, Instagram handle, WhatsApp number | [Open] Use placeholders. |
+| Contact phone, email, Instagram handle, WhatsApp number | [Open] The site shows only the contact form. |
+| Founder names on the website | Left out, per the website brief. |
 | Office address | [Open] |
 
 Revenue direction [Proposed]: recurring retainers (marketing, maintenance, support) plus one-time branding, website and tech projects. This shapes the call to action (start a conversation, book a discovery call) rather than a "buy now" flow.
@@ -93,7 +95,7 @@ Revenue direction [Proposed]: recurring retainers (marketing, maintenance, suppo
 
 **Confirmed:** founders; the name; the logo (December 2026, files in `public/brand/`); marketing + tech supported by strategy and creativity; premium and artistic personality; mainly light palette; full-name wordmark, no H monogram; appeal to all ages.
 
-**In progress:** exact palette hex codes, vector logo file, typography, tagline, brand guidelines, service catalogue, this website and the portfolio.
+**In progress:** vector logo file, tagline, brand guidelines, service catalogue, this website and the portfolio.
 
 **Not decided:** founder roles, equity, capital, legal structure, registration, pricing, packages, budget, revenue and sales targets, niche, hiring, launch date.
 

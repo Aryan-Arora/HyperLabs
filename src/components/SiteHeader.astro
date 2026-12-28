@@ -1,181 +1,129 @@
 ---
-/*
-  Sticky site header: logo, main nav and the primary call to action.
-  After the first scroll it settles into a compact bar with a cream panel and hairline.
-  Below 56rem the nav moves into MobileMenu.
-*/
-import site from '@/data/site.json';
-import Logo from './Logo.astro';
-import Button from './Button.astro';
-import MobileMenu from './MobileMenu.astro';
+import { Image } from 'astro:assets';
+import wordmark from '@/assets/brand/wordmark-name.png';
+import { site } from '@/data/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
-// The CTA already points to Contact, so the desktop bar leaves it out of the link list.
-const desktopNav = site.nav.filter((item) => item.href !== site.cta.href);
-// Each section of the site wears one ink in the nav: Services marigold, Work rani, About indigo.
-const navInk: Record<string, string> = { '/services': 'creative', '/work': 'marketing', '/about': 'technology' };
+/** On the home page the small wordmark waits until the large one has scrolled away. */
+const { home = false } = Astro.props as { home?: boolean };
 ---
 
-<div class="header-sentinel" aria-hidden="true"></div>
-<header class="site-header" data-site-header>
-  <div class="container site-header__bar">
-    <a class="site-header__brand" href="/" aria-label={`${site.name}, home`}>
-      <Logo variant="wordmark" width={132} decorative />
-    </a>
-
-    <nav class="site-header__nav" aria-label="Main">
-      <ul role="list">
-        {
-          desktopNav.map((item) => (
-            <li data-ink={navInk[item.href] ?? 'strategy'}>
-              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <Button class="site-header__cta" href={site.cta.href} size="sm">{site.cta.label}</Button>
-
-    <MobileMenu currentPath={path} />
-  </div>
+<header class="header wrap" data-header data-brand={home ? 'hidden' : 'shown'}>
+  <a class="brand" href={home ? '#top' : '/'} aria-label="HyprLabs, home">
+    <Image src={wordmark} alt="" width={122} densities={[1, 2, 3]} loading="eager" />
+  </a>
+  <nav class="bar" aria-label="Main">
+    {site.nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    <a class="button talk" href={site.talk.href}>{site.talk.label}</a>
+  </nav>
+  <button class="opener" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Menu</button>
 </header>
 
+<dialog class="menu" id="menu" aria-label="Menu" data-menu>
+  <div class="menu__top wrap">
+    <Image src={wordmark} alt="HyprLabs" width={122} densities={[1, 2, 3]} />
+    <button class="opener" type="button" data-menu-close>Close</button>
+  </div>
+  <nav class="menu__links wrap" aria-label="Menu">
+    {[...site.nav, site.talk].map((n) => <a href={n.href} data-menu-link>{n.label}</a>)}
+  </nav>
+</dialog>
+
 <script>
-  // Compact state: watch a sentinel at the very top of the page instead of listening to scroll.
-  const header = document.querySelector<HTMLElement>('[data-site-header]');
-  const sentinel = document.querySelector('.header-sentinel');
-  if (header && sentinel) {
-    new IntersectionObserver(([entry]) => {
-      header.toggleAttribute('data-scrolled', !entry?.isIntersecting);
-    }).observe(sentinel);
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+
+  // <dialog> keeps focus inside, closes on Escape and hands focus back; the explicit focus() covers older Safari.
+  opener?.addEventListener('click', () => menu?.showModal());
+  menu?.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+  let leaving = false;
+  menu?.querySelectorAll('[data-menu-link]').forEach((a) =>
+    a.addEventListener('click', () => {
+      leaving = true;
+      menu.close();
+    }),
+  );
+  menu?.addEventListener('close', () => {
+    if (!leaving) opener?.focus();
+    leaving = false;
+  });
+  matchMedia('(min-width: 48rem)').addEventListener('change', (e) => e.matches && menu?.close());
+
+  const logo = document.querySelector('[data-hero-logo]');
+  if (header && logo) {
+    new IntersectionObserver(([e]) => {
+      header.dataset['brand'] = e?.isIntersecting ? 'hidden' : 'shown';
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe(logo);
   }
 </script>
 
 <style>
-  .header-sentinel {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 24px;
-    pointer-events: none;
-  }
-
-  .site-header {
-    --header-h: 5.5rem;
-    --compact-shift: 0.875rem;
+  .header {
     position: sticky;
+    z-index: 20;
     top: 0;
-    z-index: var(--z-header);
-    height: var(--header-h);
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  /* The panel fades in behind the bar once the page scrolls. */
-  .site-header::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-color: var(--color-bg);
-    border-bottom: var(--border-hairline);
-    opacity: 0;
-    transition: opacity var(--dur-base) var(--ease-out);
-  }
-
-  .site-header__bar {
-    position: relative;
-    height: 100%;
     display: flex;
     align-items: center;
-    gap: var(--space-6);
-    transition: transform var(--dur-base) var(--ease-out);
+    justify-content: space-between;
+    height: var(--header);
+    background: var(--cream);
+    transition: box-shadow var(--speed);
   }
+  .header[data-brand='shown'] { box-shadow: 0 1px 0 color-mix(in srgb, var(--rule) 60%, transparent); }
 
-  /* Compact: shift the whole bar up and its contents back down by half, so it reads shorter. */
-  .site-header[data-scrolled] {
-    transform: translateY(calc(-1 * var(--compact-shift)));
-  }
-
-  .site-header[data-scrolled]::before {
-    opacity: 1;
-  }
-
-  .site-header[data-scrolled] .site-header__bar {
-    transform: translateY(calc(var(--compact-shift) / 2));
-  }
-
-  .site-header__brand {
-    display: block;
-    width: 7.25rem;
-    margin-right: auto;
-    transform-origin: left center;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .site-header[data-scrolled] .site-header__brand {
-    transform: scale(0.9);
-  }
-
-  .site-header__nav ul {
+  .brand {
     display: flex;
-    gap: var(--space-1);
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav-link {
-    position: relative;
-    display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    padding: 0.45em 0.95em;
-    border-radius: var(--radius-pill);
-    font-size: var(--step-small);
-    font-weight: var(--weight-medium);
-    color: var(--color-heading);
+    min-height: 2.75rem;
+    transition: opacity var(--speed), visibility var(--speed);
+  }
+  .header[data-brand='hidden'] .brand { opacity: 0; visibility: hidden; }
+
+  .bar { display: none; align-items: center; gap: 0.5rem; }
+  .bar a:not(.button) {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.85rem;
     text-decoration: none;
-    transition: background-color var(--dur-fast) var(--ease-out);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+  }
+  .bar a:not(.button):hover { text-decoration: underline; }
+  .talk { min-height: 2.75rem; padding: 0.4rem 1.25rem; margin-left: 0.5rem; }
+
+  .opener {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: var(--wine);
+    font-weight: 700;
   }
 
-  /* Each link carries its section's ink as a dot; hover tints the pill, the current page fills it. */
-  .nav-link::before {
-    content: '';
-    width: 0.55em;
-    height: 0.55em;
-    border-radius: 50%;
-    background-color: var(--hue);
-    scale: 0;
-    transition: scale var(--dur-base) var(--ease-out);
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--cream);
+    color: var(--wine);
+  }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header); }
+  .menu__links { display: grid; padding-block: 2rem; }
+  .menu__links a {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    font: 400 2rem/1.2 var(--display);
+    text-decoration: none;
   }
 
-  .nav-link:hover::before,
-  .nav-link:focus-visible::before,
-  .nav-link[aria-current='page']::before {
-    scale: 1;
-  }
-
-  .nav-link:hover {
-    background-color: color-mix(in srgb, var(--hue-soft) 60%, transparent);
-  }
-
-  .nav-link[aria-current='page'] {
-    background-color: var(--hue-soft);
-  }
-
-  @media (min-width: 56rem) {
-    .site-header__brand {
-      width: 8.25rem;
-    }
-  }
-
-  @media (max-width: 55.99rem) {
-    .site-header__nav,
-    .site-header :global(.site-header__cta) {
-      display: none;
-    }
+  @media (min-width: 48rem) {
+    .bar { display: flex; }
+    .header > .opener { display: none; }
   }
 </style>
